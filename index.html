@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -158,20 +159,16 @@
 
                         <!-- โหมดไฟล์เสียง MP3 -->
                         <div id="panel-audio" class="hidden space-y-3 p-4 rounded-xl bg-slate-950 border border-slate-800">
-                            <div class="flex flex-col gap-2">
-                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-dashed border-slate-700 rounded-xl p-4 text-sm text-slate-300 transition">
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-dashed border-slate-700 rounded-xl p-3.5 text-sm text-slate-300 transition">
                                     <i data-lucide="upload" class="w-4 h-4 text-indigo-400"></i>
-                                    <span>อัปโหลดไฟล์ MP3 / เสียง (รองรับสูงสุด 30MB)</span>
-                                    <input type="file" id="file-audio" accept="audio/*" class="hidden" onchange="handleFileUpload(event, 'audio')">
-                                </label>
-                                <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none px-1">
-                                    <input type="checkbox" id="opt-compress-audio" checked class="rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-indigo-500">
-                                    <span>บีบอัดขนาดไฟล์อัตโนมัติ (ช่วยให้เพื่อนเปิดโหลดได้ไวขึ้นมาก)</span>
+                                    <span>อัปโหลดไฟล์ MP3 (ไม่เกิน 700KB)</span>
+                                    <input type="file" id="file-audio" accept="audio/mp3,audio/mpeg,audio/wav,audio/ogg" class="hidden" onchange="handleFileUpload(event, 'audio')">
                                 </label>
                             </div>
                             <div class="relative flex py-1 items-center">
                                 <div class="flex-grow border-t border-slate-800"></div>
-                                <span class="flex-shrink mx-3 text-[11px] text-slate-500">หรือวางลิงก์ไฟล์ MP3 ภายนอก (ไม่จำกัดขนาด)</span>
+                                <span class="flex-shrink mx-3 text-[11px] text-slate-500">หรือวางลิงก์ไฟล์ MP3 ภายนอก (รองรับไฟล์ใหญ่)</span>
                                 <div class="flex-grow border-t border-slate-800"></div>
                             </div>
                             <input type="url" id="url-audio" placeholder="https://example.com/song.mp3" oninput="handleUrlInput('audio')"
@@ -194,30 +191,19 @@
                         <!-- โหมดวิดีโอ MP4 -->
                         <div id="panel-video" class="hidden space-y-3 p-4 rounded-xl bg-slate-950 border border-slate-800">
                             <div class="flex flex-col sm:flex-row gap-2">
-                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-dashed border-slate-700 rounded-xl p-4 text-sm text-slate-300 transition">
+                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-dashed border-slate-700 rounded-xl p-3.5 text-sm text-slate-300 transition">
                                     <i data-lucide="film" class="w-4 h-4 text-indigo-400"></i>
-                                    <span>อัปโหลดคลิป MP4 (รองรับสูงสุด 30MB)</span>
-                                    <input type="file" id="file-video" accept="video/mp4,video/webm,video/*" class="hidden" onchange="handleFileUpload(event, 'video')">
+                                    <span>อัปโหลดคลิป MP4 สั้นๆ (ไม่เกิน 700KB)</span>
+                                    <input type="file" id="file-video" accept="video/mp4,video/webm" class="hidden" onchange="handleFileUpload(event, 'video')">
                                 </label>
                             </div>
                             <div class="relative flex py-1 items-center">
                                 <div class="flex-grow border-t border-slate-800"></div>
-                                <span class="flex-shrink mx-3 text-[11px] text-slate-500">หรือวางลิงก์ไฟล์ MP4 ภายนอก (ไม่จำกัดขนาด)</span>
+                                <span class="flex-shrink mx-3 text-[11px] text-slate-500">หรือวางลิงก์ไฟล์ MP4 ภายนอก (รองรับไฟล์ใหญ่)</span>
                                 <div class="flex-grow border-t border-slate-800"></div>
                             </div>
                             <input type="url" id="url-video" placeholder="https://example.com/video.mp4" oninput="handleUrlInput('video')"
                                 class="w-full bg-slate-900 border border-slate-800 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none">
-                        </div>
-
-                        <!-- แถบแสดงสถานะการประมวลผล/อัปโหลดไฟล์ใหญ่ -->
-                        <div id="upload-progress-box" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-                            <div class="flex items-center justify-between text-xs">
-                                <span id="upload-progress-text" class="text-indigo-300 font-medium">กำลังเตรียมไฟล์...</span>
-                                <span id="upload-progress-percent" class="text-slate-400 font-mono">0%</span>
-                            </div>
-                            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
-                                <div id="upload-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-200" style="width: 0%"></div>
-                            </div>
                         </div>
 
                         <!-- กล่องแสดงตัวอย่างสื่อที่เลือก/อัปโหลดแล้ว -->
@@ -431,7 +417,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, addDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ตั้งค่า Firebase จากตัวแปรสภาพแวดล้อม
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
@@ -443,143 +429,28 @@
         let state = {
             mediaType: 'text', // 'text', 'audio', 'record', 'video'
             mediaSource: '',   // Base64 Data URL หรือ External URL
-            previewUrl: '',    // ObjectURL สำหรับแสดงตัวอย่างในเบราว์เซอร์โดยไม่กินแรม
             mediaFormat: '',   // 'base64' หรือ 'url'
             theme: 'minimal-dark',
             lastCreatedId: null
         };
-        // อัปเดตแถบความคืบหน้า
-        function setProgress(show, text = '', percent = 0) {
-            const box = document.getElementById('upload-progress-box');
-            const textEl = document.getElementById('upload-progress-text');
-            const pctEl = document.getElementById('upload-progress-percent');
-            const barEl = document.getElementById('upload-progress-bar');
 
-            if (!show) {
-                box.classList.add('hidden');
-                return;
-            }
-            box.classList.remove('hidden');
-            textEl.textContent = text;
-            pctEl.textContent = `${Math.round(percent)}%`;
-            barEl.style.width = `${Math.min(100, Math.max(0, percent))}%`;
-        }
+        // ตัวแปรสำหรับการอัดเสียง
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let recordInterval = null;
+        let recordSeconds = 0;
 
-        // บีบอัดไฟล์เสียงให้มีขนาดเล็กลง (แปลงเป็น Mono 22.05kHz WAV/WebM เพื่อประหยัดพื้นที่และโหลดไว)
-        async function compressAudioFile(file) {
-            try {
-                setProgress(true, 'กำลังปรับแต่งและบีบอัดเสียงให้โหลดไว...', 20);
-                const arrayBuffer = await file.arrayBuffer();
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
-
-                // ลด Sample Rate ลงเหลือ 22050Hz และรวมเป็น 1 แชนเนล (Mono)
-                const targetRate = 22050;
-                const offlineCtx = new OfflineAudioContext(1, Math.ceil(audioBuffer.duration * targetRate), targetRate);
-                const source = offlineCtx.createBufferSource();
-                source.buffer = audioBuffer;
-                source.connect(offlineCtx.destination);
-                source.start();
-
-                setProgress(true, 'กำลังประมวลผลคลื่นเสียง...', 55);
-                const renderedBuffer = await offlineCtx.startRendering();
-
-                // แปลง PCM เป็นไฟล์ WAV ขนาดกะทัดรัด
-                const wavBlob = audioBufferToWav(renderedBuffer);
-                await audioCtx.close();
-
-                // หากบีบอัดแล้วใหญ่กว่าไฟล์เดิม (เช่น ไฟล์เดิมเป็น MP3 บิตเรตต่ำอยู่แล้ว) ให้ใช้ไฟล์เดิม
-                if (wavBlob.size >= file.size) {
-                    return file;
-                }
-                return new File([wavBlob], file.name.replace(/\.[^/.]+$/, "") + ".wav", { type: 'audio/wav' });
-            } catch (e) {
-                console.warn("Audio compression skipped, using original file:", e);
-                return file;
-            }
-        }
-
-        // ตัวช่วยแปลง AudioBuffer เป็น WAV Blob
-        function audioBufferToWav(buffer) {
-            const numOfChan = 1;
-            const length = buffer.length * numOfChan * 2 + 44;
-            const out = new ArrayBuffer(length);
-            const view = new DataView(out);
-            const sampleRate = buffer.sampleRate;
-            let pos = 0;
-
-            const setUint16 = (data) => { view.setUint16(pos, data, true); pos += 2; };
-            const setUint32 = (data) => { view.setUint32(pos, data, true); pos += 4; };
-
-            setUint32(0x46464952); // "RIFF"
-            setUint32(length - 8);
-            setUint32(0x45564157); // "WAVE"
-            setUint32(0x20746d66); // "fmt "
-            setUint32(16);
-            setUint16(1);
-            setUint16(numOfChan);
-            setUint32(sampleRate);
-            setUint32(sampleRate * 2 * numOfChan);
-            setUint16(numOfChan * 2);
-            setUint16(16);
-            setUint32(0x61746164); // "data"
-            setUint32(length - pos - 4);
-
-            const channelData = buffer.getChannelData(0);
-            for (let i = 0; i < buffer.length; i++) {
-                let sample = Math.max(-1, Math.min(1, channelData[i]));
-                sample = sample < 0 ? sample * 0x8000 : sample * 0x7FFF;
-                view.setInt16(pos, sample, true);
-                pos += 2;
-            }
-            return new Blob([out], { type: 'audio/wav' });
-        }
-
-        // จัดการอัปโหลดไฟล์ MP3 หรือ MP4 (รองรับไฟล์ใหญ่สูงสุด 30MB ด้วยระบบแบ่งส่วนข้อมูล)
-        window.handleFileUpload = async function(event, type) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            // ขยายขีดจำกัดเป็น 30MB
-            const maxSize = 30 * 1024 * 1024;
-            if (file.size > maxSize) {
-                showToast("ไฟล์มีขนาดใหญ่เกิน 30MB กรุณาเลือกไฟล์ที่เล็กลง หรือวางลิงก์ภายนอกแทน", "error");
-                event.target.value = '';
-                return;
-            }
-
-            let processedFile = file;
-
-            // หากเป็นไฟล์เสียงและผู้ใช้เปิดโหมดบีบอัดอัตโนมัติ (เฉพาะไฟล์ที่ใหญ่กว่า 1.5MB)
-            const shouldCompress = document.getElementById('opt-compress-audio')?.checked;
-            if (type === 'audio' && shouldCompress && file.size > 1.5 * 1024 * 1024) {
-                processedFile = await compressAudioFile(file);
-            }
-
-            setProgress(true, 'กำลังอ่านข้อมูลไฟล์...', 75);
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                state.mediaSource = e.target.result;
-                state.mediaFormat = 'base64';
-
-                if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
-                state.previewUrl = URL.createObjectURL(processedFile);
-
-                // ล้างช่องกรอก URL เพื่อไม่ให้สับสน
-                if (type === 'audio') document.getElementById('url-audio').value = '';
-                if (type === 'video') document.getElementById('url-video').value = '';
-
-                const sizeMB = (processedFile.size / (1024 * 1024)).toFixed(2);
-                setProgress(false);
-                showMediaPreview(type, state.previewUrl, `ไฟล์: ${file.name} (${sizeMB} MB)`);
+        // ฟังก์ชันแสดงการแจ้งเตือนแบบกำหนดเอง (แทน alert)
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                info: 'bg-slate-800 border-slate-700 text-white',
+                success: 'bg-emerald-900/95 border-emerald-600 text-emerald-100',
+                error: 'bg-rose-900/95 border-rose-600 text-rose-100'
             };
-            reader.onerror = function() {
-                setProgress(false);
-                showToast("เกิดข้อผิดพลาดในการอ่านไฟล์", "error");
-            };
-            reader.readAsDataURL(processedFile);
-        };
             const icons = {
                 info: 'info',
                 success: 'check-circle',
@@ -741,7 +612,7 @@
 
                     mediaRecorder.onstop = () => {
                         const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-                        if (audioBlob.size > 30 * 1024 * 1024) {
+                        if (audioBlob.size > 750 * 1024) {
                             showToast("เสียงที่อัดยาวเกินไป กรุณาอัดให้สั้นลง", "error");
                             return;
                         }
@@ -749,9 +620,7 @@
                         reader.onload = (e) => {
                             state.mediaSource = e.target.result;
                             state.mediaFormat = 'base64';
-                            if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
-                            state.previewUrl = URL.createObjectURL(audioBlob);
-                            showMediaPreview('audio', state.previewUrl, `เสียงที่อัด (${recordSeconds} วินาที)`);
+                            showMediaPreview('audio', state.mediaSource, `เสียงที่อัด (${recordSeconds} วินาที)`);
                         };
                         reader.readAsDataURL(audioBlob);
                         stream.getTracks().forEach(track => track.stop());
@@ -813,16 +682,32 @@
         window.clearMedia = function() {
             state.mediaSource = '';
             state.mediaFormat = '';
-            if (state.previewUrl) {
-                URL.revokeObjectURL(state.previewUrl);
-                state.previewUrl = '';
-            }
-            setProgress(false);
             document.getElementById('media-preview-box').classList.add('hidden');
             document.getElementById('media-preview-player').innerHTML = '';
             
             const fAudio = document.getElementById('file-audio');
-        // บันทึกข้อมูลลง Firestore และสร้างลิงก์แชร์ (รองรับไฟล์ใหญ่ด้วยการแบ่งชิ้นส่วน Chunking อัตโนมัติ)
+            const uAudio = document.getElementById('url-audio');
+            const fVideo = document.getElementById('file-video');
+            const uVideo = document.getElementById('url-video');
+            if (fAudio) fAudio.value = '';
+            if (uAudio) uAudio.value = '';
+            if (fVideo) fVideo.value = '';
+            if (uVideo) uVideo.value = '';
+        };
+
+        // เลือกธีมการ์ด
+        window.selectTheme = function(themeName) {
+            state.theme = themeName;
+            document.querySelectorAll('.theme-card').forEach(card => {
+                card.classList.remove('active', 'border-2', 'border-indigo-500');
+                card.classList.add('border', 'border-slate-800');
+            });
+            const selected = document.getElementById(`theme-${themeName}`);
+            selected.classList.remove('border', 'border-slate-800');
+            selected.classList.add('active', 'border-2', 'border-indigo-500');
+        };
+
+        // บันทึกข้อมูลลง Firestore และสร้างลิงก์แชร์
         window.createShareLink = async function() {
             const title = document.getElementById('input-title').value.trim();
             const sender = document.getElementById('input-sender').value.trim();
@@ -847,76 +732,28 @@
             const btn = document.getElementById('btn-generate');
             const originalHtml = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div><span>กำลังอัปโหลดและสร้างลิงก์...</span>`;
+            btn.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div><span>กำลังสร้างลิงก์...</span>`;
 
             try {
+                // บันทึกลงเส้นทาง public data ตามกฎของระบบเพื่อให้เพื่อนเปิดดูได้ทุกคน
                 const linksRef = collection(db, 'artifacts', appId, 'public', 'data', 'shared_links');
-                const normalizedMediaType = state.mediaType === 'record' ? 'audio' : state.mediaType;
+                
+                const docData = {
+                    title: title,
+                    sender: sender || 'ไม่ระบุชื่อ',
+                    message: message,
+                    mediaType: state.mediaType === 'record' ? 'audio' : state.mediaType,
+                    mediaSource: state.mediaSource,
+                    theme: state.theme,
+                    creatorId: currentUser.uid,
+                    createdAt: Date.now()
+                };
 
-                // กำหนดขนาดสูงสุดต่อ 1 ชิ้นส่วน (700,000 ตัวอักษร เพื่อให้อยู่ในลิมิต 1MB ของ Firestore อย่างปลอดภัย)
-                const CHUNK_SIZE = 700000;
-                const rawSource = state.mediaSource || '';
-                const isChunked = state.mediaFormat === 'base64' && rawSource.length > CHUNK_SIZE;
-
-                if (!isChunked) {
-                    // กรณีไฟล์ขนาดเล็กหรือเป็นลิงก์ภายนอก: บันทึกในเอกสารเดียวตามปกติ
-                    setProgress(true, 'กำลังบันทึกข้อมูล...', 60);
-                    const docData = {
-                        title: title,
-                        sender: sender || 'ไม่ระบุชื่อ',
-                        message: message,
-                        mediaType: normalizedMediaType,
-                        mediaSource: rawSource,
-                        isChunked: false,
-                        theme: state.theme,
-                        creatorId: currentUser.uid,
-                        createdAt: Date.now()
-                    };
-
-                    const docRef = await addDoc(linksRef, docData);
-                    state.lastCreatedId = docRef.id;
-                } else {
-                    // กรณีไฟล์ขนาดใหญ่ (เช่น MP3 เต็มเพลง 3-15MB หรือวิดีโอ): แบ่งเป็นหลายชิ้นส่วน
-                    const totalChunks = Math.ceil(rawSource.length / CHUNK_SIZE);
-                    setProgress(true, `กำลังเตรียมอัปโหลดไฟล์ขนาดใหญ่ (0/${totalChunks} ส่วน)...`, 5);
-
-                    // 1. สร้างเอกสารหลักก่อนเพื่อรับ ID
-                    const mainDocRef = await addDoc(linksRef, {
-                        title: title,
-                        sender: sender || 'ไม่ระบุชื่อ',
-                        message: message,
-                        mediaType: normalizedMediaType,
-                        mediaSource: '',
-                        isChunked: true,
-                        totalChunks: totalChunks,
-                        theme: state.theme,
-                        creatorId: currentUser.uid,
-                        createdAt: Date.now()
-                    });
-
-                    const shareId = mainDocRef.id;
-                    const chunksRef = collection(db, 'artifacts', appId, 'public', 'data', 'shared_links', shareId, 'chunks');
-
-                    // 2. ทยอยอัปโหลดทีละชิ้นส่วนพร้อมอัปเดตแถบความคืบหน้า
-                    for (let i = 0; i < totalChunks; i++) {
-                        const chunkData = rawSource.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-                        const chunkDocRef = doc(chunksRef, String(i));
-                        await setDoc(chunkDocRef, {
-                            index: i,
-                            data: chunkData
-                        });
-
-                        const percent = Math.round(((i + 1) / totalChunks) * 100);
-                        setProgress(true, `กำลังอัปโหลดไฟล์ (${i + 1}/${totalChunks} ส่วน)...`, percent);
-                    }
-
-                    state.lastCreatedId = shareId;
-                }
-
-                setProgress(false);
+                const docRef = await addDoc(linksRef, docData);
+                state.lastCreatedId = docRef.id;
 
                 // สร้าง URL สำหรับแชร์
-                const shareUrl = `${window.location.origin}${window.location.pathname}?id=${state.lastCreatedId}`;
+                const shareUrl = `${window.location.origin}${window.location.pathname}?id=${docRef.id}`;
                 document.getElementById('share-url-output').value = shareUrl;
                 document.getElementById('result-box').classList.remove('hidden');
 
@@ -926,8 +763,7 @@
 
             } catch (err) {
                 console.error("Save Error:", err);
-                setProgress(false);
-                showToast("บันทึกข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง", "error");
+                showToast("บันทึกข้อมูลไม่สำเร็จ ไฟล์อาจมีขนาดใหญ่เกินไป", "error");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = originalHtml;
@@ -991,34 +827,6 @@
 
                 if (docSnap.exists()) {
                     const data = docSnap.data();
-
-                    // หากข้อมูลถูกแบ่งเป็นหลายชิ้นส่วน ให้ดึงชิ้นส่วนทั้งหมดมาประกอบรวมกัน
-                    if (data.isChunked && data.totalChunks > 0) {
-                        const loadingText = document.getElementById('loading-text');
-                        if (loadingText) loadingText.textContent = 'กำลังดาวน์โหลดไฟล์เสียง/วิดีโอ...';
-
-                        const chunksRef = collection(db, 'artifacts', appId, 'public', 'data', 'shared_links', shareId, 'chunks');
-                        const chunksSnap = await getDocs(chunksRef);
-
-                        const parts = new Array(data.totalChunks);
-                        chunksSnap.forEach((cDoc) => {
-                            const cData = cDoc.data();
-                            if (typeof cData.index === 'number') {
-                                parts[cData.index] = cData.data;
-                            }
-                        });
-
-                        const fullDataUrl = parts.join('');
-                        // แปลง Data URL เป็น Blob URL เพื่อให้เครื่องเล่นเล่นไฟล์ขนาดใหญ่ได้ลื่นไหลไม่กระตุก
-                        try {
-                            const res = await fetch(fullDataUrl);
-                            const blob = await res.blob();
-                            data.mediaSource = URL.createObjectURL(blob);
-                        } catch (convErr) {
-                            data.mediaSource = fullDataUrl;
-                        }
-                    }
-
                     setupViewerContent(data);
                 } else {
                     document.getElementById('viewer-envelope-screen').classList.add('hidden');
@@ -1171,3 +979,4 @@
     </script>
 </body>
 </html>
+```
