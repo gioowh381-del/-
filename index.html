@@ -39,48 +39,51 @@
 
                 <div>
                     <label class="block text-sm font-medium text-slate-300 mb-1.5">จากใคร (ไม่บังคับ)</label>
-                    <input type="text" id="inputSender" placeholder="เช่น ภีม, คนแอบชอบ" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    <input type="text" id="inputSender" placeholder="เช่น ภีม" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500">
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-slate-300 mb-2">เลือกสื่อที่ต้องการแนบ</label>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div class="grid grid-cols-3 gap-2">
                         <button type="button" onclick="selectMediaType('none')" id="tab-none" class="media-tab bg-indigo-600 text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-indigo-500">ข้อความอย่างเดียว</button>
-                        <button type="button" onclick="selectMediaType('mp3')" id="tab-mp3" class="media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800">ไฟล์เสียง MP3</button>
-                        <button type="button" onclick="selectMediaType('record')" id="tab-record" class="media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800">อัดเสียงสด</button>
-                        <button type="button" onclick="selectMediaType('mp4')" id="tab-mp4" class="media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800">วิดีโอ MP4</button>
+                        <button type="button" onclick="selectMediaType('mp3')" id="tab-mp3" class="media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800">ลิงก์เสียง MP3</button>
+                        <button type="button" onclick="selectMediaType('mp4')" id="tab-mp4" class="media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800">ลิงก์วิดีโอ MP4</button>
                     </div>
                 </div>
 
-                <!-- MP3 Section -->
-                <div id="panel-mp3" class="hidden bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <label class="block text-xs text-slate-400">อัปโหลดไฟล์ MP3 (สูงสุด 30MB)</label>
-                    <input type="file" id="fileMp3" accept="audio/mp3,audio/mpeg,audio/*" onchange="handleFileSelect(this, 'audio')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-indigo-600 file:text-white hover:file:bg-indigo-500">
-                    <div class="text-center text-xs text-slate-500">— หรือวางลิงก์ไฟล์ MP3 โดยตรง —</div>
-                    <input type="url" id="urlMp3" placeholder="https://example.com/song.mp3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
-                </div>
-
-                <!-- Record Section -->
-                <div id="panel-record" class="hidden bg-slate-950/70 border border-slate-800 rounded-xl p-4 text-center space-y-3">
-                    <div id="recordTimer" class="text-2xl font-mono text-rose-400 font-semibold">00:00</div>
-                    <div class="flex justify-center gap-3">
-                        <button type="button" id="btnStartRec" onclick="startRecording()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium px-4 py-2.5 rounded-xl">เริ่มอัดเสียง</button>
-                        <button type="button" id="btnStopRec" onclick="stopRecording()" disabled class="bg-slate-800 text-slate-500 text-xs font-medium px-4 py-2.5 rounded-xl cursor-not-allowed">หยุดอัด</button>
+                <!-- MP3 Direct Link Section -->
+                <div id="panel-mp3" class="hidden bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-medium text-slate-300">วางลิงก์ไฟล์ MP3 โดยตรง</label>
+                        <a href="https://catbox.moe" target="_blank" class="text-[11px] text-indigo-400 hover:underline">ฝากไฟล์ฟรีที่ Catbox.moe ↗</a>
                     </div>
-                    <audio id="recordPreview" controls class="hidden w-full h-10 mt-2"></audio>
+                    <input type="url" id="urlMp3" oninput="testMediaLink('mp3')" placeholder="https://files.catbox.moe/xxxxx.mp3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+                    
+                    <!-- Live Audio Tester -->
+                    <div id="tester-mp3" class="hidden pt-1 space-y-2">
+                        <div id="status-mp3" class="text-xs font-medium"></div>
+                        <audio id="preview-mp3" controls playsinline preload="metadata" class="w-full h-10"></audio>
+                    </div>
                 </div>
 
-                <!-- MP4 Section -->
-                <div id="panel-mp4" class="hidden bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <label class="block text-xs text-slate-400">อัปโหลดไฟล์วิดีโอ MP4 (สูงสุด 30MB)</label>
-                    <input type="file" id="fileMp4" accept="video/mp4,video/*" onchange="handleFileSelect(this, 'video')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-indigo-600 file:text-white hover:file:bg-indigo-500">
-                    <div class="text-center text-xs text-slate-500">— หรือวางลิงก์ไฟล์ MP4 โดยตรง —</div>
-                    <input type="url" id="urlMp4" placeholder="https://example.com/video.mp4" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+                <!-- MP4 Direct Link Section -->
+                <div id="panel-mp4" class="hidden bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-medium text-slate-300">วางลิงก์ไฟล์วิดีโอ MP4 โดยตรง</label>
+                        <a href="https://catbox.moe" target="_blank" class="text-[11px] text-indigo-400 hover:underline">ฝากไฟล์ฟรีที่ Catbox.moe ↗</a>
+                    </div>
+                    <input type="url" id="urlMp4" oninput="testMediaLink('mp4')" placeholder="https://files.catbox.moe/xxxxx.mp4" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+                    
+                    <!-- Live Video Tester -->
+                    <div id="tester-mp4" class="hidden pt-1 space-y-2">
+                        <div id="status-mp4" class="text-xs font-medium"></div>
+                        <video id="preview-mp4" controls playsinline preload="metadata" class="w-full rounded-xl bg-black max-h-56"></video>
+                    </div>
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-slate-300 mb-1.5">ข้อความที่ต้องการส่ง</label>
-                    <textarea id="inputMessage" rows="4" placeholder="พิมพ์ข้อความความรู้สึกของคุณที่นี่..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
+                    <textarea id="inputMessage" rows="4" placeholder="พิมพ์ข้อความของคุณที่นี่..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
                 </div>
 
                 <div>
@@ -93,38 +96,24 @@
                     </div>
                 </div>
 
-                <!-- Upload Progress -->
-                <div id="uploadStatusBox" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
-                    <div class="flex justify-between text-xs text-slate-300">
-                        <span id="uploadStatusText">กำลังอัปโหลดไฟล์...</span>
-                        <span id="uploadPercent">0%</span>
-                    </div>
-                    <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-                        <div id="uploadProgressBar" class="bg-indigo-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                </div>
-
                 <button type="button" id="btnGenerate" onclick="generateShareLink()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-indigo-600/25 transition">
                     สร้างลิงก์ส่งให้เพื่อน
                 </button>
             </div>
 
-            <!-- Share Link Result Modal/Box -->
+            <!-- Share Link Result Box -->
             <div id="resultBox" class="hidden bg-emerald-950/40 border border-emerald-500/40 rounded-2xl p-5 space-y-3">
                 <div class="text-sm font-semibold text-emerald-300">สร้างลิงก์สำเร็จแล้ว! ส่งให้เพื่อนได้เลย</div>
                 <div class="flex gap-2">
                     <input type="text" id="generatedUrlInput" readonly class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-slate-200">
                     <button type="button" onclick="copyShareLink()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-4 py-2.5 rounded-xl shrink-0">คัดลอกลิงก์</button>
                 </div>
-                <div class="flex gap-2 pt-1">
-                    <button type="button" onclick="previewGeneratedCard()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-xs text-white py-2.5 rounded-xl">ดูตัวอย่างการ์ด</button>
-                </div>
+                <button type="button" onclick="previewGeneratedCard()" class="w-full bg-slate-800 hover:bg-slate-700 text-xs text-white py-2.5 rounded-xl">ดูตัวอย่างการ์ด</button>
             </div>
         </section>
 
         <!-- VIEWER MODE -->
         <section id="viewerView" class="hidden">
-            <!-- Envelope Cover -->
             <div id="envelopeCover" class="bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center space-y-5 shadow-2xl my-8">
                 <div class="w-20 h-20 mx-auto rounded-full bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center">
                     <svg class="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
@@ -139,7 +128,6 @@
                 </button>
             </div>
 
-            <!-- Opened Card -->
             <div id="openedCard" class="hidden rounded-3xl p-6 shadow-2xl border space-y-5 transition-all">
                 <div class="space-y-1 border-b pb-4" id="cardHeaderBorder">
                     <span id="cardBadge" class="inline-block text-xs px-3 py-1 rounded-full font-medium">ข้อความถึงคุณ</span>
@@ -155,16 +143,15 @@
                         </div>
                     </div>
                     <audio id="cardAudioPlayer" controls playsinline preload="metadata" class="w-full"></audio>
-                    <p id="audioErrorMsg" class="hidden text-xs text-rose-500 text-center">ไม่สามารถโหลดไฟล์เสียงได้ ลิงก์อาจหมดอายุหรือไฟล์ถูกลบไปแล้ว</p>
+                    <p id="audioErrorMsg" class="hidden text-xs text-rose-500 text-center">ไม่สามารถเล่นไฟล์เสียงได้ ลิงก์อาจไม่รองรับการเล่นโดยตรง</p>
                 </div>
 
                 <!-- Video Player -->
                 <div id="cardVideoBox" class="hidden space-y-2">
                     <video id="cardVideoPlayer" controls playsinline preload="metadata" class="w-full rounded-2xl bg-black max-h-96"></video>
-                    <p id="videoErrorMsg" class="hidden text-xs text-rose-500 text-center">ไม่สามารถโหลดวิดีโอได้ ลิงก์อาจหมดอายุหรือไฟล์ถูกลบไปแล้ว</p>
+                    <p id="videoErrorMsg" class="hidden text-xs text-rose-500 text-center">ไม่สามารถเล่นวิดีโอได้ ลิงก์อาจไม่รองรับการเล่นโดยตรง</p>
                 </div>
 
-                <!-- Message Body -->
                 <div id="cardMessageBox" class="rounded-2xl p-4 text-base leading-relaxed whitespace-pre-wrap"></div>
 
                 <div class="pt-2 text-center space-y-3">
@@ -180,90 +167,23 @@
     <script>
         let currentMediaType = 'none';
         let currentTheme = 'dark';
-        let selectedFile = null;
-        let recordedBlob = null;
-        let mediaRecorder = null;
-        let recordChunks = [];
-        let recordInterval = null;
-        let recordSeconds = 0;
+        let mediaReady = { mp3: false, mp4: false };
+        let testTimers = { mp3: null, mp4: null };
 
         function selectMediaType(type) {
             currentMediaType = type;
             document.querySelectorAll('.media-tab').forEach(btn => {
                 btn.className = 'media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800';
             });
-            const activeTab = document.getElementById('tab-' + type);
-            if (activeTab) {
-                activeTab.className = 'media-tab bg-indigo-600 text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-indigo-500';
-            }
-            ['mp3', 'record', 'mp4'].forEach(p => {
-                document.getElementById('panel-' + p).classList.add('hidden');
-            });
-            if (type !== 'none') {
-                document.getElementById('panel-' + type).classList.remove('hidden');
-            }
+            document.getElementById('tab-' + type).className = 'media-tab bg-indigo-600 text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-indigo-500';
+            ['mp3', 'mp4'].forEach(p => document.getElementById('panel-' + p).classList.add('hidden'));
+            if (type !== 'none') document.getElementById('panel-' + type).classList.remove('hidden');
         }
 
         function selectTheme(theme) {
             currentTheme = theme;
             document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('ring-2', 'ring-indigo-500'));
             document.getElementById('theme-' + theme).classList.add('ring-2', 'ring-indigo-500');
-        }
-
-        function handleFileSelect(input, kind) {
-            const file = input.files[0];
-            if (!file) return;
-            const maxBytes = 30 * 1024 * 1024; // 30MB
-            if (file.size > maxBytes) {
-                alert('ไฟล์มีขนาดใหญ่เกิน 30MB กรุณาเลือกไฟล์ที่เล็กกว่านี้');
-                input.value = '';
-                selectedFile = null;
-                return;
-            }
-            selectedFile = file;
-        }
-
-        async function startRecording() {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                recordChunks = [];
-                recordedBlob = null;
-                mediaRecorder = new MediaRecorder(stream);
-                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordChunks.push(e.data); };
-                mediaRecorder.onstop = () => {
-                    recordedBlob = new Blob(recordChunks, { type: 'audio/webm' });
-                    const preview = document.getElementById('recordPreview');
-                    preview.src = URL.createObjectURL(recordedBlob);
-                    preview.classList.remove('hidden');
-                    stream.getTracks().forEach(t => t.stop());
-                };
-                mediaRecorder.start();
-                recordSeconds = 0;
-                document.getElementById('recordTimer').textContent = '00:00';
-                recordInterval = setInterval(() => {
-                    recordSeconds++;
-                    const m = String(Math.floor(recordSeconds / 60)).padStart(2, '0');
-                    const s = String(recordSeconds % 60).padStart(2, '0');
-                    document.getElementById('recordTimer').textContent = `${m}:${s}`;
-                }, 1000);
-                document.getElementById('btnStartRec').disabled = true;
-                document.getElementById('btnStartRec').classList.add('opacity-50');
-                document.getElementById('btnStopRec').disabled = false;
-                document.getElementById('btnStopRec').className = 'bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-4 py-2.5 rounded-xl';
-            } catch (err) {
-                alert('ไม่สามารถเข้าถึงไมโครโฟนได้ กรุณาอนุญาตการใช้ไมโครโฟนบนเบราว์เซอร์');
-            }
-        }
-
-        function stopRecording() {
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-                mediaRecorder.stop();
-                clearInterval(recordInterval);
-                document.getElementById('btnStartRec').disabled = false;
-                document.getElementById('btnStartRec').classList.remove('opacity-50');
-                document.getElementById('btnStopRec').disabled = true;
-                document.getElementById('btnStopRec').className = 'bg-slate-800 text-slate-500 text-xs font-medium px-4 py-2.5 rounded-xl cursor-not-allowed';
-            }
         }
 
         function normalizeDirectMediaUrl(rawUrl) {
@@ -281,48 +201,41 @@
             return url;
         }
 
-        async function uploadFileToCloud(fileOrBlob, filename) {
-            const statusBox = document.getElementById('uploadStatusBox');
-            const statusText = document.getElementById('uploadStatusText');
-            const progressBar = document.getElementById('uploadProgressBar');
-            const percentText = document.getElementById('uploadPercent');
-            statusBox.classList.remove('hidden');
-            statusText.textContent = 'กำลังอัปโหลดไฟล์ขึ้นคลาวด์...';
-            progressBar.style.width = '30%';
-            percentText.textContent = '30%';
+        function testMediaLink(type) {
+            clearTimeout(testTimers[type]);
+            mediaReady[type] = false;
+            const input = document.getElementById(type === 'mp3' ? 'urlMp3' : 'urlMp4');
+            const tester = document.getElementById('tester-' + type);
+            const status = document.getElementById('status-' + type);
+            const player = document.getElementById('preview-' + type);
 
-            // Primary: tmpfiles.org
-            try {
-                const formData = new FormData();
-                formData.append('file', fileOrBlob, filename);
-                const res = await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: formData });
-                const data = await res.json();
-                if (data && data.status === 'success' && data.data && data.data.url) {
-                    progressBar.style.width = '100%';
-                    percentText.textContent = '100%';
-                    return normalizeDirectMediaUrl(data.data.url);
-                }
-            } catch (e) { console.warn('Primary upload failed, trying backup...', e); }
+            const cleanUrl = normalizeDirectMediaUrl(input.value);
+            if (!cleanUrl || !cleanUrl.startsWith('http')) {
+                tester.classList.add('hidden');
+                player.removeAttribute('src');
+                return;
+            }
 
-            // Backup: litterbox.catbox.moe (72h)
-            statusText.textContent = 'กำลังอัปโหลดผ่านเซิร์ฟเวอร์สำรอง...';
-            progressBar.style.width = '65%';
-            percentText.textContent = '65%';
-            try {
-                const formData2 = new FormData();
-                formData2.append('reqtype', 'fileupload');
-                formData2.append('time', '72h');
-                formData2.append('fileToUpload', fileOrBlob, filename);
-                const res2 = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: formData2 });
-                const textUrl = (await res2.text()).trim();
-                if (textUrl.startsWith('http')) {
-                    progressBar.style.width = '100%';
-                    percentText.textContent = '100%';
-                    return textUrl;
-                }
-            } catch (e2) { console.warn('Backup upload failed', e2); }
+            tester.classList.remove('hidden');
+            status.className = 'text-xs font-medium text-amber-400';
+            status.textContent = 'กำลังตรวจสอบไฟล์...';
 
-            throw new Error('อัปโหลดไฟล์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตหรือลองวางลิงก์ไฟล์แทน');
+            testTimers[type] = setTimeout(() => {
+                player.src = cleanUrl;
+                player.load();
+
+                player.onloadedmetadata = () => {
+                    mediaReady[type] = true;
+                    status.className = 'text-xs font-medium text-emerald-400';
+                    status.textContent = 'ไฟล์พร้อมใช้งาน! ลองกดเล่นด้านล่างเพื่อเช็กเสียง/ภาพได้เลย';
+                };
+
+                player.onerror = () => {
+                    mediaReady[type] = false;
+                    status.className = 'text-xs font-medium text-rose-400';
+                    status.textContent = 'โหลดไฟล์ไม่ได้! ลิงก์นี้อาจเป็นหน้าเว็บดาวน์โหลดไม่ใช่ลิงก์ไฟล์ตรง (แนะนำใช้ Catbox.moe)';
+                };
+            }, 400);
         }
 
         function encodePayload(obj) {
@@ -344,72 +257,43 @@
             } catch (e) { return null; }
         }
 
-        async function generateShareLink() {
-            const btn = document.getElementById('btnGenerate');
+        function generateShareLink() {
             const title = document.getElementById('inputTitle').value.trim() || 'ข้อความถึงคุณ';
             const sender = document.getElementById('inputSender').value.trim();
             const message = document.getElementById('inputMessage').value.trim();
 
             if (!message && currentMediaType === 'none') {
-                alert('กรุณาพิมพ์ข้อความหรือเลือกแนบไฟล์เสียง/วิดีโอก่อนสร้างลิงก์');
+                alert('กรุณาพิมพ์ข้อความหรือเลือกแนบลิงก์เสียง/วิดีโอก่อนสร้างลิงก์');
                 return;
             }
 
-            btn.disabled = true;
-            btn.textContent = 'กำลังสร้างลิงก์...';
-
-            try {
-                let mediaUrl = '';
-                let finalType = currentMediaType;
-
-                if (currentMediaType === 'mp3') {
-                    const urlInput = document.getElementById('urlMp3').value.trim();
-                    if (selectedFile) {
-                        mediaUrl = await uploadFileToCloud(selectedFile, selectedFile.name || 'audio.mp3');
-                    } else if (urlInput) {
-                        mediaUrl = normalizeDirectMediaUrl(urlInput);
-                    } else {
-                        throw new Error('กรุณาเลือกไฟล์ MP3 หรือวางลิงก์ไฟล์เสียง');
-                    }
-                } else if (currentMediaType === 'record') {
-                    if (!recordedBlob) throw new Error('กรุณาอัดเสียงก่อนสร้างลิงก์');
-                    mediaUrl = await uploadFileToCloud(recordedBlob, 'voice-note.webm');
-                    finalType = 'mp3';
-                } else if (currentMediaType === 'mp4') {
-                    const urlInput = document.getElementById('urlMp4').value.trim();
-                    if (selectedFile) {
-                        mediaUrl = await uploadFileToCloud(selectedFile, selectedFile.name || 'video.mp4');
-                    } else if (urlInput) {
-                        mediaUrl = normalizeDirectMediaUrl(urlInput);
-                    } else {
-                        throw new Error('กรุณาเลือกไฟล์ MP4 หรือวางลิงก์วิดีโอ');
-                    }
-                }
-
-                const payload = {
-                    t: title,
-                    s: sender,
-                    m: message,
-                    mt: finalType,
-                    mu: mediaUrl,
-                    th: currentTheme,
-                    d: new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-                };
-
-                const hash = encodePayload(payload);
-                const baseUrl = window.location.origin + window.location.pathname;
-                const fullLink = `${baseUrl}#v=${hash}`;
-
-                document.getElementById('generatedUrlInput').value = fullLink;
-                document.getElementById('resultBox').classList.remove('hidden');
-                document.getElementById('uploadStatusBox').classList.add('hidden');
-            } catch (err) {
-                alert(err.message || 'เกิดข้อผิดพลาดในการสร้างลิงก์');
-                document.getElementById('uploadStatusBox').classList.add('hidden');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'สร้างลิงก์ส่งให้เพื่อน';
+            let mediaUrl = '';
+            if (currentMediaType === 'mp3') {
+                mediaUrl = normalizeDirectMediaUrl(document.getElementById('urlMp3').value);
+                if (!mediaUrl) { alert('กรุณาวางลิงก์ไฟล์ MP3 ก่อน'); return; }
+                if (!mediaReady.mp3) { alert('ลิงก์เสียงยังโหลดไม่ผ่าน กรุณารอสักครู่หรือเปลี่ยนลิงก์ไฟล์ตรง'); return; }
+            } else if (currentMediaType === 'mp4') {
+                mediaUrl = normalizeDirectMediaUrl(document.getElementById('urlMp4').value);
+                if (!mediaUrl) { alert('กรุณาวางลิงก์ไฟล์ MP4 ก่อน'); return; }
+                if (!mediaReady.mp4) { alert('ลิงก์วิดีโอยังโหลดไม่ผ่าน กรุณารอสักครู่หรือเปลี่ยนลิงก์ไฟล์ตรง'); return; }
             }
+
+            const payload = {
+                t: title,
+                s: sender,
+                m: message,
+                mt: currentMediaType,
+                mu: mediaUrl,
+                th: currentTheme,
+                d: new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+            };
+
+            const hash = encodePayload(payload);
+            const baseUrl = window.location.origin + window.location.pathname;
+            const fullLink = `${baseUrl}#v=${hash}`;
+
+            document.getElementById('generatedUrlInput').value = fullLink;
+            document.getElementById('resultBox').classList.remove('hidden');
         }
 
         function copyShareLink() {
@@ -417,7 +301,7 @@
             input.select();
             input.setSelectionRange(0, 99999);
             navigator.clipboard.writeText(input.value).then(() => {
-                alert('คัดลอกลิงก์เรียบร้อยแล้ว! นำไปวางส่งให้เพื่อนได้เลย');
+                alert('คัดลอกลิงก์เรียบร้อยแล้ว! ส่งให้เพื่อนได้เลย');
             }).catch(() => {
                 document.execCommand('copy');
                 alert('คัดลอกลิงก์เรียบร้อยแล้ว!');
