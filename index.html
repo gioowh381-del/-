@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -13,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- โหลด Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- โหลด LZ-String สำหรับบีบอัดข้อมูลลงในลิงก์อย่างปลอดภัยและรวดเร็ว -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
     <style>
         body {
             font-family: 'Prompt', 'Inter', sans-serif;
@@ -71,18 +72,16 @@
     <!-- กล่องแจ้งเตือนแบบกำหนดเอง (แทน alert) -->
     <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- หน้าจอโหลดข้อมูลเริ่มต้น -->
-    <div id="loading-screen" class="fixed inset-0 bg-slate-950 z-40 flex flex-col items-center justify-center p-6 transition-opacity duration-300">
-        <div class="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-        <p class="text-slate-300 text-base font-medium" id="loading-text">กำลังเตรียมระบบ...</p>
-    </div>
-
-    <!-- ส่วนหัวเว็บ (Header) -->
+    <!-- ส่วนหัวเว็บ (Header) เรียบง่าย ไม่มีโลโก้หรือชื่อแบรนด์ -->
     <header id="app-header" class="w-full border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-end">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between min-h-[52px]">
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>พร้อมใช้งาน</span>
+            </div>
             <button id="header-create-btn" onclick="switchToCreator()" class="hidden text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-xl border border-slate-700 transition flex items-center gap-1.5">
                 <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>สร้างลิงก์ใหม่</span>
+                <span>สร้างการ์ดของคุณเอง</span>
             </button>
         </div>
     </header>
@@ -93,10 +92,10 @@
         <!-- ========================================== -->
         <!-- โหมดผู้สร้าง (CREATOR MODE)                  -->
         <!-- ========================================== -->
-        <section id="creator-view" class="hidden space-y-6">
+        <section id="creator-view" class="space-y-6">
             <div class="text-center space-y-1.5 mb-2">
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">สร้างลิงก์ข้อความและสื่อ</h2>
-                <p class="text-sm text-slate-400">ใส่ข้อความ เพลง MP3 อัดเสียง หรือวิดีโอ MP4 แล้วส่งลิงก์ให้เพื่อนเปิดดู</p>
+                <h1 class="text-2xl sm:text-3xl font-bold text-white">สร้างลิงก์ข้อความ เสียง และวิดีโอ</h1>
+                <p class="text-sm text-slate-400">ใส่ข้อความ เพลง MP3 อัดเสียงสด หรือวิดีโอ MP4 แล้วส่งลิงก์ให้เพื่อนเปิดดู</p>
             </div>
 
             <!-- ฟอร์มหลัก -->
@@ -106,12 +105,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-slate-300 mb-1.5">หัวข้อ / ชื่อเรื่อง <span class="text-rose-400">*</span></label>
-                        <input type="text" id="input-title" maxlength="80" placeholder="เช่น เพลงนี้ให้แกนะ, ความในใจ..." 
+                        <input type="text" id="input-title" maxlength="100" placeholder="เช่น เพลงนี้ให้แกนะ, ความในใจ..." 
                             class="w-full bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-300 mb-1.5">ชื่อผู้ส่ง (ไม่บังคับ)</label>
-                        <input type="text" id="input-sender" maxlength="50" placeholder="เช่น เพื่อนสนิท, คนแอบชอบ..." 
+                        <input type="text" id="input-sender" maxlength="60" placeholder="เช่น เพื่อนสนิท, คนแอบชอบ..." 
                             class="w-full bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition">
                     </div>
                 </div>
@@ -119,7 +118,7 @@
                 <!-- 2. ข้อความ -->
                 <div>
                     <label class="block text-sm font-medium text-slate-300 mb-1.5">ข้อความถึงผู้รับ</label>
-                    <textarea id="input-message" rows="3" maxlength="1000" placeholder="พิมพ์ข้อความหรือคำบรรยายที่อยากบอกเพื่อน..." 
+                    <textarea id="input-message" rows="3" maxlength="2000" placeholder="พิมพ์ข้อความหรือคำบรรยายที่อยากบอกเพื่อน..." 
                         class="w-full bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition resize-none"></textarea>
                 </div>
 
@@ -154,21 +153,25 @@
                         
                         <!-- โหมดข้อความอย่างเดียว -->
                         <div id="panel-text" class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center text-xs text-slate-400">
-                            แสดงเฉพาะการ์ดข้อความสวยๆ ตามธีมที่คุณเลือก
+                            แสดงเฉพาะการ์ดข้อความตามธีมที่คุณเลือก
                         </div>
 
                         <!-- โหมดไฟล์เสียง MP3 -->
                         <div id="panel-audio" class="hidden space-y-3 p-4 rounded-xl bg-slate-950 border border-slate-800">
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-dashed border-slate-700 rounded-xl p-3.5 text-sm text-slate-300 transition">
+                            <div class="flex flex-col gap-2.5">
+                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-dashed border-slate-700 rounded-xl p-4 text-sm text-slate-300 transition">
                                     <i data-lucide="upload" class="w-4 h-4 text-indigo-400"></i>
-                                    <span>อัปโหลดไฟล์ MP3 (ไม่เกิน 700KB)</span>
-                                    <input type="file" id="file-audio" accept="audio/mp3,audio/mpeg,audio/wav,audio/ogg" class="hidden" onchange="handleFileUpload(event, 'audio')">
+                                    <span>อัปโหลดไฟล์ MP3 / เสียง (รองรับสูงสุด 30MB)</span>
+                                    <input type="file" id="file-audio" accept="audio/*" class="hidden" onchange="handleFileSelect(event, 'audio')">
+                                </label>
+                                <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none px-1">
+                                    <input type="checkbox" id="opt-compress-audio" class="rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-indigo-500">
+                                    <span>บีบอัดขนาดไฟล์เสียงก่อนส่ง (แนะนำสำหรับไฟล์ขนาดใหญ่มากให้โหลดไวขึ้น)</span>
                                 </label>
                             </div>
                             <div class="relative flex py-1 items-center">
                                 <div class="flex-grow border-t border-slate-800"></div>
-                                <span class="flex-shrink mx-3 text-[11px] text-slate-500">หรือวางลิงก์ไฟล์ MP3 ภายนอก (รองรับไฟล์ใหญ่)</span>
+                                <span class="flex-shrink mx-3 text-[11px] text-slate-500">หรือวางลิงก์ไฟล์ MP3 ภายนอก (ไม่จำกัดขนาด)</span>
                                 <div class="flex-grow border-t border-slate-800"></div>
                             </div>
                             <input type="url" id="url-audio" placeholder="https://example.com/song.mp3" oninput="handleUrlInput('audio')"
@@ -177,7 +180,7 @@
 
                         <!-- โหมดอัดเสียงสด -->
                         <div id="panel-record" class="hidden space-y-3 p-4 rounded-xl bg-slate-950 border border-slate-800 text-center">
-                            <p class="text-xs text-slate-400">กดปุ่มเพื่ออัดเสียงพูดหรือร้องเพลง (สูงสุดประมาณ 45 วินาที)</p>
+                            <p class="text-xs text-slate-400">กดปุ่มเพื่ออัดเสียงพูดหรือร้องเพลง (สูงสุด 60 วินาที)</p>
                             <div class="flex items-center justify-center gap-3 py-2">
                                 <button type="button" id="btn-record-toggle" onclick="toggleRecording()"
                                     class="px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium flex items-center gap-2 shadow-lg shadow-rose-600/20 transition">
@@ -191,19 +194,30 @@
                         <!-- โหมดวิดีโอ MP4 -->
                         <div id="panel-video" class="hidden space-y-3 p-4 rounded-xl bg-slate-950 border border-slate-800">
                             <div class="flex flex-col sm:flex-row gap-2">
-                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-dashed border-slate-700 rounded-xl p-3.5 text-sm text-slate-300 transition">
+                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-dashed border-slate-700 rounded-xl p-4 text-sm text-slate-300 transition">
                                     <i data-lucide="film" class="w-4 h-4 text-indigo-400"></i>
-                                    <span>อัปโหลดคลิป MP4 สั้นๆ (ไม่เกิน 700KB)</span>
-                                    <input type="file" id="file-video" accept="video/mp4,video/webm" class="hidden" onchange="handleFileUpload(event, 'video')">
+                                    <span>อัปโหลดคลิป MP4 (รองรับสูงสุด 30MB)</span>
+                                    <input type="file" id="file-video" accept="video/mp4,video/webm,video/*" class="hidden" onchange="handleFileSelect(event, 'video')">
                                 </label>
                             </div>
                             <div class="relative flex py-1 items-center">
                                 <div class="flex-grow border-t border-slate-800"></div>
-                                <span class="flex-shrink mx-3 text-[11px] text-slate-500">หรือวางลิงก์ไฟล์ MP4 ภายนอก (รองรับไฟล์ใหญ่)</span>
+                                <span class="flex-shrink mx-3 text-[11px] text-slate-500">หรือวางลิงก์ไฟล์ MP4 ภายนอก (ไม่จำกัดขนาด)</span>
                                 <div class="flex-grow border-t border-slate-800"></div>
                             </div>
                             <input type="url" id="url-video" placeholder="https://example.com/video.mp4" oninput="handleUrlInput('video')"
                                 class="w-full bg-slate-900 border border-slate-800 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none">
+                        </div>
+
+                        <!-- แถบแสดงสถานะการประมวลผล/อัปโหลดไฟล์ -->
+                        <div id="upload-progress-box" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span id="upload-progress-text" class="text-indigo-300 font-medium">กำลังอัปโหลดไฟล์...</span>
+                                <span id="upload-progress-percent" class="text-slate-400 font-mono">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
+                                <div id="upload-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-200" style="width: 0%"></div>
+                            </div>
                         </div>
 
                         <!-- กล่องแสดงตัวอย่างสื่อที่เลือก/อัปโหลดแล้ว -->
@@ -305,11 +319,11 @@
         <!-- ========================================== -->
         <section id="viewer-view" class="hidden w-full">
             
-            <!-- 1. หน้าจอต้อนรับก่อนเปิดกล่อง/ซองจดหมาย -->
+            <!-- 1. หน้าจอต้อนรับก่อนเปิดซองจดหมาย -->
             <div id="viewer-envelope-screen" class="max-w-md mx-auto text-center space-y-6 py-8">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300">
                     <i data-lucide="mail" class="w-3.5 h-3.5 text-indigo-400"></i>
-                    <span>มีข้อความพิเศษส่งถึงคุณ</span>
+                    <span>มีข้อความส่งถึงคุณ</span>
                 </div>
 
                 <!-- กราฟิกซองจดหมายแบบอินเทอร์แอคทีฟ -->
@@ -324,7 +338,7 @@
 
                 <div class="space-y-2">
                     <h2 id="envelope-sender-text" class="text-xl font-bold text-white">ใครบางคนส่งบางอย่างให้คุณ</h2>
-                    <p class="text-sm text-slate-400">แตะที่ซองจดหมายด้านบนเพื่อเปิดดู</p>
+                    <p class="text-sm text-slate-400">แตะเพื่อเปิดข้อความ</p>
                 </div>
             </div>
 
@@ -388,7 +402,7 @@
                     <button type="button" onclick="switchToCreator()" id="btn-viewer-create"
                         class="w-full sm:w-auto px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition shadow-md">
                         <i data-lucide="pen-tool" class="w-4 h-4"></i>
-                        <span>สร้างลิงก์ของคุณเองบ้าง</span>
+                        <span>สร้างการ์ดของคุณเอง</span>
                     </button>
                 </div>
             </div>
@@ -399,7 +413,7 @@
                     <i data-lucide="alert-circle" class="w-6 h-6"></i>
                 </div>
                 <h3 class="text-lg font-bold text-white">ไม่พบข้อมูลลิงก์นี้</h3>
-                <p class="text-sm text-slate-400">ลิงก์อาจไม่ถูกต้อง หรือข้อมูลถูกลบออกจากระบบแล้ว</p>
+                <p class="text-sm text-slate-400">ลิงก์อาจไม่ถูกต้อง หรือข้อมูลหมดอายุแล้ว</p>
                 <button type="button" onclick="switchToCreator()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition">
                     ไปหน้าสร้างลิงก์ใหม่
                 </button>
@@ -408,30 +422,21 @@
 
     </main>
 
-    <!-- ส่วนท้ายเว็บ -->
+    <!-- ส่วนท้ายเว็บเรียบง่าย -->
     <footer class="w-full py-5 text-center text-xs text-slate-500 border-t border-slate-900">
         พื้นที่แบ่งปันเสียง เพลง วิดีโอ และข้อความ
     </footer>
 
-    <!-- สคริปต์เชื่อมต่อ Firebase และลอจิกการทำงานทั้งหมด -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // ตั้งค่า Firebase จากตัวแปรสภาพแวดล้อม
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'echolink-default-app';
-
-        let app, auth, db, currentUser = null;
-
-        // สถานะของแอปพลิเคชัน
+    <!-- สคริปต์การทำงานแบบ Standalone 100% (เปิดได้ทันที 0 วินาที ไม่ค้างหน้าโหลด) -->
+    <script>
+        // สถานะหลักของแอปพลิเคชัน
         let state = {
-            mediaType: 'text', // 'text', 'audio', 'record', 'video'
-            mediaSource: '',   // Base64 Data URL หรือ External URL
-            mediaFormat: '',   // 'base64' หรือ 'url'
+            mediaType: 'text',      // 'text', 'audio', 'record', 'video'
+            selectedFile: null,     // ออบเจกต์ File หรือ Blob กรณีอัปโหลด/อัดเสียง
+            externalUrl: '',        // ลิงก์ URL ภายนอกกรณีวางลิงก์เอง
+            previewUrl: '',         // ObjectURL สำหรับเล่นตัวอย่างในเครื่อง
             theme: 'minimal-dark',
-            lastCreatedId: null
+            lastShareUrl: ''
         };
 
         // ตัวแปรสำหรับการอัดเสียง
@@ -441,15 +446,15 @@
         let recordInterval = null;
         let recordSeconds = 0;
 
-        // ฟังก์ชันแสดงการแจ้งเตือนแบบกำหนดเอง (แทน alert)
-        window.showToast = function(message, type = 'info') {
+        // ฟังก์ชันแจ้งเตือน Toast (แทนการใช้ alert)
+        function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             
             const colors = {
-                info: 'bg-slate-800 border-slate-700 text-white',
-                success: 'bg-emerald-900/95 border-emerald-600 text-emerald-100',
-                error: 'bg-rose-900/95 border-rose-600 text-rose-100'
+                info: 'bg-slate-800 border-slate-700 text-slate-100',
+                success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/90 border-rose-500/50 text-rose-200'
             };
             const icons = {
                 info: 'info',
@@ -461,57 +466,51 @@
             toast.innerHTML = `<i data-lucide="${icons[type]}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
             
             container.appendChild(toast);
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
 
             setTimeout(() => {
                 toast.classList.add('opacity-0', '-translate-y-2');
                 setTimeout(() => toast.remove(), 300);
             }, 3500);
-        };
+        }
 
-        // เริ่มต้นระบบและตรวจสอบการยืนยันตัวตน
-        async function initApp() {
-            lucide.createIcons();
+        // อัปเดตแถบความคืบหน้าการอัปโหลด
+        function setProgress(show, text = '', percent = 0) {
+            const box = document.getElementById('upload-progress-box');
+            const textEl = document.getElementById('upload-progress-text');
+            const pctEl = document.getElementById('upload-progress-percent');
+            const barEl = document.getElementById('upload-progress-bar');
 
-            try {
-                if (firebaseConfig) {
-                    app = initializeApp(firebaseConfig);
-                    auth = getAuth(app);
-                    db = getFirestore(app);
-
-                    // ทำการยืนยันตัวตนก่อนใช้งาน Firestore เสมอ
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                        currentUser = cred.user;
-                    } else {
-                        const cred = await signInAnonymously(auth);
-                        currentUser = cred.user;
-                    }
-                }
-            } catch (err) {
-                console.error("Firebase Init Error:", err);
-                showToast("เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล", "error");
+            if (!show) {
+                box.classList.add('hidden');
+                return;
             }
+            box.classList.remove('hidden');
+            textEl.textContent = text;
+            pctEl.textContent = `${Math.round(percent)}%`;
+            barEl.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+        }
 
-            // ตรวจสอบพารามิเตอร์ ?id= ใน URL เพื่อแยกว่าเป็นหน้าสร้างหรือหน้าเปิดดู
-            const urlParams = new URLSearchParams(window.location.search);
-            const shareId = urlParams.get('id');
+        // เริ่มต้นระบบทันทีโดยไม่ต้องรอโหลดหน้าจอ
+        function initApp() {
+            if (window.lucide) lucide.createIcons();
 
-            if (shareId) {
-                await loadViewerMode(shareId);
+            // ตรวจสอบข้อมูลใน URL Hash (#v=...) หรือ Query (?v=...)
+            const hash = window.location.hash;
+            const params = new URLSearchParams(window.location.search);
+
+            if (hash && hash.startsWith('#v=')) {
+                const encoded = hash.substring(3);
+                loadViewerFromHash(encoded);
+            } else if (params.get('v')) {
+                loadViewerFromHash(params.get('v'));
             } else {
                 switchToCreator(false);
             }
-
-            // ซ่อนหน้าจอโหลด
-            const loader = document.getElementById('loading-screen');
-            loader.classList.add('opacity-0');
-            setTimeout(() => loader.classList.add('hidden'), 300);
         }
 
         // สลับไปหน้าสร้างลิงก์ (Creator Mode)
         window.switchToCreator = function(updateUrl = true) {
-            // หยุดเล่นสื่อในหน้า Viewer ถ้ามี
             const vAudio = document.getElementById('viewer-audio-player');
             const vVideo = document.getElementById('viewer-video-player');
             if (vAudio) vAudio.pause();
@@ -532,7 +531,6 @@
             state.mediaType = type;
             clearMedia();
 
-            // อัปเดตสไตล์ปุ่มแท็บ
             document.querySelectorAll('.media-tab').forEach(btn => {
                 btn.classList.remove('active', 'border-indigo-500', 'bg-indigo-500/15', 'text-indigo-300');
                 btn.classList.add('border-slate-800', 'bg-slate-950', 'text-slate-400');
@@ -541,38 +539,47 @@
             activeTab.classList.remove('border-slate-800', 'bg-slate-950', 'text-slate-400');
             activeTab.classList.add('active', 'border-indigo-500', 'bg-indigo-500/15', 'text-indigo-300');
 
-            // ซ่อนทุก Panel แล้วเปิดเฉพาะอันที่เลือก
             ['text', 'audio', 'record', 'video'].forEach(p => {
                 document.getElementById(`panel-${p}`).classList.add('hidden');
             });
             document.getElementById(`panel-${type}`).classList.remove('hidden');
         };
 
-        // จัดการอัปโหลดไฟล์ MP3 หรือ MP4 (แปลงเป็น Base64 เพื่อเก็บใน Firestore)
-        window.handleFileUpload = function(event, type) {
+        // เลือกธีมการ์ด
+        window.selectTheme = function(themeName) {
+            state.theme = themeName;
+            document.querySelectorAll('.theme-card').forEach(card => {
+                card.classList.remove('active', 'border-2', 'border-indigo-500');
+                card.classList.add('border', 'border-slate-800');
+            });
+            const activeCard = document.getElementById(`theme-${themeName}`);
+            activeCard.classList.remove('border', 'border-slate-800');
+            activeCard.classList.add('active', 'border-2', 'border-indigo-500');
+        };
+
+        // จัดการเมื่อเลือกไฟล์ MP3 หรือ MP4 (รองรับสูงสุด 30MB)
+        window.handleFileSelect = function(event, type) {
             const file = event.target.files[0];
             if (!file) return;
 
-            // จำกัดขนาดไฟล์ไม่เกิน 750KB เนื่องจากข้อจำกัดขนาดเอกสาร Firestore (1MB)
-            const maxSize = 750 * 1024;
+            const maxSize = 30 * 1024 * 1024; // 30MB
             if (file.size > maxSize) {
-                showToast("ไฟล์มีขนาดใหญ่เกิน 700KB กรุณาใช้ไฟล์ที่สั้นลง หรือวางลิงก์ภายนอกแทน", "error");
+                showToast("ไฟล์มีขนาดใหญ่เกิน 30MB กรุณาเลือกไฟล์ที่เล็กลง หรือวางลิงก์ภายนอกแทน", "error");
                 event.target.value = '';
                 return;
             }
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                state.mediaSource = e.target.result;
-                state.mediaFormat = 'base64';
-                
-                // ล้างช่องกรอก URL เพื่อไม่ให้สับสน
-                if (type === 'audio') document.getElementById('url-audio').value = '';
-                if (type === 'video') document.getElementById('url-video').value = '';
+            state.selectedFile = file;
+            state.externalUrl = '';
 
-                showMediaPreview(type, state.mediaSource, `ไฟล์: ${file.name}`);
-            };
-            reader.readAsDataURL(file);
+            if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+            state.previewUrl = URL.createObjectURL(file);
+
+            if (type === 'audio') document.getElementById('url-audio').value = '';
+            if (type === 'video') document.getElementById('url-video').value = '';
+
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+            showMediaPreview(type, state.previewUrl, `ไฟล์: ${file.name} (${sizeMB} MB)`);
         };
 
         // จัดการเมื่อวางลิงก์ MP3 / MP4 ภายนอก
@@ -583,12 +590,11 @@
                 return;
             }
 
-            // ล้าง input file
             const fileInput = document.getElementById(`file-${type}`);
             if (fileInput) fileInput.value = '';
 
-            state.mediaSource = urlInput;
-            state.mediaFormat = 'url';
+            state.selectedFile = null;
+            state.externalUrl = urlInput;
             showMediaPreview(type, urlInput, 'ลิงก์สื่อภายนอก');
         };
 
@@ -601,9 +607,7 @@
             if (!isRecording) {
                 try {
                     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    // บีบอัดบิตเรตให้เหมาะกับการเก็บข้อมูลออนไลน์
-                    const options = { audioBitsPerSecond: 32000 };
-                    mediaRecorder = new MediaRecorder(stream, options);
+                    mediaRecorder = new MediaRecorder(stream);
                     audioChunks = [];
 
                     mediaRecorder.ondataavailable = (e) => {
@@ -612,17 +616,14 @@
 
                     mediaRecorder.onstop = () => {
                         const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-                        if (audioBlob.size > 750 * 1024) {
-                            showToast("เสียงที่อัดยาวเกินไป กรุณาอัดให้สั้นลง", "error");
-                            return;
-                        }
-                        const reader = new FileReader();
-                        reader.onload = (e) => {
-                            state.mediaSource = e.target.result;
-                            state.mediaFormat = 'base64';
-                            showMediaPreview('audio', state.mediaSource, `เสียงที่อัด (${recordSeconds} วินาที)`);
-                        };
-                        reader.readAsDataURL(audioBlob);
+                        const recordedFile = new File([audioBlob], `voice_${Date.now()}.webm`, { type: 'audio/webm' });
+                        
+                        state.selectedFile = recordedFile;
+                        state.externalUrl = '';
+                        if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+                        state.previewUrl = URL.createObjectURL(audioBlob);
+
+                        showMediaPreview('audio', state.previewUrl, `เสียงที่อัด (${recordSeconds} วินาที)`);
                         stream.getTracks().forEach(track => track.stop());
                     };
 
@@ -641,15 +642,13 @@
                         const secs = String(recordSeconds % 60).padStart(2, '0');
                         timerEl.textContent = `${mins}:${secs}`;
 
-                        // หยุดอัตโนมัติที่ 45 วินาทีเพื่อคุมขนาดไฟล์
-                        if (recordSeconds >= 45) {
+                        if (recordSeconds >= 60) {
                             toggleRecording();
-                            showToast("ครบกำหนดเวลาอัดเสียงสูงสุด 45 วินาทีแล้ว", "info");
+                            showToast("ครบกำหนดเวลาอัดเสียงสูงสุด 60 วินาทีแล้ว", "info");
                         }
                     }, 1000);
 
                 } catch (err) {
-                    console.error("Mic error:", err);
                     showToast("ไม่สามารถเข้าถึงไมโครโฟนได้ กรุณาอนุญาตการใช้งานไมค์", "error");
                 }
             } else {
@@ -680,34 +679,164 @@
 
         // ล้างข้อมูลสื่อที่เลือก
         window.clearMedia = function() {
-            state.mediaSource = '';
-            state.mediaFormat = '';
+            state.selectedFile = null;
+            state.externalUrl = '';
+            if (state.previewUrl) {
+                URL.revokeObjectURL(state.previewUrl);
+                state.previewUrl = '';
+            }
+            setProgress(false);
             document.getElementById('media-preview-box').classList.add('hidden');
             document.getElementById('media-preview-player').innerHTML = '';
-            
+
             const fAudio = document.getElementById('file-audio');
-            const uAudio = document.getElementById('url-audio');
             const fVideo = document.getElementById('file-video');
+            const uAudio = document.getElementById('url-audio');
             const uVideo = document.getElementById('url-video');
             if (fAudio) fAudio.value = '';
-            if (uAudio) uAudio.value = '';
             if (fVideo) fVideo.value = '';
+            if (uAudio) uAudio.value = '';
             if (uVideo) uVideo.value = '';
         };
 
-        // เลือกธีมการ์ด
-        window.selectTheme = function(themeName) {
-            state.theme = themeName;
-            document.querySelectorAll('.theme-card').forEach(card => {
-                card.classList.remove('active', 'border-2', 'border-indigo-500');
-                card.classList.add('border', 'border-slate-800');
-            });
-            const selected = document.getElementById(`theme-${themeName}`);
-            selected.classList.remove('border', 'border-slate-800');
-            selected.classList.add('active', 'border-2', 'border-indigo-500');
-        };
+        // บีบอัดไฟล์เสียงให้มีขนาดเล็กลงเมื่อผู้ใช้ติ๊กเลือก
+        async function compressAudioIfNeeded(file) {
+            const shouldCompress = document.getElementById('opt-compress-audio')?.checked;
+            if (!shouldCompress || state.mediaType !== 'audio') return file;
 
-        // บันทึกข้อมูลลง Firestore และสร้างลิงก์แชร์
+            try {
+                setProgress(true, 'กำลังบีบอัดขนาดไฟล์เสียง...', 15);
+                const arrayBuffer = await file.arrayBuffer();
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+                const targetRate = 22050;
+                const offlineCtx = new OfflineAudioContext(1, Math.ceil(audioBuffer.duration * targetRate), targetRate);
+                const source = offlineCtx.createBufferSource();
+                source.buffer = audioBuffer;
+                source.connect(offlineCtx.destination);
+                source.start();
+
+                const renderedBuffer = await offlineCtx.startRendering();
+                const wavBlob = audioBufferToWav(renderedBuffer);
+                await audioCtx.close();
+
+                if (wavBlob.size < file.size) {
+                    return new File([wavBlob], file.name.replace(/\.[^/.]+$/, "") + ".wav", { type: 'audio/wav' });
+                }
+                return file;
+            } catch (e) {
+                return file;
+            }
+        }
+
+        function audioBufferToWav(buffer) {
+            const length = buffer.length * 2 + 44;
+            const out = new ArrayBuffer(length);
+            const view = new DataView(out);
+            const sampleRate = buffer.sampleRate;
+            let pos = 0;
+
+            const setUint16 = (d) => { view.setUint16(pos, d, true); pos += 2; };
+            const setUint32 = (d) => { view.setUint32(pos, d, true); pos += 4; };
+
+            setUint32(0x46464952);
+            setUint32(length - 8);
+            setUint32(0x45564157);
+            setUint32(0x20746d66);
+            setUint32(16);
+            setUint16(1);
+            setUint16(1);
+            setUint32(sampleRate);
+            setUint32(sampleRate * 2);
+            setUint16(2);
+            setUint16(16);
+            setUint32(0x61746164);
+            setUint32(length - pos - 4);
+
+            const channelData = buffer.getChannelData(0);
+            for (let i = 0; i < buffer.length; i++) {
+                let sample = Math.max(-1, Math.min(1, channelData[i]));
+                sample = sample < 0 ? sample * 0x8000 : sample * 0x7FFF;
+                view.setInt16(pos, sample, true);
+                pos += 2;
+            }
+            return new Blob([out], { type: 'audio/wav' });
+        }
+
+        // อัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์คลาวด์สาธารณะ (รองรับสูงสุด 30MB พร้อมระบบสำรองอัตโนมัติ)
+        async function uploadMediaToCloud(file) {
+            // เซิร์ฟเวอร์ที่ 1: Tmpfiles.org (รองรับ CORS เต็มรูปแบบ ไฟล์สูงสุด 100MB คืนค่าลิงก์ตรง /dl/)
+            try {
+                setProgress(true, 'กำลังอัปโหลดไฟล์ขึ้นระบบคลาวด์...', 35);
+                const formData = new FormData();
+                formData.append('file', file);
+
+                const res = await fetch('https://tmpfiles.org/api/v1/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json && json.data && json.data.url) {
+                        setProgress(true, 'อัปโหลดสำเร็จ!', 90);
+                        // แปลงลิงก์หน้าเว็บเป็นลิงก์ดาวน์โหลด/สตรีมตรง (Direct Stream URL)
+                        return json.data.url.replace('https://tmpfiles.org/', 'https://tmpfiles.org/dl/');
+                    }
+                }
+            } catch (e) {
+                console.warn('Primary cloud upload fallback:', e);
+            }
+
+            // เซิร์ฟเวอร์ที่ 2: Uguu.se (รองรับไฟล์สูงสุด 128MB)
+            try {
+                setProgress(true, 'กำลังเชื่อมต่อเซิร์ฟเวอร์สำรอง...', 55);
+                const formData = new FormData();
+                formData.append('files[]', file);
+
+                const res = await fetch('https://uguu.se/upload.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json && json.files && json.files[0] && json.files[0].url) {
+                        setProgress(true, 'อัปโหลดสำเร็จ!', 90);
+                        return json.files[0].url;
+                    }
+                }
+            } catch (e) {
+                console.warn('Secondary cloud upload fallback:', e);
+            }
+
+            // เซิร์ฟเวอร์ที่ 3: File.io
+            try {
+                setProgress(true, 'กำลังอัปโหลดไปยังเซิร์ฟเวอร์ที่ 3...', 75);
+                const formData = new FormData();
+                formData.append('file', file);
+
+                const res = await fetch('https://file.io', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json && json.link) {
+                        setProgress(true, 'อัปโหลดสำเร็จ!', 90);
+                        return json.link;
+                    }
+                }
+            } catch (e) {
+                console.warn('Third cloud upload fallback:', e);
+            }
+
+            throw new Error('ไม่สามารถอัปโหลดไฟล์ได้ในขณะนี้ กรุณาตรวจสอบอินเทอร์เน็ต หรือใช้การวางลิงก์ไฟล์ MP3/MP4 ภายนอกแทน');
+        }
+
+        // สร้างลิงก์แชร์ให้เพื่อน
         window.createShareLink = async function() {
             const title = document.getElementById('input-title').value.trim();
             const sender = document.getElementById('input-sender').value.trim();
@@ -719,13 +848,8 @@
                 return;
             }
 
-            if (state.mediaType !== 'text' && !state.mediaSource) {
+            if (state.mediaType !== 'text' && !state.selectedFile && !state.externalUrl) {
                 showToast("กรุณาอัปโหลดไฟล์ อัดเสียง หรือวางลิงก์สื่อก่อน", "error");
-                return;
-            }
-
-            if (!db || !currentUser) {
-                showToast("ระบบฐานข้อมูลยังไม่พร้อม กรุณารอสักครู่แล้วลองใหม่", "error");
                 return;
             }
 
@@ -735,42 +859,51 @@
             btn.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div><span>กำลังสร้างลิงก์...</span>`;
 
             try {
-                // บันทึกลงเส้นทาง public data ตามกฎของระบบเพื่อให้เพื่อนเปิดดูได้ทุกคน
-                const linksRef = collection(db, 'artifacts', appId, 'public', 'data', 'shared_links');
-                
-                const docData = {
-                    title: title,
-                    sender: sender || 'ไม่ระบุชื่อ',
-                    message: message,
-                    mediaType: state.mediaType === 'record' ? 'audio' : state.mediaType,
-                    mediaSource: state.mediaSource,
-                    theme: state.theme,
-                    creatorId: currentUser.uid,
-                    createdAt: Date.now()
+                let finalMediaUrl = state.externalUrl;
+                const normalizedMediaType = state.mediaType === 'record' ? 'audio' : state.mediaType;
+
+                // หากมีการอัปโหลดไฟล์หรืออัดเสียง ให้อัปโหลดขึ้นคลาวด์ก่อนเพื่อรับลิงก์สตรีมตรง
+                if (state.mediaType !== 'text' && state.selectedFile) {
+                    const fileToUpload = await compressAudioIfNeeded(state.selectedFile);
+                    finalMediaUrl = await uploadMediaToCloud(fileToUpload);
+                }
+
+                setProgress(true, 'กำลังเข้ารหัสลิงก์...', 95);
+
+                // บีบอัดข้อมูลการ์ดทั้งหมดลงใน URL Hash เพื่อให้เปิดได้จากทุกที่โดยไม่ต้องพึ่งฐานข้อมูล
+                const payload = {
+                    t: title,
+                    s: sender || 'ไม่ระบุชื่อ',
+                    m: message,
+                    mt: normalizedMediaType,
+                    mu: finalMediaUrl || '',
+                    th: state.theme,
+                    c: Date.now()
                 };
 
-                const docRef = await addDoc(linksRef, docData);
-                state.lastCreatedId = docRef.id;
+                const jsonStr = JSON.stringify(payload);
+                const compressed = LZString.compressToEncodedURIComponent(jsonStr);
 
-                // สร้าง URL สำหรับแชร์
-                const shareUrl = `${window.location.origin}${window.location.pathname}?id=${docRef.id}`;
+                const baseUrl = window.location.href.split('#')[0].split('?')[0];
+                const shareUrl = `${baseUrl}#v=${compressed}`;
+                state.lastShareUrl = shareUrl;
+
+                setProgress(false);
                 document.getElementById('share-url-output').value = shareUrl;
                 document.getElementById('result-box').classList.remove('hidden');
-
-                // เลื่อนหน้าจอลงไปที่กล่องลิงก์
                 document.getElementById('result-box').scrollIntoView({ behavior: 'smooth' });
                 showToast("สร้างลิงก์สำเร็จ! พร้อมส่งให้เพื่อนแล้ว", "success");
 
             } catch (err) {
-                console.error("Save Error:", err);
-                showToast("บันทึกข้อมูลไม่สำเร็จ ไฟล์อาจมีขนาดใหญ่เกินไป", "error");
+                setProgress(false);
+                showToast(err.message || "เกิดข้อผิดพลาดในการสร้างลิงก์", "error");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = originalHtml;
             }
         };
 
-        // คัดลอกลิงก์ลงคลิปบอร์ด (ใช้ document.execCommand เพื่อความเข้ากันได้ใน iframe)
+        // คัดลอกลิงก์ลงคลิปบอร์ด
         window.copyShareLink = function() {
             const urlInput = document.getElementById('share-url-output');
             urlInput.select();
@@ -783,12 +916,14 @@
             }
         };
 
-        // ทดลองเปิดดูลิงก์ที่เพิ่งสร้าง
+        // ทดลองเปิดดูหน้าตาที่เพื่อนจะเห็น
         window.previewCreatedLink = function() {
-            if (!state.lastCreatedId) return;
-            const newUrl = `${window.location.origin}${window.location.pathname}?id=${state.lastCreatedId}`;
-            window.history.pushState({}, '', newUrl);
-            loadViewerMode(state.lastCreatedId);
+            if (!state.lastShareUrl) return;
+            const hashPart = state.lastShareUrl.split('#v=')[1];
+            if (hashPart) {
+                window.location.hash = `v=${hashPart}`;
+                loadViewerFromHash(hashPart);
+            }
         };
 
         // รีเซ็ตฟอร์มเพื่อสร้างอันใหม่
@@ -804,36 +939,33 @@
         // ==========================================
         // ส่วนการทำงานของโหมดผู้รับ (VIEWER MODE)
         // ==========================================
-        async function loadViewerMode(shareId) {
+        function loadViewerFromHash(encodedStr) {
             document.getElementById('creator-view').classList.add('hidden');
             document.getElementById('viewer-view').classList.remove('hidden');
             document.getElementById('header-create-btn').classList.remove('hidden');
 
-            // รีเซ็ตหน้าจอซองจดหมาย
             document.getElementById('viewer-envelope-screen').classList.remove('hidden');
             document.getElementById('envelope-wrapper').classList.remove('envelope-open');
             document.getElementById('viewer-content-card').classList.add('hidden');
             document.getElementById('viewer-error-box').classList.add('hidden');
 
-            if (!db) {
-                document.getElementById('viewer-envelope-screen').classList.add('hidden');
-                document.getElementById('viewer-error-box').classList.remove('hidden');
-                return;
-            }
-
             try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'shared_links', shareId);
-                const docSnap = await getDoc(docRef);
+                const decompressed = LZString.decompressFromEncodedURIComponent(encodedStr);
+                if (!decompressed) throw new Error('Invalid data');
+                
+                const raw = JSON.parse(decompressed);
+                const data = {
+                    title: raw.t,
+                    sender: raw.s,
+                    message: raw.m,
+                    mediaType: raw.mt,
+                    mediaSource: raw.mu,
+                    theme: raw.th,
+                    createdAt: raw.c
+                };
 
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    setupViewerContent(data);
-                } else {
-                    document.getElementById('viewer-envelope-screen').classList.add('hidden');
-                    document.getElementById('viewer-error-box').classList.remove('hidden');
-                }
+                setupViewerContent(data);
             } catch (err) {
-                console.error("Fetch Error:", err);
                 document.getElementById('viewer-envelope-screen').classList.add('hidden');
                 document.getElementById('viewer-error-box').classList.remove('hidden');
             }
@@ -841,13 +973,11 @@
 
         // เตรียมข้อมูลและตกแต่งธีมของการ์ดผู้รับ
         function setupViewerContent(data) {
-            // หน้าซองจดหมาย
             const senderDisplay = data.sender && data.sender !== 'ไม่ระบุชื่อ' 
-                ? `"${data.sender}" ส่งข้อความพิเศษถึงคุณ` 
-                : `มีข้อความพิเศษส่งถึงคุณ`;
+                ? `"${data.sender}" ส่งข้อความถึงคุณ` 
+                : `มีข้อความส่งถึงคุณ`;
             document.getElementById('envelope-sender-text').textContent = senderDisplay;
 
-            // ข้อมูลในการ์ด
             document.getElementById('viewer-title').textContent = data.title || 'ข้อความถึงคุณ';
             document.getElementById('viewer-sender').textContent = `จาก: ${data.sender || 'ไม่ระบุชื่อ'}`;
 
@@ -859,7 +989,6 @@
                 msgBox.classList.add('hidden');
             }
 
-            // วันที่สร้าง
             if (data.createdAt) {
                 const dateObj = new Date(data.createdAt);
                 document.getElementById('viewer-date').textContent = dateObj.toLocaleDateString('th-TH', {
@@ -867,7 +996,6 @@
                 });
             }
 
-            // จัดการสื่อ (เสียง / วิดีโอ)
             const audioSec = document.getElementById('viewer-audio-section');
             const videoSec = document.getElementById('viewer-video-section');
             const audioPlayer = document.getElementById('viewer-audio-player');
@@ -882,7 +1010,6 @@
                 audioSec.classList.remove('hidden');
                 audioPlayer.src = data.mediaSource;
 
-                // ผูกอนิเมชันแผ่นเสียงหมุนและคลื่นเสียงตามการเล่นจริง
                 const vinyl = document.getElementById('vinyl-disc');
                 const eq = document.getElementById('audio-visualizer');
                 
@@ -903,7 +1030,6 @@
                 videoPlayer.src = data.mediaSource;
             }
 
-            // ปรับสีสันตามธีมที่ผู้สร้างเลือก
             applyCardTheme(data.theme || 'minimal-dark');
         }
 
@@ -917,7 +1043,6 @@
             const btnCreate = document.getElementById('btn-viewer-create');
             const vinylLabel = document.getElementById('vinyl-label');
 
-            // ล้างคลาสเก่า
             card.className = "rounded-3xl p-6 sm:p-8 shadow-2xl border transition-all duration-500 space-y-6";
             
             if (theme === 'neon-cyberpunk') {
@@ -945,7 +1070,6 @@
                 btnCreate.className = "w-full sm:w-auto px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition shadow-md bg-amber-600 text-white hover:bg-amber-500";
                 vinylLabel.className = "w-16 h-16 rounded-full bg-gradient-to-tr from-amber-600 to-orange-500 flex items-center justify-center border-4 border-neutral-950";
             } else {
-                // Minimal Dark (ค่าเริ่มต้น)
                 card.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-100');
                 badge.className = "inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2 bg-indigo-500/20 text-indigo-300";
                 msgBox.className = "rounded-2xl p-5 leading-relaxed whitespace-pre-wrap text-base sm:text-lg bg-slate-950/70 border border-slate-800 text-slate-200";
@@ -966,7 +1090,6 @@
                 const contentCard = document.getElementById('viewer-content-card');
                 contentCard.classList.remove('hidden');
 
-                // พยายามเล่นเสียงอัตโนมัติเมื่อผู้ใช้กดเปิดซอง (เบราว์เซอร์อนุญาตเพราะมีการคลิกแล้ว)
                 const audioPlayer = document.getElementById('viewer-audio-player');
                 if (audioPlayer && audioPlayer.src && !document.getElementById('viewer-audio-section').classList.contains('hidden')) {
                     audioPlayer.play().catch(() => {});
@@ -974,9 +1097,18 @@
             }, 450);
         };
 
-        // เริ่มทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        // รองรับการกดปุ่มย้อนกลับของเบราว์เซอร์
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#v=')) {
+                loadViewerFromHash(hash.substring(3));
+            } else {
+                switchToCreator(false);
+            }
+        });
+
+        // เริ่มทำงานทันทีที่โหลด DOM เสร็จ
         window.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
 </html>
-```
