@@ -665,6 +665,9 @@
                         <p id="cardSender" style="margin:4px 0 0;font-size:14px;opacity:0.82;"></p>
                     </div>
 
+                    <!-- Message Body (Placed right below card header, above GIF/Audio/Video) -->
+                    <div id="cardMessageBox" style="position:relative;z-index:10;border-radius:16px;padding:16px;font-size:16px;line-height:1.65;white-space:pre-wrap;"></div>
+
                     <!-- GIF Display -->
                     <div id="cardGifBox" class="is-hidden" style="position:relative;z-index:10;">
                         <img id="cardGifImg" src="" alt="Card GIF" class="gif-frame" onerror="document.getElementById('cardGifBox').classList.add('is-hidden')">
@@ -698,9 +701,6 @@
                         <video id="cardVideoPlayer" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="auto" style="width:100%;border-radius:16px;background:#000;max-height:384px;"></video>
                         <p id="videoErrorMsg" class="is-hidden" style="margin:0;font-size:12px;color:#f43f5e;text-align:center;">ไม่สามารถโหลดวิดีโอได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ</p>
                     </div>
-
-                    <!-- Message Body -->
-                    <div id="cardMessageBox" style="position:relative;z-index:10;border-radius:16px;padding:16px;font-size:16px;line-height:1.65;white-space:pre-wrap;"></div>
 
                     <!-- Timestamp -->
                     <div style="position:relative;z-index:10;padding-top:6px;text-align:center;">
