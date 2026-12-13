@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>พัฒนาโดยภีม และ ทาม [เบต้าเทส]</title>
+    <title>พัฒนาโดยภีม</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -212,6 +212,60 @@
             display: block;
             margin: 0 auto;
         }
+        /* Custom Audio Player (hides native 3-dot download menu) */
+        .custom-audio-player {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 9999px;
+            background-color: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f8fafc;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+            user-select: none;
+        }
+        .audio-ctrl-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+        .audio-ctrl-btn:active { transform: scale(0.94); }
+        .audio-play-btn {
+            background-color: #6366f1;
+            color: #ffffff;
+        }
+        .audio-play-btn:hover { background-color: #4f46e5; }
+        .audio-mute-btn {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+        }
+        .audio-mute-btn:hover { background-color: rgba(255, 255, 255, 0.16); }
+        .audio-time-label {
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            color: #cbd5e1;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .audio-seek-bar {
+            flex: 1;
+            min-width: 0;
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.3);
+            outline: none;
+            cursor: pointer;
+            accent-color: #6366f1;
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
@@ -223,7 +277,7 @@
                     <span style="width:8px;height:8px;border-radius:9999px;background:#34d399;display:inline-block;" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>พร้อมใช้งาน</span>
                 </div>
-                <span id="modeBadge" style="font-size:11px;padding:4px 12px;border-radius:9999px;background:#1e293b;color:#cbd5e1;border:1px solid #334155;" class="text-[11px] px-3 py-1 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/80">โหมดผู้รับการ์ด</span>
+                <span id="modeBadge" style="font-size:11px;padding:4px 12px;border-radius:9999px;background:#1e293b;color:#cbd5e1;border:1px solid #334155;" class="is-hidden hidden text-[11px] px-3 py-1 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/80">โหมดผู้สร้าง (ลิงก์ลับ)</span>
             </div>
         </nav>
 
@@ -403,7 +457,6 @@
                         <svg style="width:38px;height:38px;color:#818cf8;" class="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                     </div>
                     <div class="stack-sm space-y-1.5">
-                        <span id="coverCategoryBadge" style="display:inline-block;font-size:12px;padding:4px 12px;border-radius:9999px;background:rgba(99,102,241,0.2);color:#a5b4fc;" class="inline-block text-xs px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300">ข้อความพิเศษถึงคุณ</span>
                         <h2 id="coverTitle" style="margin:6px 0 0;font-size:20px;font-weight:700;color:#ffffff;" class="text-xl font-bold text-white pt-1">มีข้อความส่งถึงคุณ</h2>
                         <p id="coverSender" style="margin:0;font-size:12px;color:#94a3b8;" class="text-xs text-slate-400"></p>
                     </div>
@@ -415,8 +468,7 @@
                 <!-- Opened Card -->
                 <div id="openedCard" style="position:relative;overflow:hidden;border-radius:24px;padding:24px;border:1px solid #1e293b;" class="is-hidden hidden relative overflow-hidden rounded-3xl p-6 shadow-2xl border space-y-5 transition-all">
                     <div id="cardHeaderBorder" style="position:relative;z-index:10;padding-bottom:16px;border-bottom:1px solid #1e293b;" class="relative z-10 space-y-1 border-b pb-4">
-                        <span id="cardBadge" style="display:inline-block;font-size:12px;padding:4px 12px;border-radius:9999px;font-weight:500;" class="inline-block text-xs px-3 py-1 rounded-full font-medium">ข้อความถึงคุณ</span>
-                        <h1 id="cardTitle" style="margin:6px 0 0;font-size:24px;font-weight:700;" class="text-2xl font-bold pt-1"></h1>
+                        <h1 id="cardTitle" style="margin:0;font-size:24px;font-weight:700;" class="text-2xl font-bold"></h1>
                         <p id="cardSender" style="margin:4px 0 0;font-size:14px;opacity:0.8;" class="text-sm opacity-80"></p>
                     </div>
 
@@ -425,20 +477,32 @@
                         <img id="cardGifImg" src="" alt="Card GIF" class="gif-frame" onerror="document.getElementById('cardGifBox').classList.add('is-hidden','hidden')">
                     </div>
 
-                    <!-- Audio Player -->
+                    <!-- Custom Audio Player (No Download Menu) -->
                     <div id="cardAudioBox" style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:16px;padding:12px 0;" class="relative z-10 is-hidden hidden flex flex-col items-center space-y-4 py-3">
                         <div id="vinylDisc" class="vinyl-disc animate-vinyl relative">
                             <div class="vinyl-center">
                                 <div class="vinyl-hole"></div>
                             </div>
                         </div>
-                        <audio id="cardAudioPlayer" controls playsinline preload="auto" style="width:100%;" class="w-full"></audio>
+                        <audio id="cardAudioPlayer" playsinline preload="auto" class="is-hidden hidden"></audio>
+                        <div class="custom-audio-player" role="region" aria-label="ตัวเล่นเสียง">
+                            <button type="button" id="customAudioPlayBtn" onclick="toggleCustomAudio()" class="audio-ctrl-btn audio-play-btn" aria-label="เล่นหรือหยุดเสียง">
+                                <svg id="iconAudioPlay" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                <svg id="iconAudioPause" class="is-hidden hidden" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <span id="customAudioTime" class="audio-time-label">0:00 / 0:00</span>
+                            <input type="range" id="customAudioSeek" class="audio-seek-bar" min="0" max="100" value="0" step="0.1" oninput="seekCustomAudio(this.value)" aria-label="แถบเลื่อนเวลาเสียง">
+                            <button type="button" id="customAudioMuteBtn" onclick="toggleCustomMute()" class="audio-ctrl-btn audio-mute-btn" aria-label="เปิดหรือปิดเสียง">
+                                <svg id="iconVolOn" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                                <svg id="iconVolOff" class="is-hidden hidden" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                            </button>
+                        </div>
                         <p id="audioErrorMsg" style="margin:0;font-size:12px;color:#f43f5e;text-align:center;" class="is-hidden hidden text-xs text-rose-500 text-center">ไม่สามารถโหลดไฟล์เสียงได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ</p>
                     </div>
 
-                    <!-- Video Player -->
+                    <!-- Video Player (No Download Option) -->
                     <div id="cardVideoBox" style="position:relative;z-index:10;" class="stack-sm relative z-10 is-hidden hidden space-y-2">
-                        <video id="cardVideoPlayer" controls playsinline preload="auto" style="width:100%;border-radius:16px;background:#000;max-height:384px;" class="w-full rounded-2xl bg-black max-h-96"></video>
+                        <video id="cardVideoPlayer" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="auto" style="width:100%;border-radius:16px;background:#000;max-height:384px;" class="w-full rounded-2xl bg-black max-h-96"></video>
                         <p id="videoErrorMsg" style="margin:0;font-size:12px;color:#f43f5e;text-align:center;" class="is-hidden hidden text-xs text-rose-500 text-center">ไม่สามารถโหลดวิดีโอได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ</p>
                     </div>
 
@@ -1040,7 +1104,6 @@
 
         function applyCardTheme(theme) {
             const card = document.getElementById('openedCard');
-            const badge = document.getElementById('cardBadge');
             const msgBox = document.getElementById('cardMessageBox');
             const border = document.getElementById('cardHeaderBorder');
 
@@ -1048,8 +1111,6 @@
                 card.style.backgroundColor = '#fff1f2';
                 card.style.color = '#4c0519';
                 card.style.borderColor = '#fecdd3';
-                badge.style.backgroundColor = '#fecdd3';
-                badge.style.color = '#9f1239';
                 msgBox.style.backgroundColor = 'rgba(255, 255, 255, 0.85)';
                 msgBox.style.color = '#4c0519';
                 msgBox.style.border = '1px solid #ffe4e6';
@@ -1058,8 +1119,6 @@
                 card.style.backgroundColor = '#020617';
                 card.style.color = '#ecfeff';
                 card.style.borderColor = 'rgba(6, 182, 212, 0.5)';
-                badge.style.backgroundColor = 'rgba(6, 182, 212, 0.2)';
-                badge.style.color = '#67e8f9';
                 msgBox.style.backgroundColor = 'rgba(15, 23, 42, 0.9)';
                 msgBox.style.color = '#cffafe';
                 msgBox.style.border = '1px solid rgba(6, 182, 212, 0.3)';
@@ -1068,8 +1127,6 @@
                 card.style.backgroundColor = '#fffbeb';
                 card.style.color = '#451a03';
                 card.style.borderColor = '#fcd34d';
-                badge.style.backgroundColor = '#fde68a';
-                badge.style.color = '#78350f';
                 msgBox.style.backgroundColor = 'rgba(254, 243, 199, 0.75)';
                 msgBox.style.color = '#451a03';
                 msgBox.style.border = '1px solid #fde68a';
@@ -1078,8 +1135,6 @@
                 card.style.backgroundColor = '#0f172a';
                 card.style.color = '#f1f5f9';
                 card.style.borderColor = '#1e293b';
-                badge.style.backgroundColor = 'rgba(99, 102, 241, 0.22)';
-                badge.style.color = '#a5b4fc';
                 msgBox.style.backgroundColor = 'rgba(2, 6, 23, 0.85)';
                 msgBox.style.color = '#e2e8f0';
                 msgBox.style.border = '1px solid #1e293b';
@@ -1087,11 +1142,61 @@
             }
         }
 
+        function formatSeconds(sec) {
+            if (!isFinite(sec) || sec < 0) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function updateCustomAudioUI() {
+            const audioEl = document.getElementById('cardAudioPlayer');
+            const timeLabel = document.getElementById('customAudioTime');
+            const seekBar = document.getElementById('customAudioSeek');
+            const isPlaying = !audioEl.paused && !audioEl.ended;
+
+            setVisible(document.getElementById('iconAudioPlay'), !isPlaying);
+            setVisible(document.getElementById('iconAudioPause'), isPlaying);
+            setVisible(document.getElementById('iconVolOn'), !audioEl.muted);
+            setVisible(document.getElementById('iconVolOff'), audioEl.muted);
+
+            const cur = audioEl.currentTime || 0;
+            const dur = isFinite(audioEl.duration) ? audioEl.duration : 0;
+            timeLabel.textContent = `${formatSeconds(cur)} / ${formatSeconds(dur)}`;
+            seekBar.value = dur > 0 ? ((cur / dur) * 100).toFixed(1) : 0;
+        }
+
+        function toggleCustomAudio() {
+            const audioEl = document.getElementById('cardAudioPlayer');
+            if (audioEl.paused || audioEl.ended) {
+                audioEl.play().catch(() => {});
+            } else {
+                audioEl.pause();
+            }
+            updateCustomAudioUI();
+        }
+
+        function seekCustomAudio(pct) {
+            const audioEl = document.getElementById('cardAudioPlayer');
+            if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+                audioEl.currentTime = (parseFloat(pct) / 100) * audioEl.duration;
+                updateCustomAudioUI();
+            }
+        }
+
+        function toggleCustomMute() {
+            const audioEl = document.getElementById('cardAudioPlayer');
+            audioEl.muted = !audioEl.muted;
+            updateCustomAudioUI();
+        }
+
         function showCreatorScreen() {
             clearFloatingDecorations();
             setVisible(document.getElementById('viewerView'), false);
             setVisible(document.getElementById('creatorView'), true);
-            document.getElementById('modeBadge').textContent = 'โหมดผู้สร้าง (ลิงก์ลับ)';
+            const badge = document.getElementById('modeBadge');
+            badge.textContent = 'โหมดผู้สร้าง (ลิงก์ลับ)';
+            setVisible(badge, true);
             document.getElementById('cardAudioPlayer').pause();
             document.getElementById('cardVideoPlayer').pause();
             selectCategory(currentCategory);
@@ -1102,7 +1207,7 @@
             clearFloatingDecorations();
             setVisible(document.getElementById('creatorView'), false);
             setVisible(document.getElementById('viewerView'), true);
-            document.getElementById('modeBadge').textContent = getCategoryLabel(data ? data.c : 'friend');
+            setVisible(document.getElementById('modeBadge'), false);
 
             if (!data) {
                 setVisible(document.getElementById('envelopeCover'), false);
@@ -1117,13 +1222,10 @@
 
             activeCardEffect = (data.c === 'lover' && data.ef) ? data.ef : 'none';
 
-            const catLabel = getCategoryLabel(data.c || 'friend');
-            document.getElementById('coverCategoryBadge').textContent = catLabel;
             document.getElementById('coverTitle').textContent = data.t || 'มีข้อความส่งถึงคุณ';
             document.getElementById('coverSender').textContent = data.s ? `จาก: ${data.s}` : '';
 
             applyCardTheme(data.th || 'dark');
-            document.getElementById('cardBadge').textContent = catLabel;
             document.getElementById('cardTitle').textContent = data.t || 'ข้อความถึงคุณ';
             document.getElementById('cardSender').textContent = data.s ? `จาก: ${data.s}` : '';
             document.getElementById('cardTimestamp').textContent = data.d || '';
@@ -1161,10 +1263,13 @@
                 setVisible(audioBox, true);
                 audioEl.src = cleanUrl;
                 audioEl.load();
+                updateCustomAudioUI();
                 const disc = document.getElementById('vinylDisc');
-                audioEl.onplay = () => disc.classList.add('playing');
-                audioEl.onpause = () => disc.classList.remove('playing');
-                audioEl.onended = () => disc.classList.remove('playing');
+                audioEl.onloadedmetadata = updateCustomAudioUI;
+                audioEl.ontimeupdate = updateCustomAudioUI;
+                audioEl.onplay = () => { disc.classList.add('playing'); updateCustomAudioUI(); };
+                audioEl.onpause = () => { disc.classList.remove('playing'); updateCustomAudioUI(); };
+                audioEl.onended = () => { disc.classList.remove('playing'); updateCustomAudioUI(); };
                 audioEl.onerror = () => setVisible(document.getElementById('audioErrorMsg'), true);
             } else if (data.mt === 'mp4' && cleanUrl) {
                 setVisible(videoBox, true);
