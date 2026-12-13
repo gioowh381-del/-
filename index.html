@@ -4,34 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>พัฒนาโดยภีม</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Self-contained layout & design tokens so UI never breaks on mobile even without external CDN */
-        *, *::before, *::after { box-sizing: border-box; }
+        /* All styles self-contained inline so layout never breaks on mobile or offline */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
         html, body {
             margin: 0;
             padding: 0;
-            font-family: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
             background-color: #020617;
             color: #f1f5f9;
-            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Thai", sans-serif;
             font-size: 16px;
             line-height: 1.5;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
-        .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+        .app-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
         .top-nav {
             width: 100%;
-            border-bottom: 1px solid rgba(30, 41, 59, 0.85);
-            background-color: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
             z-index: 40;
+            background-color: rgba(15, 23, 42, 0.94);
+            border-bottom: 1px solid #1e293b;
+            backdrop-filter: blur(10px);
         }
         .top-nav-inner {
-            max-width: 640px;
+            max-width: 600px;
             margin: 0 auto;
             padding: 12px 16px;
             display: flex;
@@ -39,69 +44,145 @@
             justify-content: space-between;
             gap: 10px;
         }
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #34d399;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: #34d399;
+            box-shadow: 0 0 8px #34d399;
+        }
+        .mode-pill {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background-color: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
         .main-container {
             flex: 1;
-            max-width: 640px;
             width: 100%;
+            max-width: 600px;
             margin: 0 auto;
-            padding: 20px 16px 36px;
+            padding: 20px 16px 44px;
         }
         .card-panel {
             background-color: #0f172a;
             border: 1px solid #1e293b;
-            border-radius: 20px;
+            border-radius: 22px;
             padding: 20px;
-            box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 20px 38px -15px rgba(0, 0, 0, 0.7);
         }
         .stack-lg > * + * { margin-top: 20px; }
         .stack-md > * + * { margin-top: 12px; }
         .stack-sm > * + * { margin-top: 8px; }
-        .field-label { display: block; font-size: 14px; font-weight: 500; color: #cbd5e1; margin-bottom: 6px; }
+        .is-hidden { display: none !important; }
+
+        .field-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 7px;
+        }
         .text-input, .text-area {
             width: 100%;
             background-color: #020617;
             border: 1px solid #334155;
             border-radius: 12px;
-            padding: 11px 14px;
+            padding: 12px 14px;
             font-size: 14px;
             color: #ffffff;
             font-family: inherit;
+            transition: border-color 0.15s ease;
         }
-        .text-input:focus, .text-area:focus { outline: none; border-color: #6366f1; }
-        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-        .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-        @media (min-width: 640px) {
-            .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .text-input:focus, .text-area:focus {
+            outline: none;
+            border-color: #6366f1;
         }
+        .text-area {
+            resize: vertical;
+            min-height: 96px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        @media (min-width: 540px) {
+            .grid-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
         .btn-base {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             border-radius: 12px;
-            padding: 10px 12px;
+            padding: 11px 12px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
             cursor: pointer;
-            border: 1px solid transparent;
+            border: 1px solid #1e293b;
+            background-color: #020617;
+            color: #cbd5e1;
             font-family: inherit;
-            transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+            transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-base:active:not(:disabled) {
+            transform: scale(0.98);
         }
         .btn-primary {
             width: 100%;
-            background-color: #4f46e5;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            border: 1px solid #818cf8;
             color: #ffffff;
-            font-weight: 600;
             font-size: 15px;
-            padding: 13px 16px;
-            box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.5);
+            padding: 14px 16px;
+            box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.55);
         }
-        .btn-primary:hover:not(:disabled) { background-color: #6366f1; }
-        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
         .sub-box {
-            background-color: rgba(2, 6, 23, 0.78);
+            background-color: rgba(2, 6, 23, 0.85);
             border: 1px solid #1e293b;
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 14px;
+        }
+        .row-flex {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .flex-1 {
+            flex: 1;
+            min-width: 0;
+        }
+        .shrink-0 {
+            flex-shrink: 0;
+        }
+        .divider-text {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
         }
         .file-input {
             display: block;
@@ -115,50 +196,168 @@
             border-radius: 10px;
             border: 0;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
             background-color: #4f46e5;
             color: #ffffff;
             cursor: pointer;
             font-family: inherit;
         }
-        .divider-text { text-align: center; font-size: 12px; color: #64748b; }
-        .row-flex { display: flex; gap: 8px; align-items: center; }
-        .flex-1 { flex: 1; min-width: 0; }
-        .shrink-0 { flex-shrink: 0; }
 
-        /* Strict visibility control */
-        .is-hidden { display: none !important; }
+        /* Live Theme Preview Banner */
+        .theme-preview-banner {
+            margin-top: 14px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65);
+            transition: all 0.25s ease;
+        }
+        .theme-banner-art {
+            height: 44px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .theme-banner-body {
+            padding: 14px 16px;
+            transition: all 0.25s ease;
+        }
+        .theme-mini-msg {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
-        @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .animate-vinyl { animation: spin-slow 8s linear infinite; animation-play-state: paused; }
-        .animate-vinyl.playing { animation-play-state: running; }
+        /* Viewer Card Header Banner */
+        .card-top-banner {
+            margin: -24px -24px 18px -24px;
+            height: 54px;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            position: relative;
+            z-index: 10;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        /* GIF Frame */
+        .gif-frame {
+            width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            border-radius: 16px;
+            background-color: rgba(2, 6, 23, 0.5);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Spinning Vinyl Disc */
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-vinyl {
+            animation: spin-slow 8s linear infinite;
+            animation-play-state: paused;
+        }
+        .animate-vinyl.playing {
+            animation-play-state: running;
+        }
         .vinyl-disc {
-            width: 176px;
-            height: 176px;
+            width: 168px;
+            height: 168px;
             border-radius: 9999px;
-            background: linear-gradient(to top right, #18181b, #27272a, #18181b);
+            background: radial-gradient(circle at center, #27272a 0%, #18181b 55%, #09090b 100%);
             border: 4px solid #3f3f46;
-            box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.75);
             display: flex;
             align-items: center;
             justify-content: center;
         }
         .vinyl-center {
-            width: 64px;
-            height: 64px;
+            width: 60px;
+            height: 60px;
             border-radius: 9999px;
-            background: linear-gradient(to top right, #f43f5e, #fbbf24);
+            background: linear-gradient(135deg, #f43f5e, #fbbf24);
             display: flex;
             align-items: center;
             justify-content: center;
         }
         .vinyl-hole {
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border-radius: 9999px;
             background-color: #09090b;
         }
-        /* Lover burst & floating edge animations */
+
+        /* Custom Audio Player (Zero download menu) */
+        .custom-audio-player {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 9999px;
+            background-color: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f8fafc;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+            user-select: none;
+        }
+        .audio-ctrl-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.1s ease;
+        }
+        .audio-ctrl-btn:active {
+            transform: scale(0.93);
+        }
+        .audio-play-btn {
+            background-color: #6366f1;
+            color: #ffffff;
+        }
+        .audio-mute-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+        .audio-time-label {
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            color: #cbd5e1;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .audio-seek-bar {
+            flex: 1;
+            min-width: 0;
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.32);
+            outline: none;
+            cursor: pointer;
+            accent-color: #6366f1;
+        }
+
+        /* Romantic Envelope Burst & Edge Floating Effects */
         @keyframes burst-out {
             0% {
                 opacity: 0;
@@ -199,325 +398,314 @@
             pointer-events: none;
             z-index: 45;
             user-select: none;
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.38));
             animation: edge-sway var(--dur, 3.6s) ease-in-out infinite;
             animation-delay: var(--delay, 0s);
         }
-        .gif-frame {
-            width: 100%;
-            max-height: 260px;
-            object-fit: contain;
-            border-radius: 16px;
-            background-color: rgba(2, 6, 23, 0.55);
-            display: block;
-            margin: 0 auto;
-        }
-        /* Custom Audio Player (hides native 3-dot download menu) */
-        .custom-audio-player {
-            width: 100%;
+
+        /* Custom Notification Toast / Modal */
+        .toast-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 90;
+            max-width: 92vw;
+            width: 420px;
+            background-color: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 13px;
+            box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.75);
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 10px;
-            padding: 10px 14px;
-            border-radius: 9999px;
-            background-color: rgba(15, 23, 42, 0.88);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            color: #f8fafc;
-            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
-            user-select: none;
-        }
-        .audio-ctrl-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 9999px;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: transform 0.12s ease, background-color 0.15s ease;
-        }
-        .audio-ctrl-btn:active { transform: scale(0.94); }
-        .audio-play-btn {
-            background-color: #6366f1;
-            color: #ffffff;
-        }
-        .audio-play-btn:hover { background-color: #4f46e5; }
-        .audio-mute-btn {
-            background-color: rgba(255, 255, 255, 0.08);
-            color: #cbd5e1;
-        }
-        .audio-mute-btn:hover { background-color: rgba(255, 255, 255, 0.16); }
-        .audio-time-label {
-            font-size: 12px;
-            font-variant-numeric: tabular-nums;
-            color: #cbd5e1;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .audio-seek-bar {
-            flex: 1;
-            min-width: 0;
-            height: 6px;
-            border-radius: 9999px;
-            background: rgba(148, 163, 184, 0.3);
-            outline: none;
-            cursor: pointer;
-            accent-color: #6366f1;
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body>
     <div class="app-shell">
         <!-- Top Bar -->
-        <nav class="top-nav w-full border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md sticky top-0 z-40">
-            <div class="top-nav-inner max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
-                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#34d399;" class="flex items-center gap-2 text-xs text-emerald-400">
-                    <span style="width:8px;height:8px;border-radius:9999px;background:#34d399;display:inline-block;" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <nav class="top-nav">
+            <div class="top-nav-inner">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
                     <span>พร้อมใช้งาน</span>
                 </div>
-                <span id="modeBadge" style="font-size:11px;padding:4px 12px;border-radius:9999px;background:#1e293b;color:#cbd5e1;border:1px solid #334155;" class="is-hidden hidden text-[11px] px-3 py-1 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/80">โหมดผู้สร้าง (ลิงก์ลับ)</span>
+                <span id="modeBadge" class="mode-pill">โหมดผู้สร้าง</span>
             </div>
         </nav>
 
-        <main class="main-container flex-1 max-w-xl w-full mx-auto px-4 py-6">
-            <!-- CREATOR MODE -->
-            <section id="creatorView" class="is-hidden stack-lg space-y-5">
-                <div class="card-panel stack-lg bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
-                    <!-- Category Selection -->
+        <main class="main-container">
+            <!-- CREATOR MODE (Always visible by default unless #v=... is present) -->
+            <section id="creatorView" class="stack-lg">
+                <div class="card-panel stack-lg">
+                    <!-- Recipient Category -->
                     <div>
-                        <label class="field-label block text-sm font-medium text-slate-300 mb-2">หมวดหมู่ผู้รับ</label>
-                        <div class="grid-2 grid grid-cols-2 gap-2.5">
-                            <button type="button" onclick="selectCategory('friend')" id="cat-friend" class="btn-base cat-btn bg-indigo-600 text-white py-3 px-3 rounded-xl text-xs font-semibold border border-indigo-400 shadow transition">
-                                ส่งให้เพื่อน
+                        <label class="field-label">หมวดหมู่ผู้รับ</label>
+                        <div class="grid-2">
+                            <button type="button" onclick="selectCategory('friend')" id="cat-friend" class="btn-base" style="background:#4f46e5;color:#ffffff;border-color:#818cf8;">
+                                🤝 ส่งให้เพื่อน
                             </button>
-                            <button type="button" onclick="selectCategory('lover')" id="cat-lover" class="btn-base cat-btn bg-slate-950 text-slate-300 hover:text-white py-3 px-3 rounded-xl text-xs font-semibold border border-slate-800 transition">
-                                ส่งให้แฟน
+                            <button type="button" onclick="selectCategory('lover')" id="cat-lover" class="btn-base">
+                                💖 ส่งให้แฟน
                             </button>
                         </div>
                     </div>
 
+                    <!-- Card Title -->
                     <div>
-                        <label class="field-label block text-sm font-medium text-slate-300 mb-1.5">หัวข้อการ์ด</label>
-                        <input type="text" id="inputTitle" placeholder="เช่น มีอะไรจะบอก..., คิดถึงนะ" class="text-input w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500">
+                        <label class="field-label" for="inputTitle">หัวข้อการ์ด</label>
+                        <input type="text" id="inputTitle" placeholder="เช่น มีอะไรจะบอก..., คิดถึงนะ" class="text-input">
                     </div>
 
+                    <!-- Sender Name -->
                     <div>
-                        <label class="field-label block text-sm font-medium text-slate-300 mb-1.5">จากใคร (ไม่บังคับ)</label>
-                        <input type="text" id="inputSender" placeholder="เช่น ภีม, คนของคุณ" class="text-input w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500">
+                        <label class="field-label" for="inputSender">จากใคร (ไม่บังคับ)</label>
+                        <input type="text" id="inputSender" placeholder="เช่น ภีม, คนของคุณ" class="text-input">
                     </div>
 
-                    <!-- Lover-only Floating & Burst Effect Picker -->
-                    <div id="loverEffectSection" class="sub-box stack-md is-hidden hidden bg-rose-950/25 border border-rose-500/35 rounded-2xl p-4 space-y-3" style="background:rgba(136,19,55,0.2);border-color:rgba(244,63,94,0.35);">
-                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <!-- Sender Name -->
+                    <div>
+                        <label class="field-label" for="inputSender">จากใคร (ไม่บังคับ)</label>
+                        <input type="text" id="inputSender" oninput="updateThemeBannerPreview()" placeholder="เช่น ภีม, คนของคุณ" class="text-input">
+                    </div>
+
+                    <!-- Lover-only Romantic Envelope Burst & Edge Floating Effects -->
+                    <div id="loverEffectSection" class="sub-box stack-md is-hidden" style="background:rgba(136,19,55,0.22);border-color:rgba(244,63,94,0.4);">
+                        <div class="row-flex" style="justify-content:space-between;align-items:flex-start;">
                             <div>
-                                <h3 style="margin:0;font-size:14px;font-weight:600;color:#fda4af;">เอฟเฟกต์เปิดซอง (เฉพาะส่งให้แฟน)</h3>
-                                <p style="margin:2px 0 0;font-size:11px;color:#fecdd3;opacity:0.8;">เมื่อแฟนกดเปิดซอง ไอคอนจะพุ่งกระจายออกมาแล้วลอยขยับดุ๊กดิ๊กอยู่ริมขอบจอ</p>
+                                <div style="font-size:14px;font-weight:700;color:#fda4af;">เอฟเฟกต์เปิดซอง (เฉพาะส่งให้แฟน)</div>
+                                <div style="font-size:11px;color:#fecdd3;opacity:0.85;margin-top:2px;">ไอคอนจะพุ่งกระจายตอนเปิดซอง แล้วลอยดุ๊กดิ๊กอยู่ริมขอบจอซ้ายขวา</div>
                             </div>
-                            <button type="button" onclick="previewLoverEffectNow()" class="btn-base shrink-0 bg-rose-600 hover:bg-rose-500 text-white" style="font-size:11px;padding:6px 10px;border-radius:10px;background:#e11d48;color:#fff;">ลองดูเอฟเฟกต์</button>
+                            <button type="button" onclick="previewLoverEffectNow()" class="btn-base shrink-0" style="background:#e11d48;color:#ffffff;border-color:#fb7185;font-size:11px;padding:7px 11px;">
+                                ลองดูเอฟเฟกต์
+                            </button>
                         </div>
-
-                        <div class="grid-2 grid grid-cols-2 gap-2">
-                            <button type="button" onclick="selectLoverEffect('roses')" id="eff-roses" class="btn-base eff-btn bg-rose-600 text-white py-2.5 px-3 rounded-xl text-xs font-medium border border-rose-400">
+                        <div class="grid-2">
+                            <button type="button" onclick="selectLoverEffect('roses')" id="eff-roses" class="btn-base eff-btn" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
                                 🌹🌷😘🩷 กุหลาบ & จุ๊บ
                             </button>
-                            <button type="button" onclick="selectLoverEffect('hearts')" id="eff-hearts" class="btn-base eff-btn bg-slate-950 text-slate-300 py-2.5 px-3 rounded-xl text-xs font-medium border border-slate-800">
+                            <button type="button" onclick="selectLoverEffect('hearts')" id="eff-hearts" class="btn-base eff-btn">
                                 💖💘🥰✨ หัวใจคลั่งรัก
                             </button>
-                            <button type="button" onclick="selectLoverEffect('sweet')" id="eff-sweet" class="btn-base eff-btn bg-slate-950 text-slate-300 py-2.5 px-3 rounded-xl text-xs font-medium border border-slate-800">
+                            <button type="button" onclick="selectLoverEffect('sweet')" id="eff-sweet" class="btn-base eff-btn">
                                 🧸🎀🌸💌 ตุ๊กตา & โบว์ชมพู
                             </button>
-                            <button type="button" onclick="selectLoverEffect('none')" id="eff-none" class="btn-base eff-btn bg-slate-950 text-slate-400 py-2.5 px-3 rounded-xl text-xs font-medium border border-slate-800">
-                                ไม่ใส่เอฟเฟกต์
+                            <button type="button" onclick="selectLoverEffect('butterfly')" id="eff-butterfly" class="btn-base eff-btn">
+                                🦋✨💜🌙 ผีเสื้อราตรี
                             </button>
                         </div>
                     </div>
 
-                    <!-- GIF Link Input (Available for both Friend and Lover) -->
-                    <div class="sub-box stack-sm bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-2.5">
-                        <label class="field-label" style="margin-bottom:2px;font-size:13px;">วางลิงก์ GIF ตกแต่งการ์ด (ไม่บังคับ — ใช้ได้ทั้งเพื่อนและแฟน)</label>
-                        <div class="row-flex flex gap-2">
-                            <input type="url" id="inputGifUrl" oninput="onGifInputChanged()" placeholder="วางลิงก์ไฟล์ .gif หรือลิงก์จาก Giphy / Tenor" class="text-input flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
-                            <button type="button" onclick="previewCreatorGif()" class="btn-base shrink-0 bg-slate-800 hover:bg-slate-700 text-xs text-indigo-300 px-3 py-2 rounded-xl border border-slate-700">ดู GIF</button>
+                    <!-- GIF Support (Available for both Friend & Lover) -->
+                    <div class="sub-box stack-sm">
+                        <label class="field-label" for="inputGifUrl" style="font-size:13px;margin-bottom:2px;">วางลิงก์ GIF ตกแต่งการ์ด (ไม่บังคับ — ใช้ได้ทั้งเพื่อนและแฟน)</label>
+                        <div class="row-flex">
+                            <input type="url" id="inputGifUrl" oninput="onGifInputChanged()" placeholder="วางลิงก์ไฟล์ .gif, Giphy หรือ Google Drive" class="text-input flex-1">
+                            <button type="button" onclick="previewCreatorGif()" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">
+                                ดูตัวอย่าง GIF
+                            </button>
                         </div>
-                        <div id="creatorGifPreviewBox" class="is-hidden hidden" style="padding-top:8px;">
-                            <img id="creatorGifImg" src="" alt="GIF Preview" class="gif-frame" onload="document.getElementById('creatorGifStatus').textContent='โหลด GIF สำเร็จ'" onerror="document.getElementById('creatorGifStatus').textContent='โหลดภาพไม่สำเร็จ กรุณาใช้ลิงก์ไฟล์ภาพ .gif โดยตรง'">
+                        <div id="creatorGifPreviewBox" class="is-hidden" style="padding-top:8px;">
+                            <img id="creatorGifImg" src="" alt="ตัวอย่าง GIF" class="gif-frame" onload="document.getElementById('creatorGifStatus').textContent='โหลดภาพ GIF สำเร็จ'" onerror="document.getElementById('creatorGifStatus').textContent='โหลดภาพไม่สำเร็จ กรุณาตรวจสอบลิงก์ GIF'">
                             <p id="creatorGifStatus" style="margin:6px 0 0;font-size:11px;color:#94a3b8;text-align:center;"></p>
                         </div>
                     </div>
 
+                    <!-- Media Attachment Tabs -->
                     <div>
-                        <label class="field-label block text-sm font-medium text-slate-300 mb-2">เลือกสื่อที่ต้องการแนบ</label>
-                        <div class="grid-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <button type="button" onclick="selectMediaType('none')" id="tab-none" class="btn-base media-tab bg-indigo-600 text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-indigo-500">ข้อความอย่างเดียว</button>
-                            <button type="button" onclick="selectMediaType('mp3')" id="tab-mp3" class="btn-base media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800">ไฟล์เสียง MP3</button>
-                            <button type="button" onclick="selectMediaType('record')" id="tab-record" class="btn-base media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800">อัดเสียงสด</button>
-                            <button type="button" onclick="selectMediaType('mp4')" id="tab-mp4" class="btn-base media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800">วิดีโอ MP4</button>
+                        <label class="field-label">เลือกสื่อที่ต้องการแนบ</label>
+                        <div class="grid-4">
+                            <button type="button" onclick="selectMediaType('none')" id="tab-none" class="btn-base media-tab" style="background:#4f46e5;color:#ffffff;border-color:#818cf8;">ข้อความอย่างเดียว</button>
+                            <button type="button" onclick="selectMediaType('mp3')" id="tab-mp3" class="btn-base media-tab">ไฟล์เสียง MP3</button>
+                            <button type="button" onclick="selectMediaType('record')" id="tab-record" class="btn-base media-tab">อัดเสียงสด</button>
+                            <button type="button" onclick="selectMediaType('mp4')" id="tab-mp4" class="btn-base media-tab">วิดีโอ MP4</button>
                         </div>
                     </div>
 
-                    <!-- MP3 Section -->
-                    <div id="panel-mp3" class="sub-box stack-md is-hidden hidden bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
-                        <label style="display:block;font-size:12px;color:#94a3b8;" class="block text-xs text-slate-400">1. อัปโหลดไฟล์ MP3 จากเครื่อง (สูงสุด 50MB)</label>
-                        <input type="file" id="fileMp3" accept="audio/mp3,audio/mpeg,audio/*" onchange="handleFileSelect(this, 'audio')" class="file-input block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-indigo-600 file:text-white hover:file:bg-indigo-500">
+                    <!-- MP3 Panel -->
+                    <div id="panel-mp3" class="sub-box stack-md is-hidden">
+                        <div style="font-size:12px;color:#94a3b8;">1. อัปโหลดไฟล์ MP3 จากเครื่อง (สูงสุด 50MB)</div>
+                        <input type="file" id="fileMp3" accept="audio/mp3,audio/mpeg,audio/*" onchange="handleFileSelect(this, 'audio')" class="file-input">
 
-                        <div class="divider-text text-center text-xs text-slate-500">— หรือ 2. วางลิงก์ไฟล์ MP3 (GitHub / Dropbox / Google Drive / ลิงก์ตรง) —</div>
-                        <div class="row-flex flex gap-2">
-                            <input type="url" id="urlMp3" oninput="onUrlInputChanged('audio')" placeholder="https://github.com/.../song.mp3" class="text-input flex-1 flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
-                            <button type="button" onclick="testMediaUrl('audio')" class="btn-base shrink-0 shrink-0 bg-slate-800 hover:bg-slate-700 text-xs text-indigo-300 px-3 py-2 rounded-xl border border-slate-700">ทดสอบลิงก์</button>
+                        <div class="divider-text">— หรือ 2. วางลิงก์ไฟล์ MP3 (GitHub / Dropbox / Google Drive / ลิงก์ตรง) —</div>
+                        <div class="row-flex">
+                            <input type="url" id="urlMp3" oninput="onUrlInputChanged('audio')" placeholder="https://github.com/.../song.mp3" class="text-input flex-1">
+                            <button type="button" onclick="testMediaUrl('audio')" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">ทดสอบลิงก์</button>
                         </div>
 
-                        <div id="creatorAudioTestBox" style="padding-top:10px;border-top:1px solid rgba(30,41,59,0.8);" class="stack-sm is-hidden hidden pt-2 border-t border-slate-800/80 space-y-1.5">
-                            <div class="row-flex flex items-center justify-between text-xs">
-                                <span id="creatorAudioStatus" style="color:#34d399;" class="text-emerald-400">พร้อมเล่น</span>
+                        <div id="creatorAudioTestBox" class="stack-sm is-hidden" style="padding-top:10px;border-top:1px solid #1e293b;">
+                            <span id="creatorAudioStatus" style="font-size:12px;color:#34d399;display:block;">พร้อมเล่น</span>
+                            <audio id="creatorAudioPreview" controls playsinline style="width:100%;height:40px;"></audio>
+                        </div>
+                    </div>
+
+                    <!-- Voice Recording Panel -->
+                    <div id="panel-record" class="sub-box stack-md is-hidden" style="text-align:center;">
+                        <div id="recordTimer" style="font-size:26px;font-family:monospace;color:#fb7185;font-weight:700;">00:00</div>
+                        <div style="display:flex;justify-content:center;gap:12px;">
+                            <button type="button" id="btnStartRec" onclick="startRecording()" class="btn-base" style="background:#e11d48;color:#ffffff;border-color:#fb7185;padding:10px 18px;">เริ่มอัดเสียง</button>
+                            <button type="button" id="btnStopRec" onclick="stopRecording()" disabled class="btn-base" style="background:#1e293b;color:#64748b;cursor:not-allowed;padding:10px 18px;">หยุดอัด</button>
+                        </div>
+                        <audio id="recordPreview" controls style="width:100%;height:40px;margin-top:8px;" class="is-hidden"></audio>
+                    </div>
+
+                    <!-- MP4 Panel -->
+                    <div id="panel-mp4" class="sub-box stack-md is-hidden">
+                        <div style="font-size:12px;color:#94a3b8;">1. อัปโหลดไฟล์วิดีโอ MP4 จากเครื่อง (สูงสุด 50MB)</div>
+                        <input type="file" id="fileMp4" accept="video/mp4,video/*" onchange="handleFileSelect(this, 'video')" class="file-input">
+
+                        <div class="divider-text">— หรือ 2. วางลิงก์ไฟล์ MP4 (GitHub / Dropbox / Google Drive / ลิงก์ตรง) —</div>
+                        <div class="row-flex">
+                            <input type="url" id="urlMp4" oninput="onUrlInputChanged('video')" placeholder="https://github.com/.../video.mp4" class="text-input flex-1">
+                            <button type="button" onclick="testMediaUrl('video')" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">ทดสอบลิงก์</button>
+                        </div>
+
+                        <div id="creatorVideoTestBox" class="stack-sm is-hidden" style="padding-top:10px;border-top:1px solid #1e293b;">
+                            <span id="creatorVideoStatus" style="font-size:12px;color:#34d399;display:block;">พร้อมเล่น</span>
+                            <video id="creatorVideoPreview" controls playsinline style="width:100%;border-radius:12px;background:#000;max-height:224px;"></video>
+                        </div>
+                    </div>
+
+                    <!-- Message Body -->
+                    <div>
+                        <label class="field-label" for="inputMessage">ข้อความที่ต้องการส่ง</label>
+                        <textarea id="inputMessage" rows="4" placeholder="พิมพ์ข้อความความรู้สึกของคุณที่นี่..." class="text-area"></textarea>
+                    </div>
+
+                    <!-- 8 Card Themes + Clean Visual Theme Preview -->
+                    <div>
+                        <label class="field-label">เลือกธีมการ์ด (8 สไตล์)</label>
+                        <div class="grid-4">
+                            <button type="button" onclick="selectTheme('dark')" id="theme-dark" class="btn-base theme-btn" style="background:#0f172a;color:#f1f5f9;box-shadow:0 0 0 2px #818cf8;">Minimal Dark</button>
+                            <button type="button" onclick="selectTheme('cyber')" id="theme-cyber" class="btn-base theme-btn" style="background:#050816;color:#22d3ee;">Cyberpunk</button>
+                            <button type="button" onclick="selectTheme('pastel')" id="theme-pastel" class="btn-base theme-btn" style="background:#ffe4e6;color:#881337;">Pastel Sweet</button>
+                            <button type="button" onclick="selectTheme('retro')" id="theme-retro" class="btn-base theme-btn" style="background:#fef3c7;color:#451a03;">Retro Tape</button>
+                            <button type="button" onclick="selectTheme('sunset')" id="theme-sunset" class="btn-base theme-btn" style="background:linear-gradient(135deg,#7c2d12,#be123c);color:#ffedd5;">Sunset Glow</button>
+                            <button type="button" onclick="selectTheme('ocean')" id="theme-ocean" class="btn-base theme-btn" style="background:linear-gradient(135deg,#082f49,#0f766e);color:#e0f2fe;">Midnight Ocean</button>
+                            <button type="button" onclick="selectTheme('matcha')" id="theme-matcha" class="btn-base theme-btn" style="background:#ecfdf5;color:#14532d;">Matcha Latte</button>
+                            <button type="button" onclick="selectTheme('royal')" id="theme-royal" class="btn-base theme-btn" style="background:linear-gradient(135deg,#2e1065,#4c0519);color:#fde68a;">Royal Gold</button>
+                        </div>
+
+                        <!-- Clean Visual Theme Preview -->
+                        <div id="themePreviewBanner" class="theme-preview-banner">
+                            <div id="bannerTopStrip" style="height:12px;"></div>
+                            <div id="bannerBodyBox" class="theme-banner-body" style="padding:14px 16px;">
+                                <div id="bannerTitleBar" style="font-size:15px;font-weight:700;">Minimal Dark</div>
+                                <div id="bannerSampleMsg" class="theme-mini-msg" style="height:38px;display:flex;align-items:center;justify-content:flex-end;">
+                                    <span id="bannerAccentDot" style="width:18px;height:18px;border-radius:9999px;display:inline-block;"></span>
+                                </div>
                             </div>
-                            <audio id="creatorAudioPreview" controls playsinline style="width:100%;height:40px;" class="w-full h-10"></audio>
                         </div>
                     </div>
 
-                    <!-- Record Section -->
-                    <div id="panel-record" class="sub-box stack-md is-hidden hidden bg-slate-950/70 border border-slate-800 rounded-xl p-4 text-center space-y-3" style="text-align:center;">
-                        <div id="recordTimer" style="font-size:24px;font-family:monospace;color:#fb7185;font-weight:600;" class="text-2xl font-mono text-rose-400 font-semibold">00:00</div>
-                        <div style="display:flex;justify-content:center;gap:12px;" class="flex justify-center gap-3">
-                            <button type="button" id="btnStartRec" onclick="startRecording()" class="btn-base bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium px-4 py-2.5 rounded-xl" style="background:#e11d48;color:#fff;">เริ่มอัดเสียง</button>
-                            <button type="button" id="btnStopRec" onclick="stopRecording()" disabled class="btn-base bg-slate-800 text-slate-500 text-xs font-medium px-4 py-2.5 rounded-xl cursor-not-allowed" style="background:#1e293b;color:#64748b;cursor:not-allowed;">หยุดอัด</button>
-                        </div>
-                        <audio id="recordPreview" controls style="width:100%;height:40px;margin-top:8px;" class="is-hidden hidden w-full h-10 mt-2"></audio>
-                    </div>
-
-                    <!-- MP4 Section -->
-                    <div id="panel-mp4" class="sub-box stack-md is-hidden hidden bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
-                        <label style="display:block;font-size:12px;color:#94a3b8;" class="block text-xs text-slate-400">1. อัปโหลดไฟล์วิดีโอ MP4 จากเครื่อง (สูงสุด 50MB)</label>
-                        <input type="file" id="fileMp4" accept="video/mp4,video/*" onchange="handleFileSelect(this, 'video')" class="file-input block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-indigo-600 file:text-white hover:file:bg-indigo-500">
-
-                        <div class="divider-text text-center text-xs text-slate-500">— หรือ 2. วางลิงก์ไฟล์ MP4 (GitHub / Dropbox / Google Drive / ลิงก์ตรง) —</div>
-                        <div class="row-flex flex gap-2">
-                            <input type="url" id="urlMp4" oninput="onUrlInputChanged('video')" placeholder="https://github.com/.../video.mp4" class="text-input flex-1 flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
-                            <button type="button" onclick="testMediaUrl('video')" class="btn-base shrink-0 shrink-0 bg-slate-800 hover:bg-slate-700 text-xs text-indigo-300 px-3 py-2 rounded-xl border border-slate-700">ทดสอบลิงก์</button>
-                        </div>
-
-                        <div id="creatorVideoTestBox" style="padding-top:10px;border-top:1px solid rgba(30,41,59,0.8);" class="stack-sm is-hidden hidden pt-2 border-t border-slate-800/80 space-y-1.5">
-                            <div class="row-flex flex items-center justify-between text-xs">
-                                <span id="creatorVideoStatus" style="color:#34d399;" class="text-emerald-400">พร้อมเล่น</span>
-                            </div>
-                            <video id="creatorVideoPreview" controls playsinline style="width:100%;border-radius:12px;background:#000;max-height:224px;" class="w-full rounded-xl bg-black max-h-56"></video>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="field-label block text-sm font-medium text-slate-300 mb-1.5">ข้อความที่ต้องการส่ง</label>
-                        <textarea id="inputMessage" rows="4" placeholder="พิมพ์ข้อความความรู้สึกของคุณที่นี่..." class="text-area w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="field-label block text-sm font-medium text-slate-300 mb-2">เลือกธีมการ์ด</label>
-                        <div class="grid-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <button type="button" onclick="selectTheme('dark')" id="theme-dark" class="btn-base theme-btn ring-2 ring-indigo-500 bg-slate-950 text-slate-200 py-2 rounded-xl text-xs border border-slate-700" style="box-shadow:0 0 0 2px #6366f1;">Minimal Dark</button>
-                            <button type="button" onclick="selectTheme('cyber')" id="theme-cyber" class="btn-base theme-btn bg-slate-950 text-cyan-400 py-2 rounded-xl text-xs border border-slate-800" style="color:#22d3ee;">Cyberpunk</button>
-                            <button type="button" onclick="selectTheme('pastel')" id="theme-pastel" class="btn-base theme-btn bg-rose-100 text-rose-900 py-2 rounded-xl text-xs border border-rose-200" style="background:#ffe4e6;color:#881337;">Pastel Sweet</button>
-                            <button type="button" onclick="selectTheme('retro')" id="theme-retro" class="btn-base theme-btn bg-amber-100 text-amber-950 py-2 rounded-xl text-xs border border-amber-300" style="background:#fef3c7;color:#451a03;">Retro Tape</button>
-                        </div>
-                    </div>
-
-                    <!-- Upload Progress -->
-                    <div id="uploadStatusBox" class="sub-box stack-sm is-hidden hidden bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
-                        <div style="display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1;" class="flex justify-between text-xs text-slate-300">
+                    <!-- Upload Progress Bar -->
+                    <div id="uploadStatusBox" class="sub-box stack-sm is-hidden">
+                        <div class="row-flex" style="justify-content:space-between;font-size:12px;color:#cbd5e1;">
                             <span id="uploadStatusText">กำลังอัปโหลดไฟล์ขึ้นคลาวด์...</span>
                             <span id="uploadPercent">0%</span>
                         </div>
-                        <div style="width:100%;background:#1e293b;border-radius:9999px;height:8px;overflow:hidden;" class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-                            <div id="uploadProgressBar" style="width:0%;background:#6366f1;height:8px;border-radius:9999px;transition:width 0.3s ease;" class="bg-indigo-500 h-2 rounded-full transition-all duration-300"></div>
+                        <div style="width:100%;background:#1e293b;border-radius:9999px;height:8px;overflow:hidden;">
+                            <div id="uploadProgressBar" style="width:0%;background:#6366f1;height:8px;border-radius:9999px;transition:width 0.3s ease;"></div>
                         </div>
                     </div>
 
-                    <button type="button" id="btnGenerate" onclick="generateShareLink()" class="btn-primary btn-base w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-indigo-600/25 transition">
-                        สร้างลิงก์ส่งให้เพื่อน
+                    <!-- Generate Share Link Button -->
+                    <button type="button" id="btnGenerate" onclick="generateShareLink()" class="btn-base btn-primary">
+                        สร้างลิงก์ส่งให้ผู้รับ
                     </button>
                 </div>
 
                 <!-- Share Link Result Box -->
-                <div id="resultBox" style="background:rgba(6,78,59,0.35);border:1px solid rgba(16,185,129,0.4);" class="card-panel stack-md is-hidden hidden bg-emerald-950/40 border border-emerald-500/40 rounded-2xl p-5 space-y-3">
-                    <div style="font-size:14px;font-weight:600;color:#6ee7b7;" class="text-sm font-semibold text-emerald-300">สร้างลิงก์สำเร็จแล้ว! นำลิงก์ไปส่งให้ผู้รับได้เลย</div>
-                    <div class="row-flex flex gap-2">
-                        <input type="text" id="generatedUrlInput" readonly class="text-input flex-1 flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-slate-200">
-                        <button type="button" onclick="copyShareLink()" class="btn-base shrink-0 shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-4 py-2.5 rounded-xl" style="background:#059669;color:#fff;">คัดลอกลิงก์</button>
+                <div id="resultBox" class="card-panel stack-md is-hidden" style="background:rgba(6,78,59,0.38);border-color:rgba(16,185,129,0.45);">
+                    <div style="font-size:14px;font-weight:700;color:#6ee7b7;">สร้างลิงก์สำเร็จแล้ว! คัดลอกไปส่งให้ผู้รับได้เลย</div>
+                    <div class="row-flex">
+                        <input type="text" id="generatedUrlInput" readonly class="text-input flex-1">
+                        <button type="button" onclick="copyShareLink()" class="btn-base shrink-0" style="background:#059669;color:#ffffff;border-color:#10b981;padding:11px 16px;">
+                            คัดลอกลิงก์
+                        </button>
                     </div>
-                    <div class="row-flex flex gap-2" style="padding-top:4px;">
-                        <button type="button" onclick="previewGeneratedCard()" class="btn-base flex-1 flex-1 bg-slate-800 hover:bg-slate-700 text-xs text-white py-2.5 rounded-xl">ดูตัวอย่างหน้าผู้รับ</button>
+                    <div class="row-flex" style="padding-top:4px;">
+                        <button type="button" onclick="previewGeneratedCard()" class="btn-base flex-1" style="background:#1e293b;color:#f8fafc;border-color:#334155;">
+                            ดูตัวอย่างหน้าผู้รับ
+                        </button>
                     </div>
                 </div>
             </section>
 
-            <!-- VIEWER MODE (Recipient only: strictly no card creation button) -->
-            <section id="viewerView" class="is-hidden hidden">
+            <!-- VIEWER MODE (Shown ONLY when opening #v=...; zero creator buttons, zero category badges, zero download UI) -->
+            <section id="viewerView" class="is-hidden">
                 <!-- Envelope Cover -->
-                <div id="envelopeCover" style="margin:28px 0;padding:32px;text-align:center;" class="card-panel stack-lg bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center space-y-5 shadow-2xl my-8">
-                    <div style="width:76px;height:76px;margin:0 auto;border-radius:9999px;background:rgba(99,102,241,0.16);border:1px solid rgba(99,102,241,0.35);display:flex;align-items:center;justify-content:center;" class="w-20 h-20 mx-auto rounded-full bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center">
-                        <svg style="width:38px;height:38px;color:#818cf8;" class="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <div id="envelopeCover" class="card-panel stack-lg" style="margin:28px 0;padding:34px 24px;text-align:center;">
+                    <div style="width:76px;height:76px;margin:0 auto;border-radius:9999px;background:rgba(99,102,241,0.16);border:1px solid rgba(99,102,241,0.38);display:flex;align-items:center;justify-content:center;">
+                        <svg style="width:38px;height:38px;color:#818cf8;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
                     </div>
-                    <div class="stack-sm space-y-1.5">
-                        <h2 id="coverTitle" style="margin:6px 0 0;font-size:20px;font-weight:700;color:#ffffff;" class="text-xl font-bold text-white pt-1">มีข้อความส่งถึงคุณ</h2>
-                        <p id="coverSender" style="margin:0;font-size:12px;color:#94a3b8;" class="text-xs text-slate-400"></p>
+                    <div class="stack-sm">
+                        <h2 id="coverTitle" style="margin:0;font-size:21px;font-weight:700;color:#ffffff;">มีข้อความส่งถึงคุณ</h2>
+                        <p id="coverSender" style="margin:4px 0 0;font-size:13px;color:#94a3b8;"></p>
                     </div>
-                    <button type="button" onclick="openCardEnvelope()" class="btn-primary btn-base w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 rounded-xl shadow-lg transition">
+                    <button type="button" onclick="openCardEnvelope()" class="btn-base btn-primary">
                         กดเพื่อเปิดอ่าน
                     </button>
                 </div>
 
                 <!-- Opened Card -->
-                <div id="openedCard" style="position:relative;overflow:hidden;border-radius:24px;padding:24px;border:1px solid #1e293b;" class="is-hidden hidden relative overflow-hidden rounded-3xl p-6 shadow-2xl border space-y-5 transition-all">
-                    <div id="cardHeaderBorder" style="position:relative;z-index:10;padding-bottom:16px;border-bottom:1px solid #1e293b;" class="relative z-10 space-y-1 border-b pb-4">
-                        <h1 id="cardTitle" style="margin:0;font-size:24px;font-weight:700;" class="text-2xl font-bold"></h1>
-                        <p id="cardSender" style="margin:4px 0 0;font-size:14px;opacity:0.8;" class="text-sm opacity-80"></p>
+                <div id="openedCard" class="stack-lg is-hidden" style="position:relative;overflow:hidden;border-radius:24px;padding:24px;border:1px solid #1e293b;box-shadow:0 24px 42px -16px rgba(0,0,0,0.75);">
+                    <!-- Matching Theme Header Banner Strip -->
+                    <div id="cardTopBanner" class="card-top-banner" style="height:14px;padding:0;"></div>
+
+                    <div id="cardHeaderBorder" style="position:relative;z-index:10;padding-bottom:16px;border-bottom:1px solid #1e293b;">
+                        <h1 id="cardTitle" style="margin:0;font-size:24px;font-weight:700;"></h1>
+                        <p id="cardSender" style="margin:4px 0 0;font-size:14px;opacity:0.82;"></p>
                     </div>
 
-                    <!-- GIF Display Box -->
-                    <div id="cardGifBox" style="position:relative;z-index:10;" class="relative z-10 is-hidden hidden">
-                        <img id="cardGifImg" src="" alt="Card GIF" class="gif-frame" onerror="document.getElementById('cardGifBox').classList.add('is-hidden','hidden')">
+                    <!-- GIF Display -->
+                    <div id="cardGifBox" class="is-hidden" style="position:relative;z-index:10;">
+                        <img id="cardGifImg" src="" alt="Card GIF" class="gif-frame" onerror="document.getElementById('cardGifBox').classList.add('is-hidden')">
                     </div>
 
-                    <!-- Custom Audio Player (No Download Menu) -->
-                    <div id="cardAudioBox" style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:16px;padding:12px 0;" class="relative z-10 is-hidden hidden flex flex-col items-center space-y-4 py-3">
-                        <div id="vinylDisc" class="vinyl-disc animate-vinyl relative">
+                    <!-- Custom Sleek Audio Player (Zero Download Option) -->
+                    <div id="cardAudioBox" class="is-hidden" style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:16px;padding:10px 0;">
+                        <div id="vinylDisc" class="vinyl-disc animate-vinyl">
                             <div class="vinyl-center">
                                 <div class="vinyl-hole"></div>
                             </div>
                         </div>
-                        <audio id="cardAudioPlayer" playsinline preload="auto" class="is-hidden hidden"></audio>
+                        <audio id="cardAudioPlayer" playsinline preload="auto" class="is-hidden"></audio>
                         <div class="custom-audio-player" role="region" aria-label="ตัวเล่นเสียง">
                             <button type="button" id="customAudioPlayBtn" onclick="toggleCustomAudio()" class="audio-ctrl-btn audio-play-btn" aria-label="เล่นหรือหยุดเสียง">
                                 <svg id="iconAudioPlay" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                <svg id="iconAudioPause" class="is-hidden hidden" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                                <svg id="iconAudioPause" class="is-hidden" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                             </button>
                             <span id="customAudioTime" class="audio-time-label">0:00 / 0:00</span>
                             <input type="range" id="customAudioSeek" class="audio-seek-bar" min="0" max="100" value="0" step="0.1" oninput="seekCustomAudio(this.value)" aria-label="แถบเลื่อนเวลาเสียง">
                             <button type="button" id="customAudioMuteBtn" onclick="toggleCustomMute()" class="audio-ctrl-btn audio-mute-btn" aria-label="เปิดหรือปิดเสียง">
                                 <svg id="iconVolOn" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                                <svg id="iconVolOff" class="is-hidden hidden" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                                <svg id="iconVolOff" class="is-hidden" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
                             </button>
                         </div>
-                        <p id="audioErrorMsg" style="margin:0;font-size:12px;color:#f43f5e;text-align:center;" class="is-hidden hidden text-xs text-rose-500 text-center">ไม่สามารถโหลดไฟล์เสียงได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ</p>
+                        <p id="audioErrorMsg" class="is-hidden" style="margin:0;font-size:12px;color:#f43f5e;text-align:center;">ไม่สามารถโหลดไฟล์เสียงได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ</p>
                     </div>
 
                     <!-- Video Player (No Download Option) -->
-                    <div id="cardVideoBox" style="position:relative;z-index:10;" class="stack-sm relative z-10 is-hidden hidden space-y-2">
-                        <video id="cardVideoPlayer" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="auto" style="width:100%;border-radius:16px;background:#000;max-height:384px;" class="w-full rounded-2xl bg-black max-h-96"></video>
-                        <p id="videoErrorMsg" style="margin:0;font-size:12px;color:#f43f5e;text-align:center;" class="is-hidden hidden text-xs text-rose-500 text-center">ไม่สามารถโหลดวิดีโอได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ</p>
+                    <div id="cardVideoBox" class="stack-sm is-hidden" style="position:relative;z-index:10;">
+                        <video id="cardVideoPlayer" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="auto" style="width:100%;border-radius:16px;background:#000;max-height:384px;"></video>
+                        <p id="videoErrorMsg" class="is-hidden" style="margin:0;font-size:12px;color:#f43f5e;text-align:center;">ไม่สามารถโหลดวิดีโอได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ</p>
                     </div>
 
                     <!-- Message Body -->
-                    <div id="cardMessageBox" style="position:relative;z-index:10;border-radius:16px;padding:16px;font-size:16px;line-height:1.6;white-space:pre-wrap;" class="relative z-10 rounded-2xl p-4 text-base leading-relaxed whitespace-pre-wrap"></div>
+                    <div id="cardMessageBox" style="position:relative;z-index:10;border-radius:16px;padding:16px;font-size:16px;line-height:1.65;white-space:pre-wrap;"></div>
 
-                    <div style="position:relative;z-index:10;padding-top:8px;text-align:center;" class="relative z-10 pt-2 text-center">
-                        <p id="cardTimestamp" style="margin:0;font-size:12px;opacity:0.6;" class="text-xs opacity-60"></p>
+                    <!-- Timestamp -->
+                    <div style="position:relative;z-index:10;padding-top:6px;text-align:center;">
+                        <p id="cardTimestamp" style="margin:0;font-size:12px;opacity:0.62;"></p>
                     </div>
-                </div>
-
-                <!-- Empty/Invalid link notice without any creator button -->
-                <div id="emptyViewerNotice" style="margin:28px 0;text-align:center;" class="card-panel stack-sm is-hidden hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center space-y-2 my-8">
-                    <p style="margin:0;font-size:14px;font-weight:500;color:#e2e8f0;" class="text-sm font-medium text-slate-200">ไม่พบข้อมูลการ์ดในลิงก์นี้</p>
-                    <p style="margin:0;font-size:12px;color:#94a3b8;" class="text-xs text-slate-400">กรุณาตรวจสอบว่าคัดลอกลิงก์การ์ดมาครบถ้วนหรือไม่</p>
                 </div>
             </section>
         </main>
@@ -525,6 +713,12 @@
 
     <!-- Container for Lover Burst & Edge Floating Decorations -->
     <div id="floatingDecorationLayer" style="pointer-events:none;position:fixed;inset:0;z-index:45;overflow:hidden;"></div>
+
+    <!-- Non-blocking Toast Message Box (Replaces alert()) -->
+    <div id="toastBox" class="toast-banner is-hidden" role="status">
+        <span id="toastText"></span>
+        <button type="button" onclick="hideToast()" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;padding:0 4px;">✕</button>
+    </div>
 
     <script>
         let currentCategory = 'friend';
@@ -538,21 +732,167 @@
         let recordInterval = null;
         let recordSeconds = 0;
         let activeCardEffect = 'none';
+        let toastTimer = null;
 
         const LOVER_EFFECT_SETS = {
             roses: ['🌹', '🌷', '😘', '🩷'],
             hearts: ['💖', '💘', '🥰', '✨'],
             sweet: ['🧸', '🎀', '🌸', '💌'],
-            none: []
+            butterfly: ['🦋', '✨', '💜', '🌙']
+        };
+
+        const CARD_THEMES = {
+            dark: {
+                name: 'Minimal Dark',
+                pattern: 'DARK EDITION',
+                desc: 'ดาร์กมินิมอล สบายตา ดูสุขุมทันสมัย',
+                cardBg: '#0f172a',
+                cardText: '#f1f5f9',
+                cardBorder: '#1e293b',
+                bannerBg: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%)',
+                bannerText: '#c7d2fe',
+                msgBg: 'rgba(2, 6, 23, 0.85)',
+                msgText: '#e2e8f0',
+                msgBorder: '1px solid #1e293b',
+                divider: '#1e293b',
+                accent: '#6366f1',
+                accentText: '#ffffff'
+            },
+            cyber: {
+                name: 'Cyberpunk Neon',
+                pattern: 'NEON EDITION',
+                desc: 'ไซเบอร์พังก์นีออน ฟ้า-ชมพูเรืองแสง',
+                cardBg: '#050816',
+                cardText: '#ecfeff',
+                cardBorder: 'rgba(34, 211, 238, 0.55)',
+                bannerBg: 'linear-gradient(135deg, #083344 0%, #4a044e 55%, #090d16 100%)',
+                bannerText: '#67e8f9',
+                msgBg: 'rgba(15, 23, 42, 0.92)',
+                msgText: '#cffafe',
+                msgBorder: '1px solid rgba(34, 211, 238, 0.35)',
+                divider: 'rgba(34, 211, 238, 0.3)',
+                accent: '#06b6d4',
+                accentText: '#042f2e'
+            },
+            pastel: {
+                name: 'Pastel Sweet',
+                pattern: 'SOFT ROSE',
+                desc: 'ชมพูพาสเทลหวานละมุน โรแมนติก',
+                cardBg: '#fff1f2',
+                cardText: '#4c0519',
+                cardBorder: '#fecdd3',
+                bannerBg: 'linear-gradient(135deg, #fda4af 0%, #fbcfe8 55%, #ffe4e6 100%)',
+                bannerText: '#881337',
+                msgBg: 'rgba(255, 255, 255, 0.9)',
+                msgText: '#4c0519',
+                msgBorder: '1px solid #fecdd3',
+                divider: '#fecdd3',
+                accent: '#e11d48',
+                accentText: '#ffffff'
+            },
+            retro: {
+                name: 'Retro Tape',
+                pattern: 'VINTAGE',
+                desc: 'วินเทจครีมอบอุ่น สไตล์เทปคาสเซ็ต',
+                cardBg: '#fffbeb',
+                cardText: '#451a03',
+                cardBorder: '#fcd34d',
+                bannerBg: 'linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #fef3c7 100%)',
+                bannerText: '#451a03',
+                msgBg: 'rgba(254, 243, 199, 0.85)',
+                msgText: '#451a03',
+                msgBorder: '1px solid #fde68a',
+                divider: '#fde68a',
+                accent: '#b45309',
+                accentText: '#ffffff'
+            },
+            sunset: {
+                name: 'Sunset Glow',
+                pattern: 'WARM DUSK',
+                desc: 'แสงอาทิตย์ยามเย็น ส้มอมชมพูอบอุ่น',
+                cardBg: '#27131a',
+                cardText: '#ffedd5',
+                cardBorder: 'rgba(251, 146, 60, 0.45)',
+                bannerBg: 'linear-gradient(135deg, #ea580c 0%, #e11d48 55%, #7c2d12 100%)',
+                bannerText: '#ffedd5',
+                msgBg: 'rgba(67, 20, 7, 0.68)',
+                msgText: '#fed7aa',
+                msgBorder: '1px solid rgba(251, 146, 60, 0.3)',
+                divider: 'rgba(251, 146, 60, 0.3)',
+                accent: '#f97316',
+                accentText: '#ffffff'
+            },
+            ocean: {
+                name: 'Midnight Ocean',
+                pattern: 'DEEP SEA',
+                desc: 'ทะเลลึกยามค่ำคืน สงบ เย็นสบาย',
+                cardBg: '#061a2b',
+                cardText: '#e0f2fe',
+                cardBorder: 'rgba(56, 189, 248, 0.42)',
+                bannerBg: 'linear-gradient(135deg, #0369a1 0%, #0d9488 60%, #082f49 100%)',
+                bannerText: '#e0f2fe',
+                msgBg: 'rgba(12, 74, 110, 0.48)',
+                msgText: '#bae6fd',
+                msgBorder: '1px solid rgba(56, 189, 248, 0.3)',
+                divider: 'rgba(56, 189, 248, 0.3)',
+                accent: '#0284c7',
+                accentText: '#ffffff'
+            },
+            matcha: {
+                name: 'Matcha Latte',
+                pattern: 'MINIMAL GREEN',
+                desc: 'เขียวมัทฉะละมุนตา สไตล์คาเฟ่มินิมอล',
+                cardBg: '#f0fdf4',
+                cardText: '#14532d',
+                cardBorder: '#bbf7d0',
+                bannerBg: 'linear-gradient(135deg, #86efac 0%, #a7f3d0 55%, #dcfce7 100%)',
+                bannerText: '#14532d',
+                msgBg: 'rgba(255, 255, 255, 0.88)',
+                msgText: '#166534',
+                msgBorder: '1px solid #bbf7d0',
+                divider: '#bbf7d0',
+                accent: '#15803d',
+                accentText: '#ffffff'
+            },
+            royal: {
+                name: 'Royal Gold',
+                pattern: 'LUXURY',
+                desc: 'ม่วงกำมะหยี่ตัดขอบทอง หรูหราเหนือระดับ',
+                cardBg: '#1c102b',
+                cardText: '#fef3c7',
+                cardBorder: 'rgba(251, 191, 36, 0.5)',
+                bannerBg: 'linear-gradient(135deg, #4c1d95 0%, #881337 55%, #78350f 100%)',
+                bannerText: '#fde68a',
+                msgBg: 'rgba(46, 16, 101, 0.58)',
+                msgText: '#fef3c7',
+                msgBorder: '1px solid rgba(251, 191, 36, 0.32)',
+                divider: 'rgba(251, 191, 36, 0.32)',
+                accent: '#d97706',
+                accentText: '#ffffff'
+            }
         };
 
         function setVisible(el, visible) {
             if (!el) return;
             if (visible) {
-                el.classList.remove('is-hidden', 'hidden');
+                el.classList.remove('is-hidden');
             } else {
-                el.classList.add('is-hidden', 'hidden');
+                el.classList.add('is-hidden');
             }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const text = document.getElementById('toastText');
+            if (!box || !text) return;
+            text.textContent = msg;
+            setVisible(box, true);
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => setVisible(box, false), 4200);
+        }
+
+        function hideToast() {
+            setVisible(document.getElementById('toastBox'), false);
         }
 
         function clearFloatingDecorations() {
@@ -566,8 +906,9 @@
             if (!icons.length) return;
 
             const layer = document.getElementById('floatingDecorationLayer');
+            if (!layer) return;
 
-            // 1. Burst particles shooting outward from envelope center
+            // Burst particles shooting outward from envelope center
             const burstCount = 22;
             for (let i = 0; i < burstCount; i++) {
                 const p = document.createElement('div');
@@ -587,7 +928,7 @@
                 setTimeout(() => { if (p.parentNode) p.remove(); }, 2500);
             }
 
-            // 2. Persistent floating icons swaying along left & right screen edges
+            // Persistent floating icons bobbing along left and right screen edges
             const edgeSlots = [
                 { side: 'left', top: 14 },
                 { side: 'right', top: 18 },
@@ -633,36 +974,25 @@
         }
 
         function previewLoverEffectNow() {
-            if (currentLoverEffect === 'none') {
-                clearFloatingDecorations();
-                alert('คุณเลือก "ไม่ใส่เอฟเฟกต์" อยู่ กรุณาเลือกรูปแบบเอฟเฟกต์ก่อนกดลองดูครับ');
-                return;
-            }
             triggerLoverEffect(currentLoverEffect);
         }
 
         function selectCategory(cat) {
             currentCategory = cat === 'lover' ? 'lover' : 'friend';
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.className = 'btn-base cat-btn bg-slate-950 text-slate-300 hover:text-white py-3 px-3 rounded-xl text-xs font-semibold border border-slate-800 transition';
-                btn.style.backgroundColor = '#020617';
-                btn.style.color = '#cbd5e1';
-                btn.style.borderColor = '#1e293b';
-            });
-            const activeBtn = document.getElementById('cat-' + currentCategory);
-            if (activeBtn) {
-                if (currentCategory === 'lover') {
-                    activeBtn.className = 'btn-base cat-btn bg-rose-600 text-white py-3 px-3 rounded-xl text-xs font-semibold border border-rose-400 shadow transition';
-                    activeBtn.style.backgroundColor = '#e11d48';
-                    activeBtn.style.color = '#ffffff';
-                    activeBtn.style.borderColor = '#fb7185';
-                } else {
-                    activeBtn.className = 'btn-base cat-btn bg-indigo-600 text-white py-3 px-3 rounded-xl text-xs font-semibold border border-indigo-400 shadow transition';
-                    activeBtn.style.backgroundColor = '#4f46e5';
-                    activeBtn.style.color = '#ffffff';
-                    activeBtn.style.borderColor = '#818cf8';
-                }
+            const friendBtn = document.getElementById('cat-friend');
+            const loverBtn = document.getElementById('cat-lover');
+
+            if (friendBtn) {
+                friendBtn.style.backgroundColor = currentCategory === 'friend' ? '#4f46e5' : '#020617';
+                friendBtn.style.color = currentCategory === 'friend' ? '#ffffff' : '#cbd5e1';
+                friendBtn.style.borderColor = currentCategory === 'friend' ? '#818cf8' : '#1e293b';
             }
+            if (loverBtn) {
+                loverBtn.style.backgroundColor = currentCategory === 'lover' ? '#e11d48' : '#020617';
+                loverBtn.style.color = currentCategory === 'lover' ? '#ffffff' : '#cbd5e1';
+                loverBtn.style.borderColor = currentCategory === 'lover' ? '#fb7185' : '#1e293b';
+            }
+
             const isLover = currentCategory === 'lover';
             setVisible(document.getElementById('loverEffectSection'), isLover);
             if (!isLover) {
@@ -672,14 +1002,31 @@
             }
         }
 
-        function getCategoryLabel(cat) {
-            return cat === 'lover' ? 'ส่งให้แฟน' : 'ส่งให้เพื่อน';
+        function normalizeDirectMediaUrl(rawUrl) {
+            if (!rawUrl) return '';
+            let url = rawUrl.trim();
+            // GitHub blob -> raw.githubusercontent.com
+            if (/^https?:\/\/github\.com\/[^\/]+\/[^\/]+\/blob\//i.test(url)) {
+                url = url.replace(/^https?:\/\/github\.com\//i, 'https://raw.githubusercontent.com/').replace('/blob/', '/');
+            }
+            // tmpfiles.org -> /dl/
+            url = url.replace(/^https?:\/\/(www\.)?tmpfiles\.org\/(?!dl\/)/i, 'https://tmpfiles.org/dl/');
+            // Dropbox -> raw=1
+            if (/dropbox\.com/i.test(url)) {
+                url = url.replace(/(\?|&)dl=0/g, '$1raw=1');
+                if (!/raw=1/.test(url)) url += (url.includes('?') ? '&' : '?') + 'raw=1';
+            }
+            // Google Drive -> direct download
+            const gdriveMatch = url.match(/drive\.google\.com\/file\/d\/([^\/]+)/i);
+            if (gdriveMatch && gdriveMatch[1]) {
+                url = `https://drive.google.com/uc?export=download&id=${gdriveMatch[1]}`;
+            }
+            return url;
         }
 
         function normalizeGifUrl(rawUrl) {
             if (!rawUrl) return '';
             let url = rawUrl.trim();
-            // Convert Giphy page URLs (https://giphy.com/gifs/name-ID) to direct media GIF
             const giphyMatch = url.match(/giphy\.com\/gifs\/(?:[^\/]+-)?([a-zA-Z0-9]+)(?:\/|$|\?)/i);
             if (giphyMatch && giphyMatch[1]) {
                 return `https://media.giphy.com/media/${giphyMatch[1]}/giphy.gif`;
@@ -698,7 +1045,7 @@
             const raw = document.getElementById('inputGifUrl').value;
             const clean = normalizeGifUrl(raw);
             if (!clean) {
-                alert('กรุณาวางลิงก์ GIF ก่อนกดดูตัวอย่าง');
+                showToast('กรุณาวางลิงก์ GIF ก่อนกดดูตัวอย่าง');
                 return;
             }
             document.getElementById('inputGifUrl').value = clean;
@@ -713,48 +1060,62 @@
             currentMediaType = type;
             selectedFile = null;
             document.querySelectorAll('.media-tab').forEach(btn => {
-                btn.className = 'btn-base media-tab bg-slate-950 text-slate-400 hover:text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-slate-800';
                 btn.style.backgroundColor = '#020617';
                 btn.style.color = '#94a3b8';
                 btn.style.borderColor = '#1e293b';
             });
             const activeTab = document.getElementById('tab-' + type);
             if (activeTab) {
-                activeTab.className = 'btn-base media-tab bg-indigo-600 text-white py-2.5 px-2 rounded-xl text-xs font-medium border border-indigo-500';
                 activeTab.style.backgroundColor = '#4f46e5';
                 activeTab.style.color = '#ffffff';
-                activeTab.style.borderColor = '#6366f1';
+                activeTab.style.borderColor = '#818cf8';
             }
-            const panels = {
-                mp3: document.getElementById('panel-mp3'),
-                record: document.getElementById('panel-record'),
-                mp4: document.getElementById('panel-mp4')
-            };
-            Object.keys(panels).forEach(key => {
-                setVisible(panels[key], key === type);
-            });
+            setVisible(document.getElementById('panel-mp3'), type === 'mp3');
+            setVisible(document.getElementById('panel-record'), type === 'record');
+            setVisible(document.getElementById('panel-mp4'), type === 'mp4');
         }
 
         function selectTheme(theme) {
-            currentTheme = theme;
+            currentTheme = CARD_THEMES[theme] ? theme : 'dark';
             document.querySelectorAll('.theme-btn').forEach(btn => {
-                btn.classList.remove('ring-2', 'ring-indigo-500');
                 btn.style.boxShadow = 'none';
             });
-            const activeBtn = document.getElementById('theme-' + theme);
+            const activeBtn = document.getElementById('theme-' + currentTheme);
             if (activeBtn) {
-                activeBtn.classList.add('ring-2', 'ring-indigo-500');
-                activeBtn.style.boxShadow = '0 0 0 2px #6366f1';
+                activeBtn.style.boxShadow = '0 0 0 2px #818cf8';
             }
-            syncLiveDecorationPreview();
+            updateThemeBannerPreview();
+        }
+
+        function updateThemeBannerPreview() {
+            const cfg = CARD_THEMES[currentTheme] || CARD_THEMES.dark;
+            const banner = document.getElementById('themePreviewBanner');
+            const topStrip = document.getElementById('bannerTopStrip');
+            const body = document.getElementById('bannerBodyBox');
+            const titleBar = document.getElementById('bannerTitleBar');
+            const sampleMsg = document.getElementById('bannerSampleMsg');
+            const accentDot = document.getElementById('bannerAccentDot');
+            if (!banner || !body) return;
+
+            banner.style.borderColor = cfg.cardBorder;
+            if (topStrip) topStrip.style.background = cfg.bannerBg;
+
+            body.style.backgroundColor = cfg.cardBg;
+            body.style.color = cfg.cardText;
+            if (titleBar) titleBar.textContent = cfg.name;
+
+            sampleMsg.style.backgroundColor = cfg.msgBg;
+            sampleMsg.style.color = cfg.msgText;
+            sampleMsg.style.border = cfg.msgBorder;
+            if (accentDot) accentDot.style.backgroundColor = cfg.accent;
         }
 
         function handleFileSelect(input, kind) {
             const file = input.files[0];
             if (!file) return;
-            const maxBytes = 50 * 1024 * 1024; // 50MB
+            const maxBytes = 50 * 1024 * 1024;
             if (file.size > maxBytes) {
-                alert('ไฟล์มีขนาดใหญ่เกิน 50MB กรุณาเลือกไฟล์ที่เล็กกว่านี้');
+                showToast('ไฟล์มีขนาดใหญ่เกิน 50MB กรุณาเลือกไฟล์ที่เล็กกว่านี้');
                 input.value = '';
                 selectedFile = null;
                 return;
@@ -791,7 +1152,7 @@
                 player.src = src;
                 player.load();
                 player.onloadedmetadata = () => {
-                    const dur = isFinite(player.duration) ? `${Math.floor(player.duration/60)}:${String(Math.floor(player.duration%60)).padStart(2,'0')}` : 'พร้อมเล่น';
+                    const dur = isFinite(player.duration) ? `${Math.floor(player.duration / 60)}:${String(Math.floor(player.duration % 60)).padStart(2, '0')}` : 'พร้อมเล่น';
                     status.style.color = '#34d399';
                     status.textContent = `เล่นได้จริง (${dur}) — ${label}`;
                 };
@@ -809,7 +1170,7 @@
                 player.src = src;
                 player.load();
                 player.onloadedmetadata = () => {
-                    const dur = isFinite(player.duration) ? `${Math.floor(player.duration/60)}:${String(Math.floor(player.duration%60)).padStart(2,'0')}` : 'พร้อมเล่น';
+                    const dur = isFinite(player.duration) ? `${Math.floor(player.duration / 60)}:${String(Math.floor(player.duration % 60)).padStart(2, '0')}` : 'พร้อมเล่น';
                     status.style.color = '#34d399';
                     status.textContent = `เล่นได้จริง (${dur}) — ${label}`;
                 };
@@ -824,7 +1185,7 @@
             const raw = kind === 'audio' ? document.getElementById('urlMp3').value : document.getElementById('urlMp4').value;
             const clean = normalizeDirectMediaUrl(raw);
             if (!clean) {
-                alert('กรุณาวางลิงก์ก่อนกดทดสอบ');
+                showToast('กรุณาวางลิงก์ก่อนกดทดสอบ');
                 return;
             }
             if (kind === 'audio') document.getElementById('urlMp3').value = clean;
@@ -862,9 +1223,10 @@
                 stopBtn.disabled = false;
                 stopBtn.style.backgroundColor = '#059669';
                 stopBtn.style.color = '#ffffff';
+                stopBtn.style.borderColor = '#10b981';
                 stopBtn.style.cursor = 'pointer';
             } catch (err) {
-                alert('ไม่สามารถเข้าถึงไมโครโฟนได้ กรุณาอนุญาตการใช้ไมโครโฟนบนเบราว์เซอร์');
+                showToast('ไม่สามารถเข้าถึงไมโครโฟนได้ กรุณาอนุญาตการใช้ไมโครโฟนบนเบราว์เซอร์');
             }
         }
 
@@ -879,30 +1241,11 @@
                 stopBtn.disabled = true;
                 stopBtn.style.backgroundColor = '#1e293b';
                 stopBtn.style.color = '#64748b';
+                stopBtn.style.borderColor = '#1e293b';
                 stopBtn.style.cursor = 'not-allowed';
             }
         }
 
-        // แปลงลิงก์ GitHub, Dropbox, Google Drive, Tmpfiles ให้เป็นลิงก์สตรีมตรง
-        function normalizeDirectMediaUrl(rawUrl) {
-            if (!rawUrl) return '';
-            let url = rawUrl.trim();
-            if (/^https?:\/\/github\.com\/[^\/]+\/[^\/]+\/blob\//i.test(url)) {
-                url = url.replace(/^https?:\/\/github\.com\//i, 'https://raw.githubusercontent.com/').replace('/blob/', '/');
-            }
-            url = url.replace(/^https?:\/\/(www\.)?tmpfiles\.org\/(?!dl\/)/i, 'https://tmpfiles.org/dl/');
-            if (/dropbox\.com/i.test(url)) {
-                url = url.replace(/(\?|&)dl=0/g, '$1raw=1');
-                if (!/raw=1/.test(url)) url += (url.includes('?') ? '&' : '?') + 'raw=1';
-            }
-            const gdriveMatch = url.match(/drive\.google\.com\/file\/d\/([^\/]+)/i);
-            if (gdriveMatch && gdriveMatch[1]) {
-                url = `https://drive.google.com/uc?export=download&id=${gdriveMatch[1]}`;
-            }
-            return url;
-        }
-
-        // ตรวจสอบว่า URL เล่นได้จริงบนเบราว์เซอร์ก่อนสร้างลิงก์
         function verifyPlayableMedia(url, kind) {
             return new Promise((resolve) => {
                 const el = document.createElement(kind === 'video' ? 'video' : 'audio');
@@ -928,6 +1271,7 @@
             const percentText = document.getElementById('uploadPercent');
             setVisible(statusBox, true);
 
+            // 1. Primary: Catbox.moe
             statusText.textContent = 'กำลังอัปโหลดไฟล์ขึ้นคลาวด์หลัก (Catbox)...';
             progressBar.style.width = '30%';
             percentText.textContent = '30%';
@@ -949,6 +1293,7 @@
                 }
             } catch (e) { console.warn('Catbox failed:', e); }
 
+            // 2. Fallback 1: Litterbox (72h)
             statusText.textContent = 'กำลังอัปโหลดผ่านเซิร์ฟเวอร์สำรอง 1...';
             progressBar.style.width = '55%';
             percentText.textContent = '55%';
@@ -966,6 +1311,7 @@
                 }
             } catch (e2) { console.warn('Litterbox failed:', e2); }
 
+            // 3. Fallback 2: Tmpfiles.org
             statusText.textContent = 'กำลังอัปโหลดผ่านเซิร์ฟเวอร์สำรอง 2...';
             progressBar.style.width = '75%';
             percentText.textContent = '75%';
@@ -997,13 +1343,17 @@
 
         function decodePayload(str) {
             try {
+                if (!str) return null;
                 let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
                 while (b64.length % 4) b64 += '=';
                 const bin = atob(b64);
                 const bytes = new Uint8Array(bin.length);
                 for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-                return JSON.parse(new TextDecoder().decode(bytes));
-            } catch (e) { return null; }
+                const parsed = JSON.parse(new TextDecoder().decode(bytes));
+                return (parsed && typeof parsed === 'object') ? parsed : null;
+            } catch (e) {
+                return null;
+            }
         }
 
         async function generateShareLink() {
@@ -1014,7 +1364,7 @@
             const gifUrl = normalizeGifUrl(document.getElementById('inputGifUrl').value);
 
             if (!message && currentMediaType === 'none' && !gifUrl) {
-                alert('กรุณาพิมพ์ข้อความ วางลิงก์ GIF หรือเลือกแนบไฟล์เสียง/วิดีโอก่อนสร้างลิงก์');
+                showToast('กรุณาพิมพ์ข้อความ วางลิงก์ GIF หรือเลือกแนบไฟล์เสียง/วิดีโอก่อนสร้างลิงก์');
                 return;
             }
 
@@ -1073,72 +1423,74 @@
                 document.getElementById('generatedUrlInput').value = fullLink;
                 setVisible(document.getElementById('resultBox'), true);
                 setVisible(document.getElementById('uploadStatusBox'), false);
+                showToast('สร้างลิงก์สำเร็จแล้ว! กดคัดลอกเพื่อส่งให้ผู้รับได้เลย');
             } catch (err) {
-                alert(err.message || 'เกิดข้อผิดพลาดในการสร้างลิงก์');
+                showToast(err.message || 'เกิดข้อผิดพลาดในการสร้างลิงก์');
                 setVisible(document.getElementById('uploadStatusBox'), false);
             } finally {
                 btn.disabled = false;
-                btn.textContent = 'สร้างลิงก์ส่งให้เพื่อน';
+                btn.textContent = 'สร้างลิงก์ส่งให้ผู้รับ';
             }
         }
 
         function copyShareLink() {
             const input = document.getElementById('generatedUrlInput');
+            if (!input || !input.value) return;
             input.select();
             input.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(input.value).then(() => {
-                alert('คัดลอกลิงก์เรียบร้อยแล้ว! นำไปวางส่งให้ผู้รับได้เลย');
-            }).catch(() => {
-                document.execCommand('copy');
-                alert('คัดลอกลิงก์เรียบร้อยแล้ว!');
-            });
+            try {
+                const copied = document.execCommand('copy');
+                if (copied) {
+                    showToast('คัดลอกลิงก์เรียบร้อยแล้ว! นำไปวางส่งให้ผู้รับได้เลย');
+                    return;
+                }
+            } catch (e) {}
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(input.value).then(() => {
+                    showToast('คัดลอกลิงก์เรียบร้อยแล้ว! นำไปวางส่งให้ผู้รับได้เลย');
+                }).catch(() => {
+                    showToast('กรุณากดค้างที่ช่องลิงก์เพื่อคัดลอกด้วยตนเอง');
+                });
+            }
         }
 
         function previewGeneratedCard() {
             const link = document.getElementById('generatedUrlInput').value;
-            if (link) {
+            if (link && link.includes('#v=')) {
                 window.location.hash = link.split('#')[1];
                 routeByHash();
             }
         }
 
         function applyCardTheme(theme) {
+            const cfg = CARD_THEMES[theme] || CARD_THEMES.dark;
             const card = document.getElementById('openedCard');
+            const topBanner = document.getElementById('cardTopBanner');
             const msgBox = document.getElementById('cardMessageBox');
             const border = document.getElementById('cardHeaderBorder');
+            const playBtn = document.getElementById('customAudioPlayBtn');
+            const seekBar = document.getElementById('customAudioSeek');
 
-            if (theme === 'pastel') {
-                card.style.backgroundColor = '#fff1f2';
-                card.style.color = '#4c0519';
-                card.style.borderColor = '#fecdd3';
-                msgBox.style.backgroundColor = 'rgba(255, 255, 255, 0.85)';
-                msgBox.style.color = '#4c0519';
-                msgBox.style.border = '1px solid #ffe4e6';
-                border.style.borderBottomColor = '#fecdd3';
-            } else if (theme === 'cyber') {
-                card.style.backgroundColor = '#020617';
-                card.style.color = '#ecfeff';
-                card.style.borderColor = 'rgba(6, 182, 212, 0.5)';
-                msgBox.style.backgroundColor = 'rgba(15, 23, 42, 0.9)';
-                msgBox.style.color = '#cffafe';
-                msgBox.style.border = '1px solid rgba(6, 182, 212, 0.3)';
-                border.style.borderBottomColor = 'rgba(6, 182, 212, 0.3)';
-            } else if (theme === 'retro') {
-                card.style.backgroundColor = '#fffbeb';
-                card.style.color = '#451a03';
-                card.style.borderColor = '#fcd34d';
-                msgBox.style.backgroundColor = 'rgba(254, 243, 199, 0.75)';
-                msgBox.style.color = '#451a03';
-                msgBox.style.border = '1px solid #fde68a';
-                border.style.borderBottomColor = '#fde68a';
-            } else {
-                card.style.backgroundColor = '#0f172a';
-                card.style.color = '#f1f5f9';
-                card.style.borderColor = '#1e293b';
-                msgBox.style.backgroundColor = 'rgba(2, 6, 23, 0.85)';
-                msgBox.style.color = '#e2e8f0';
-                msgBox.style.border = '1px solid #1e293b';
-                border.style.borderBottomColor = '#1e293b';
+            card.style.backgroundColor = cfg.cardBg;
+            card.style.color = cfg.cardText;
+            card.style.borderColor = cfg.cardBorder;
+
+            if (topBanner) {
+                topBanner.style.background = cfg.bannerBg;
+                topBanner.style.borderBottomColor = cfg.divider;
+            }
+
+            msgBox.style.backgroundColor = cfg.msgBg;
+            msgBox.style.color = cfg.msgText;
+            msgBox.style.border = cfg.msgBorder;
+            border.style.borderBottomColor = cfg.divider;
+
+            if (playBtn) {
+                playBtn.style.backgroundColor = cfg.accent;
+                playBtn.style.color = cfg.accentText;
+            }
+            if (seekBar) {
+                seekBar.style.accentColor = cfg.accent;
             }
         }
 
@@ -1195,32 +1547,35 @@
             setVisible(document.getElementById('viewerView'), false);
             setVisible(document.getElementById('creatorView'), true);
             const badge = document.getElementById('modeBadge');
-            badge.textContent = 'โหมดผู้สร้าง (ลิงก์ลับ)';
-            setVisible(badge, true);
-            document.getElementById('cardAudioPlayer').pause();
-            document.getElementById('cardVideoPlayer').pause();
+            if (badge) {
+                badge.textContent = 'โหมดผู้สร้าง';
+                setVisible(badge, true);
+            }
+            const audioEl = document.getElementById('cardAudioPlayer');
+            const videoEl = document.getElementById('cardVideoPlayer');
+            if (audioEl) audioEl.pause();
+            if (videoEl) videoEl.pause();
+
             selectCategory(currentCategory);
             selectMediaType(currentMediaType);
+            selectTheme(currentTheme);
         }
 
         function showViewerScreen(data) {
+            if (!data) {
+                showCreatorScreen();
+                return;
+            }
             clearFloatingDecorations();
             setVisible(document.getElementById('creatorView'), false);
             setVisible(document.getElementById('viewerView'), true);
+            // Strictly hide mode badge and any creator elements in Viewer Mode
             setVisible(document.getElementById('modeBadge'), false);
 
-            if (!data) {
-                setVisible(document.getElementById('envelopeCover'), false);
-                setVisible(document.getElementById('openedCard'), false);
-                setVisible(document.getElementById('emptyViewerNotice'), true);
-                return;
-            }
-
-            setVisible(document.getElementById('emptyViewerNotice'), false);
             setVisible(document.getElementById('envelopeCover'), true);
             setVisible(document.getElementById('openedCard'), false);
 
-            activeCardEffect = (data.c === 'lover' && data.ef) ? data.ef : 'none';
+            activeCardEffect = (data.c === 'lover' && data.ef && LOVER_EFFECT_SETS[data.ef]) ? data.ef : 'none';
 
             document.getElementById('coverTitle').textContent = data.t || 'มีข้อความส่งถึงคุณ';
             document.getElementById('coverSender').textContent = data.s ? `จาก: ${data.s}` : '';
@@ -1280,18 +1635,20 @@
         }
 
         function routeByHash() {
-            const hash = window.location.hash;
-            if (hash === '#create') {
+            try {
+                const hash = window.location.hash || '';
+                if (hash.startsWith('#v=')) {
+                    const decoded = decodePayload(hash.slice(3));
+                    if (decoded) {
+                        showViewerScreen(decoded);
+                        return;
+                    }
+                }
                 showCreatorScreen();
-                return;
+            } catch (e) {
+                console.error('Routing fallback:', e);
+                showCreatorScreen();
             }
-            if (hash && hash.startsWith('#v=')) {
-                const decoded = decodePayload(hash.slice(3));
-                showViewerScreen(decoded);
-                return;
-            }
-            // Default to creator mode when opening base URL without #v=... payload
-            showCreatorScreen();
         }
 
         function openCardEnvelope() {
@@ -1311,7 +1668,11 @@
 
         window.addEventListener('hashchange', routeByHash);
         window.addEventListener('DOMContentLoaded', () => {
-            routeByHash();
+            try {
+                routeByHash();
+            } catch (e) {
+                showCreatorScreen();
+            }
         });
     </script>
 </body>
