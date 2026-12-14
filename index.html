@@ -25,7 +25,48 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: background 0.35s ease;
+        }
+        .top-nav {
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(15, 23, 42, 0.94);
+            border-bottom: 1px solid #1e293b;
+            backdrop-filter: blur(10px);
+        }
+        .top-nav-inner {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #34d399;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: #34d399;
+            box-shadow: 0 0 8px #34d399;
+        }
+        .mode-pill {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background-color: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
         }
         .main-container {
             flex: 1;
@@ -33,8 +74,6 @@
             max-width: 600px;
             margin: 0 auto;
             padding: 20px 16px 44px;
-            display: flex;
-            flex-direction: column;
         }
         .card-panel {
             background-color: #0f172a;
@@ -42,6 +81,135 @@
             border-radius: 22px;
             padding: 20px;
             box-shadow: 0 20px 38px -15px rgba(0, 0, 0, 0.7);
+        }
+        .stack-lg > * + * { margin-top: 20px; }
+        .stack-md > * + * { margin-top: 12px; }
+        .stack-sm > * + * { margin-top: 8px; }
+        .is-hidden { display: none !important; }
+
+        .field-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 7px;
+        }
+        .text-input, .text-area {
+            width: 100%;
+            background-color: #020617;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 14px;
+            color: #ffffff;
+            font-family: inherit;
+            transition: border-color 0.15s ease;
+        }
+        .text-input:focus, .text-area:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+        .text-area {
+            resize: vertical;
+            min-height: 96px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        @media (min-width: 540px) {
+            .grid-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .btn-base {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #1e293b;
+            background-color: #020617;
+            color: #cbd5e1;
+            font-family: inherit;
+            transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-base:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            border: 1px solid #818cf8;
+            color: #ffffff;
+            font-size: 15px;
+            padding: 14px 16px;
+            box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.55);
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .sub-box {
+            background-color: rgba(2, 6, 23, 0.85);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 14px;
+        }
+        .row-flex {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .flex-1 {
+            flex: 1;
+            min-width: 0;
+        }
+        .shrink-0 {
+            flex-shrink: 0;
+        }
+        .divider-text {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .file-input {
+            display: block;
+            width: 100%;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+        .file-input::file-selector-button {
+            margin-right: 10px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 0;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: #4f46e5;
+            color: #ffffff;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* Live Theme Preview Banner */
+        .theme-preview-banner {
+            margin-top: 14px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65);
             transition: all 0.25s ease;
         }
         .theme-banner-art {
@@ -235,86 +403,6 @@
             animation-delay: var(--delay, 0s);
         }
 
-        /* Envelope Cover Preview & Ambient Cover Decorations */
-        .envelope-preview-stage {
-            position: relative;
-            overflow: hidden;
-            border-radius: 18px;
-            padding: 22px 16px;
-            border: 1px solid #334155;
-            transition: all 0.3s ease;
-        }
-        .envelope-preview-card {
-            position: relative;
-            z-index: 2;
-            border-radius: 20px;
-            padding: 24px 18px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        .envelope-emblem-circle {
-            width: 76px;
-            height: 76px;
-            margin: 0 auto;
-            border-radius: 9999px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 34px;
-            transition: all 0.3s ease;
-        }
-        @keyframes cover-float-up {
-            0% {
-                opacity: 0;
-                transform: translateY(16px) scale(0.85) rotate(-6deg);
-            }
-            20% {
-                opacity: 0.9;
-            }
-            80% {
-                opacity: 0.9;
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-90px) scale(1.1) rotate(8deg);
-            }
-        }
-        @keyframes cover-twinkle {
-            0%, 100% {
-                opacity: 0.25;
-                transform: scale(0.8);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.2);
-            }
-        }
-        @keyframes neon-pulse-border {
-            0%, 100% {
-                box-shadow: 0 0 16px rgba(34, 211, 238, 0.35), inset 0 0 12px rgba(232, 121, 249, 0.2);
-            }
-            50% {
-                box-shadow: 0 0 28px rgba(232, 121, 249, 0.55), inset 0 0 18px rgba(34, 211, 238, 0.35);
-            }
-        }
-        .cover-neon-glow {
-            animation: neon-pulse-border 2.6s ease-in-out infinite;
-        }
-        .cover-deco-particle {
-            position: absolute;
-            pointer-events: none;
-            z-index: 1;
-            user-select: none;
-        }
-        .cover-deco-float {
-            animation: cover-float-up var(--cdur, 4.2s) ease-in-out infinite;
-            animation-delay: var(--cdelay, 0s);
-        }
-        .cover-deco-twinkle {
-            animation: cover-twinkle var(--cdur, 2.4s) ease-in-out infinite;
-            animation-delay: var(--cdelay, 0s);
-        }
-
         /* Custom Notification Toast / Modal */
         .toast-banner {
             position: fixed;
@@ -336,186 +424,25 @@
             justify-content: space-between;
             gap: 10px;
         }
-
-        /* Complete Self-Contained Utility & Form Classes */
-        .is-hidden {
-            display: none !important;
-        }
-        .stack-lg {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-        .stack-md {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .stack-sm {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .row-flex {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .flex-1 {
-            flex: 1;
-            min-width: 0;
-        }
-        .shrink-0 {
-            flex-shrink: 0;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-        }
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-        }
-        @media (min-width: 480px) {
-            .grid-4 {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-            }
-        }
-        .mode-pill {
-            display: inline-flex;
-            align-items: center;
-            padding: 4px 12px;
-            border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 600;
-            background-color: rgba(99, 102, 241, 0.18);
-            color: #a5b4fc;
-            border: 1px solid rgba(129, 140, 248, 0.35);
-            white-space: nowrap;
-        }
-        .field-label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-        }
-        .text-input, .text-area {
-            width: 100%;
-            background-color: #020617;
-            color: #f8fafc;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 11px 14px;
-            font-size: 14px;
-            font-family: inherit;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .text-input::placeholder, .text-area::placeholder {
-            color: #64748b;
-        }
-        .text-input:focus, .text-area:focus {
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-        }
-        .text-area {
-            resize: vertical;
-            min-height: 96px;
-            line-height: 1.55;
-        }
-        .file-input {
-            width: 100%;
-            background-color: #020617;
-            color: #cbd5e1;
-            border: 1px dashed #334155;
-            border-radius: 12px;
-            padding: 9px 12px;
-            font-size: 12px;
-            font-family: inherit;
-            cursor: pointer;
-        }
-        .file-input::file-selector-button {
-            background-color: #4f46e5;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            padding: 7px 12px;
-            margin-right: 10px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .btn-base {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background-color: #020617;
-            color: #cbd5e1;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 12px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
-            text-align: center;
-            line-height: 1.3;
-        }
-        .btn-base:active {
-            transform: scale(0.97);
-        }
-        .btn-primary {
-            width: 100%;
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-            color: #ffffff;
-            border: 1px solid #818cf8;
-            border-radius: 14px;
-            padding: 14px 18px;
-            font-size: 15px;
-            font-weight: 700;
-            box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.55);
-        }
-        .btn-primary:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        .sub-box {
-            background-color: rgba(2, 6, 23, 0.65);
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 14px;
-        }
-        .divider-text {
-            text-align: center;
-            font-size: 11px;
-            color: #64748b;
-            padding: 2px 0;
-        }
-        .theme-preview-banner {
-            margin-top: 12px;
-            border-radius: 16px;
-            border: 1px solid #334155;
-            overflow: hidden;
-            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
-        }
     </style>
 </head>
 <body>
-    <div id="appShell" class="app-shell">
+    <div class="app-shell">
+        <!-- Top Bar -->
+        <nav class="top-nav">
+            <div class="top-nav-inner">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>พร้อมใช้งาน</span>
+                </div>
+                <span id="modeBadge" class="mode-pill">โหมดผู้สร้าง</span>
+            </div>
+        </nav>
+
         <main class="main-container">
-            <!-- CREATOR MODE -->
+            <!-- CREATOR MODE (Always visible by default unless #v=... is present) -->
             <section id="creatorView" class="stack-lg">
                 <div class="card-panel stack-lg">
-                    <div class="row-flex" style="justify-content:space-between;">
-                        <span style="font-size:16px;font-weight:700;color:#f8fafc;">สร้างการ์ดข้อความ</span>
-                        <span id="modeBadge" class="mode-pill">โหมดผู้สร้าง</span>
-                    </div>
-
                     <!-- Recipient Category -->
                     <div>
                         <label class="field-label">หมวดหมู่ผู้รับ</label>
@@ -532,73 +459,19 @@
                     <!-- Card Title -->
                     <div>
                         <label class="field-label" for="inputTitle">หัวข้อการ์ด</label>
-                        <input type="text" id="inputTitle" oninput="updateEnvelopePreview(); updateThemeBannerPreview();" placeholder="เช่น มีอะไรจะบอก..., คิดถึงนะ" class="text-input">
+                        <input type="text" id="inputTitle" placeholder="เช่น มีอะไรจะบอก..., คิดถึงนะ" class="text-input">
                     </div>
 
                     <!-- Sender Name -->
                     <div>
                         <label class="field-label" for="inputSender">จากใคร (ไม่บังคับ)</label>
-                        <input type="text" id="inputSender" oninput="updateEnvelopePreview(); updateThemeBannerPreview();" placeholder="เช่น ภีม, คนของคุณ" class="text-input">
+                        <input type="text" id="inputSender" placeholder="เช่น ภีม, คนของคุณ" class="text-input">
                     </div>
 
-                    <!-- Envelope / Cover Page Customization -->
-                    <div class="sub-box stack-md" style="border-color:#334155;">
-                        <div>
-                            <div style="font-size:14px;font-weight:700;color:#e2e8f0;">ตกแต่งหน้าซองจดหมาย (หน้าก่อนกดเปิดอ่าน)</div>
-                            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">เลือกสีธีมหน้าซอง ไอคอนกลางซอง และเอฟเฟกต์รอบหน้าซอง</div>
-                        </div>
-
-                        <div>
-                            <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">1. ธีมสีหน้าซอง</div>
-                            <div class="grid-4">
-                                <button type="button" onclick="selectEnvelopeTheme('dark')" id="env-theme-dark" class="btn-base env-theme-btn" style="background:#0f172a;color:#f1f5f9;box-shadow:0 0 0 2px #818cf8;">Minimal Dark</button>
-                                <button type="button" onclick="selectEnvelopeTheme('cyber')" id="env-theme-cyber" class="btn-base env-theme-btn" style="background:#050816;color:#22d3ee;">Cyberpunk</button>
-                                <button type="button" onclick="selectEnvelopeTheme('pastel')" id="env-theme-pastel" class="btn-base env-theme-btn" style="background:#ffe4e6;color:#881337;">Pastel Sweet</button>
-                                <button type="button" onclick="selectEnvelopeTheme('retro')" id="env-theme-retro" class="btn-base env-theme-btn" style="background:#fef3c7;color:#451a03;">Retro Tape</button>
-                                <button type="button" onclick="selectEnvelopeTheme('sunset')" id="env-theme-sunset" class="btn-base env-theme-btn" style="background:linear-gradient(135deg,#7c2d12,#be123c);color:#ffedd5;">Sunset Glow</button>
-                                <button type="button" onclick="selectEnvelopeTheme('ocean')" id="env-theme-ocean" class="btn-base env-theme-btn" style="background:linear-gradient(135deg,#082f49,#0f766e);color:#e0f2fe;">Midnight Ocean</button>
-                                <button type="button" onclick="selectEnvelopeTheme('matcha')" id="env-theme-matcha" class="btn-base env-theme-btn" style="background:#ecfdf5;color:#14532d;">Matcha Latte</button>
-                                <button type="button" onclick="selectEnvelopeTheme('royal')" id="env-theme-royal" class="btn-base env-theme-btn" style="background:linear-gradient(135deg,#2e1065,#4c0519);color:#fde68a;">Royal Gold</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">2. ไอคอนตรงกลางซอง</div>
-                            <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
-                                <button type="button" onclick="selectEnvelopeIcon('mail')" id="env-icon-mail" class="btn-base env-icon-btn" style="background:#4f46e5;color:#ffffff;border-color:#818cf8;">✉️ ซองจดหมาย</button>
-                                <button type="button" onclick="selectEnvelopeIcon('love')" id="env-icon-love" class="btn-base env-icon-btn">💌 จดหมายรัก</button>
-                                <button type="button" onclick="selectEnvelopeIcon('gift')" id="env-icon-gift" class="btn-base env-icon-btn">🎁 กล่องของขวัญ</button>
-                                <button type="button" onclick="selectEnvelopeIcon('bear')" id="env-icon-bear" class="btn-base env-icon-btn">🧸 ตุ๊กตาหมี</button>
-                                <button type="button" onclick="selectEnvelopeIcon('rose')" id="env-icon-rose" class="btn-base env-icon-btn">🌹 ดอกกุหลาบ</button>
-                                <button type="button" onclick="selectEnvelopeIcon('disc')" id="env-icon-disc" class="btn-base env-icon-btn">💿 แผ่นเพลงลับ</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">3. ของตกแต่งรอบหน้าซอง</div>
-                            <div class="grid-2">
-                                <button type="button" onclick="selectEnvelopeDeco('none')" id="env-deco-none" class="btn-base env-deco-btn" style="background:#4f46e5;color:#ffffff;border-color:#818cf8;">เรียบหรู (ไม่มี)</button>
-                                <button type="button" onclick="selectEnvelopeDeco('stars')" id="env-deco-stars" class="btn-base env-deco-btn">ละอองดาววิบวับ</button>
-                                <button type="button" onclick="selectEnvelopeDeco('hearts')" id="env-deco-hearts" class="btn-base env-deco-btn">หัวใจลอยช้าๆ</button>
-                                <button type="button" onclick="selectEnvelopeDeco('petals')" id="env-deco-petals" class="btn-base env-deco-btn">กลีบดอกไม้โปรย</button>
-                                <button type="button" onclick="selectEnvelopeDeco('neon')" id="env-deco-neon" class="btn-base env-deco-btn" style="grid-column:span 2;">ไฟเรืองแสงรอบกรอบซอง</button>
-                            </div>
-                        </div>
-
-                        <!-- Live Envelope Cover Preview -->
-                        <div id="envPreviewStage" class="envelope-preview-stage">
-                            <div id="envPreviewDecoLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
-                            <div id="envPreviewCard" class="envelope-preview-card stack-md">
-                                <div id="envPreviewCircle" class="envelope-emblem-circle">✉️</div>
-                                <div>
-                                    <div id="envPreviewTitle" style="font-size:18px;font-weight:700;">มีข้อความส่งถึงคุณ</div>
-                                    <div id="envPreviewSender" style="font-size:12px;opacity:0.8;margin-top:3px;">ตัวอย่างหน้าซองจดหมาย</div>
-                                </div>
-                                <div id="envPreviewBtn" style="border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;">
-                                    กดเพื่อเปิดอ่าน
-                                </div>
-                            </div>
-                        </div>
+                    <!-- Sender Name -->
+                    <div>
+                        <label class="field-label" for="inputSender">จากใคร (ไม่บังคับ)</label>
+                        <input type="text" id="inputSender" oninput="updateThemeBannerPreview()" placeholder="เช่น ภีม, คนของคุณ" class="text-input">
                     </div>
 
                     <!-- Lover-only Romantic Envelope Burst & Edge Floating Effects -->
@@ -706,7 +579,7 @@
 
                     <!-- 8 Card Themes + Clean Visual Theme Preview -->
                     <div>
-                        <label class="field-label">เลือกธีมการ์ดด้านใน (8 สไตล์)</label>
+                        <label class="field-label">เลือกธีมการ์ด (8 สไตล์)</label>
                         <div class="grid-4">
                             <button type="button" onclick="selectTheme('dark')" id="theme-dark" class="btn-base theme-btn" style="background:#0f172a;color:#f1f5f9;box-shadow:0 0 0 2px #818cf8;">Minimal Dark</button>
                             <button type="button" onclick="selectTheme('cyber')" id="theme-cyber" class="btn-base theme-btn" style="background:#050816;color:#22d3ee;">Cyberpunk</button>
@@ -765,18 +638,19 @@
             </section>
 
             <!-- VIEWER MODE (Shown ONLY when opening #v=...; zero creator buttons, zero category badges, zero download UI) -->
-            <section id="viewerView" class="is-hidden" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+            <section id="viewerView" class="is-hidden">
                 <!-- Envelope Cover -->
-                <div id="envelopeCover" class="card-panel stack-lg" style="position:relative;overflow:hidden;margin:20px 0;padding:36px 24px;text-align:center;">
-                    <div id="coverDecoLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
-                    <div id="coverEmblemCircle" class="envelope-emblem-circle" style="position:relative;z-index:2;background:rgba(99,102,241,0.16);border:1px solid rgba(99,102,241,0.38);">
-                        ✉️
+                <div id="envelopeCover" class="card-panel stack-lg" style="margin:28px 0;padding:34px 24px;text-align:center;">
+                    <div style="width:76px;height:76px;margin:0 auto;border-radius:9999px;background:rgba(99,102,241,0.16);border:1px solid rgba(99,102,241,0.38);display:flex;align-items:center;justify-content:center;">
+                        <svg style="width:38px;height:38px;color:#818cf8;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
                     </div>
-                    <div class="stack-sm" style="position:relative;z-index:2;">
+                    <div class="stack-sm">
                         <h2 id="coverTitle" style="margin:0;font-size:21px;font-weight:700;color:#ffffff;">มีข้อความส่งถึงคุณ</h2>
                         <p id="coverSender" style="margin:4px 0 0;font-size:13px;color:#94a3b8;"></p>
                     </div>
-                    <button type="button" id="coverOpenBtn" onclick="openCardEnvelope()" class="btn-base btn-primary" style="position:relative;z-index:2;">
+                    <button type="button" onclick="openCardEnvelope()" class="btn-base btn-primary">
                         กดเพื่อเปิดอ่าน
                     </button>
                 </div>
@@ -848,9 +722,6 @@
 
     <script>
         let currentCategory = 'friend';
-        let currentEnvelopeTheme = 'dark';
-        let currentEnvelopeIcon = 'mail';
-        let currentEnvelopeDeco = 'none';
         let currentLoverEffect = 'roses';
         let currentMediaType = 'none';
         let currentTheme = 'dark';
@@ -862,21 +733,6 @@
         let recordSeconds = 0;
         let activeCardEffect = 'none';
         let toastTimer = null;
-
-        const ENVELOPE_ICONS = {
-            mail: '✉️',
-            love: '💌',
-            gift: '🎁',
-            bear: '🧸',
-            rose: '🌹',
-            disc: '💿'
-        };
-
-        const ENVELOPE_DECO_ICONS = {
-            stars: ['✦', '✧', '⋆', '·'],
-            hearts: ['🩷', '💖', '🤍', '💕'],
-            petals: ['🌸', '🌹', '🌷', '🍃']
-        };
 
         const LOVER_EFFECT_SETS = {
             roses: ['🌹', '🌷', '😘', '🩷'],
@@ -890,7 +746,6 @@
                 name: 'Minimal Dark',
                 pattern: 'DARK EDITION',
                 desc: 'ดาร์กมินิมอล สบายตา ดูสุขุมทันสมัย',
-                pageBg: '#020617',
                 cardBg: '#0f172a',
                 cardText: '#f1f5f9',
                 cardBorder: '#1e293b',
@@ -907,7 +762,6 @@
                 name: 'Cyberpunk Neon',
                 pattern: 'NEON EDITION',
                 desc: 'ไซเบอร์พังก์นีออน ฟ้า-ชมพูเรืองแสง',
-                pageBg: '#03050d',
                 cardBg: '#050816',
                 cardText: '#ecfeff',
                 cardBorder: 'rgba(34, 211, 238, 0.55)',
@@ -924,7 +778,6 @@
                 name: 'Pastel Sweet',
                 pattern: 'SOFT ROSE',
                 desc: 'ชมพูพาสเทลหวานละมุน โรแมนติก',
-                pageBg: '#ffe4e6',
                 cardBg: '#fff1f2',
                 cardText: '#4c0519',
                 cardBorder: '#fecdd3',
@@ -941,7 +794,6 @@
                 name: 'Retro Tape',
                 pattern: 'VINTAGE',
                 desc: 'วินเทจครีมอบอุ่น สไตล์เทปคาสเซ็ต',
-                pageBg: '#fde68a',
                 cardBg: '#fffbeb',
                 cardText: '#451a03',
                 cardBorder: '#fcd34d',
@@ -958,7 +810,6 @@
                 name: 'Sunset Glow',
                 pattern: 'WARM DUSK',
                 desc: 'แสงอาทิตย์ยามเย็น ส้มอมชมพูอบอุ่น',
-                pageBg: '#190a10',
                 cardBg: '#27131a',
                 cardText: '#ffedd5',
                 cardBorder: 'rgba(251, 146, 60, 0.45)',
@@ -975,7 +826,6 @@
                 name: 'Midnight Ocean',
                 pattern: 'DEEP SEA',
                 desc: 'ทะเลลึกยามค่ำคืน สงบ เย็นสบาย',
-                pageBg: '#030e1a',
                 cardBg: '#061a2b',
                 cardText: '#e0f2fe',
                 cardBorder: 'rgba(56, 189, 248, 0.42)',
@@ -992,7 +842,6 @@
                 name: 'Matcha Latte',
                 pattern: 'MINIMAL GREEN',
                 desc: 'เขียวมัทฉะละมุนตา สไตล์คาเฟ่มินิมอล',
-                pageBg: '#dcfce7',
                 cardBg: '#f0fdf4',
                 cardText: '#14532d',
                 cardBorder: '#bbf7d0',
@@ -1009,7 +858,6 @@
                 name: 'Royal Gold',
                 pattern: 'LUXURY',
                 desc: 'ม่วงกำมะหยี่ตัดขอบทอง หรูหราเหนือระดับ',
-                pageBg: '#10081a',
                 cardBg: '#1c102b',
                 cardText: '#fef3c7',
                 cardBorder: 'rgba(251, 191, 36, 0.5)',
@@ -1127,127 +975,6 @@
 
         function previewLoverEffectNow() {
             triggerLoverEffect(currentLoverEffect);
-        }
-
-        function renderEnvelopeDecoParticles(container, decoType, accentColor) {
-            if (!container) return;
-            container.innerHTML = '';
-            if (!decoType || decoType === 'none' || decoType === 'neon') return;
-
-            const symbols = ENVELOPE_DECO_ICONS[decoType] || [];
-            if (!symbols.length) return;
-
-            const count = 14;
-            for (let i = 0; i < count; i++) {
-                const span = document.createElement('span');
-                span.className = 'cover-deco-particle ' + (decoType === 'stars' ? 'cover-deco-twinkle' : 'cover-deco-float');
-                span.textContent = symbols[i % symbols.length];
-                span.style.left = (6 + ((i * 19) % 88)) + '%';
-                span.style.top = (decoType === 'stars' ? (8 + ((i * 23) % 84)) : (65 + ((i * 11) % 30))) + '%';
-                span.style.fontSize = (decoType === 'stars' ? (12 + (i % 3) * 4) : (16 + (i % 3) * 4)) + 'px';
-                if (decoType === 'stars') {
-                    span.style.color = accentColor || '#fde68a';
-                }
-                span.style.setProperty('--cdur', (2.6 + (i % 4) * 0.65).toFixed(2) + 's');
-                span.style.setProperty('--cdelay', ((i % 5) * 0.45).toFixed(2) + 's');
-                container.appendChild(span);
-            }
-        }
-
-        function applyEnvelopeStyle(targetStage, targetCard, targetCircle, targetBtn, targetDecoLayer, themeKey, iconKey, decoKey) {
-            const cfg = CARD_THEMES[themeKey] || CARD_THEMES.dark;
-            const iconChar = ENVELOPE_ICONS[iconKey] || ENVELOPE_ICONS.mail;
-
-            if (targetStage) {
-                targetStage.style.background = cfg.pageBg;
-                targetStage.style.borderColor = cfg.cardBorder;
-            }
-            if (targetCard) {
-                targetCard.style.backgroundColor = cfg.cardBg;
-                targetCard.style.color = cfg.cardText;
-                targetCard.style.border = `1px solid ${cfg.cardBorder}`;
-                if (decoKey === 'neon') {
-                    targetCard.classList.add('cover-neon-glow');
-                    targetCard.style.borderColor = cfg.accent;
-                } else {
-                    targetCard.classList.remove('cover-neon-glow');
-                }
-            }
-            if (targetCircle) {
-                targetCircle.textContent = iconChar;
-                targetCircle.style.background = cfg.bannerBg;
-                targetCircle.style.border = `1px solid ${cfg.cardBorder}`;
-                targetCircle.style.boxShadow = `0 10px 24px -6px ${cfg.accent}66`;
-            }
-            if (targetBtn) {
-                targetBtn.style.background = cfg.accent;
-                targetBtn.style.color = cfg.accentText;
-                targetBtn.style.borderColor = cfg.accent;
-                targetBtn.style.boxShadow = `0 10px 24px -6px ${cfg.accent}88`;
-            }
-            renderEnvelopeDecoParticles(targetDecoLayer, decoKey, cfg.accent);
-        }
-
-        function updateEnvelopePreview() {
-            const titleVal = document.getElementById('inputTitle').value.trim() || 'มีข้อความส่งถึงคุณ';
-            const senderVal = document.getElementById('inputSender').value.trim();
-            const titleEl = document.getElementById('envPreviewTitle');
-            const senderEl = document.getElementById('envPreviewSender');
-            if (titleEl) titleEl.textContent = titleVal;
-            if (senderEl) senderEl.textContent = senderVal ? `จาก: ${senderVal}` : 'ตัวอย่างหน้าซองจดหมาย';
-
-            applyEnvelopeStyle(
-                document.getElementById('envPreviewStage'),
-                document.getElementById('envPreviewCard'),
-                document.getElementById('envPreviewCircle'),
-                document.getElementById('envPreviewBtn'),
-                document.getElementById('envPreviewDecoLayer'),
-                currentEnvelopeTheme,
-                currentEnvelopeIcon,
-                currentEnvelopeDeco
-            );
-        }
-
-        function selectEnvelopeTheme(theme) {
-            currentEnvelopeTheme = CARD_THEMES[theme] ? theme : 'dark';
-            document.querySelectorAll('.env-theme-btn').forEach(btn => {
-                btn.style.boxShadow = 'none';
-            });
-            const active = document.getElementById('env-theme-' + currentEnvelopeTheme);
-            if (active) active.style.boxShadow = '0 0 0 2px #818cf8';
-            updateEnvelopePreview();
-        }
-
-        function selectEnvelopeIcon(icon) {
-            currentEnvelopeIcon = ENVELOPE_ICONS[icon] ? icon : 'mail';
-            document.querySelectorAll('.env-icon-btn').forEach(btn => {
-                btn.style.backgroundColor = '#020617';
-                btn.style.color = '#cbd5e1';
-                btn.style.borderColor = '#1e293b';
-            });
-            const active = document.getElementById('env-icon-' + currentEnvelopeIcon);
-            if (active) {
-                active.style.backgroundColor = '#4f46e5';
-                active.style.color = '#ffffff';
-                active.style.borderColor = '#818cf8';
-            }
-            updateEnvelopePreview();
-        }
-
-        function selectEnvelopeDeco(deco) {
-            currentEnvelopeDeco = ['none', 'stars', 'hearts', 'petals', 'neon'].includes(deco) ? deco : 'none';
-            document.querySelectorAll('.env-deco-btn').forEach(btn => {
-                btn.style.backgroundColor = '#020617';
-                btn.style.color = '#cbd5e1';
-                btn.style.borderColor = '#1e293b';
-            });
-            const active = document.getElementById('env-deco-' + currentEnvelopeDeco);
-            if (active) {
-                active.style.backgroundColor = '#4f46e5';
-                active.style.color = '#ffffff';
-                active.style.borderColor = '#818cf8';
-            }
-            updateEnvelopePreview();
         }
 
         function selectCategory(cat) {
@@ -1678,9 +1405,6 @@
 
                 const payload = {
                     c: currentCategory,
-                    et: currentEnvelopeTheme,
-                    ei: currentEnvelopeIcon,
-                    ed: currentEnvelopeDeco,
                     ef: currentCategory === 'lover' ? currentLoverEffect : 'none',
                     g: gifUrl,
                     t: title,
@@ -1820,9 +1544,6 @@
 
         function showCreatorScreen() {
             clearFloatingDecorations();
-            document.body.style.backgroundColor = '#020617';
-            const shell = document.getElementById('appShell');
-            if (shell) shell.style.background = '#020617';
             setVisible(document.getElementById('viewerView'), false);
             setVisible(document.getElementById('creatorView'), true);
             const badge = document.getElementById('modeBadge');
@@ -1836,9 +1557,6 @@
             if (videoEl) videoEl.pause();
 
             selectCategory(currentCategory);
-            selectEnvelopeTheme(currentEnvelopeTheme);
-            selectEnvelopeIcon(currentEnvelopeIcon);
-            selectEnvelopeDeco(currentEnvelopeDeco);
             selectMediaType(currentMediaType);
             selectTheme(currentTheme);
         }
@@ -1851,6 +1569,7 @@
             clearFloatingDecorations();
             setVisible(document.getElementById('creatorView'), false);
             setVisible(document.getElementById('viewerView'), true);
+            // Strictly hide mode badge and any creator elements in Viewer Mode
             setVisible(document.getElementById('modeBadge'), false);
 
             setVisible(document.getElementById('envelopeCover'), true);
@@ -1858,33 +1577,8 @@
 
             activeCardEffect = (data.c === 'lover' && data.ef && LOVER_EFFECT_SETS[data.ef]) ? data.ef : 'none';
 
-            const envThemeKey = CARD_THEMES[data.et] ? data.et : (CARD_THEMES[data.th] ? data.th : 'dark');
-            const envIconKey = ENVELOPE_ICONS[data.ei] ? data.ei : 'mail';
-            const envDecoKey = ['none', 'stars', 'hearts', 'petals', 'neon'].includes(data.ed) ? data.ed : 'none';
-            const envCfg = CARD_THEMES[envThemeKey] || CARD_THEMES.dark;
-
-            document.body.style.backgroundColor = envCfg.pageBg;
-            const shell = document.getElementById('appShell');
-            if (shell) shell.style.background = envCfg.pageBg;
-
-            const coverTitleEl = document.getElementById('coverTitle');
-            const coverSenderEl = document.getElementById('coverSender');
-            coverTitleEl.textContent = data.t || 'มีข้อความส่งถึงคุณ';
-            coverTitleEl.style.color = envCfg.cardText;
-            coverSenderEl.textContent = data.s ? `จาก: ${data.s}` : '';
-            coverSenderEl.style.color = envCfg.cardText;
-            coverSenderEl.style.opacity = '0.78';
-
-            applyEnvelopeStyle(
-                null,
-                document.getElementById('envelopeCover'),
-                document.getElementById('coverEmblemCircle'),
-                document.getElementById('coverOpenBtn'),
-                document.getElementById('coverDecoLayer'),
-                envThemeKey,
-                envIconKey,
-                envDecoKey
-            );
+            document.getElementById('coverTitle').textContent = data.t || 'มีข้อความส่งถึงคุณ';
+            document.getElementById('coverSender').textContent = data.s ? `จาก: ${data.s}` : '';
 
             applyCardTheme(data.th || 'dark');
             document.getElementById('cardTitle').textContent = data.t || 'ข้อความถึงคุณ';
@@ -1960,11 +1654,6 @@
         function openCardEnvelope() {
             setVisible(document.getElementById('envelopeCover'), false);
             setVisible(document.getElementById('openedCard'), true);
-            const coverDeco = document.getElementById('coverDecoLayer');
-            if (coverDeco) coverDeco.innerHTML = '';
-            document.body.style.backgroundColor = '#020617';
-            const shell = document.getElementById('appShell');
-            if (shell) shell.style.background = '#020617';
             if (activeCardEffect && activeCardEffect !== 'none') {
                 triggerLoverEffect(activeCardEffect);
             }
