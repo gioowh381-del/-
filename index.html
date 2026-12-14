@@ -44,16 +44,6 @@
             box-shadow: 0 20px 38px -15px rgba(0, 0, 0, 0.7);
             transition: all 0.25s ease;
         }
-        .theme-banner-art {
-            height: 44px;
-            padding: 0 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-        }
         .theme-banner-body {
             padding: 14px 16px;
             transition: all 0.25s ease;
@@ -72,13 +62,8 @@
         /* Viewer Card Header Banner */
         .card-top-banner {
             margin: -24px -24px 18px -24px;
-            height: 54px;
-            padding: 0 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 13px;
-            font-weight: 700;
+            height: 14px;
+            padding: 0;
             position: relative;
             z-index: 10;
             border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -107,31 +92,112 @@
         .animate-vinyl.playing {
             animation-play-state: running;
         }
+        .animate-vinyl.no-spin {
+            animation: none !important;
+        }
         .vinyl-disc {
             width: 168px;
             height: 168px;
             border-radius: 9999px;
-            background: radial-gradient(circle at center, #27272a 0%, #18181b 55%, #09090b 100%);
+            background:
+                repeating-radial-gradient(circle at center, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 6px),
+                radial-gradient(circle at center, #27272a 0%, #18181b 55%, #09090b 100%);
             border: 4px solid #3f3f46;
             box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.75);
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
         }
         .vinyl-center {
-            width: 60px;
-            height: 60px;
+            width: 62px;
+            height: 62px;
             border-radius: 9999px;
             background: linear-gradient(135deg, #f43f5e, #fbbf24);
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22);
         }
         .vinyl-hole {
             width: 14px;
             height: 14px;
             border-radius: 9999px;
             background-color: #09090b;
+        }
+
+        /* Equalizer Sound Bars Visualizer */
+        @keyframes eq-bounce {
+            0%, 100% { transform: scaleY(0.24); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-stage {
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 7px;
+            padding: 16px 24px;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .eq-bar {
+            width: 8px;
+            height: 76px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #fbbf24 0%, #f43f5e 100%);
+            transform-origin: bottom;
+            transform: scaleY(0.32);
+            animation: eq-bounce var(--eq-dur, 0.85s) ease-in-out infinite;
+            animation-delay: var(--eq-delay, 0s);
+            animation-play-state: paused;
+        }
+        .eq-stage.playing .eq-bar {
+            animation-play-state: running;
+        }
+        .eq-stage.no-spin .eq-bar {
+            animation: none !important;
+            transform: scaleY(0.65);
+        }
+
+        /* Toggle Switch UI */
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid #334155;
+            cursor: pointer;
+            user-select: none;
+        }
+        .switch-pill {
+            width: 44px;
+            height: 24px;
+            border-radius: 9999px;
+            background: #334155;
+            position: relative;
+            transition: background 0.2s ease;
+            flex-shrink: 0;
+        }
+        .switch-pill.on {
+            background: #6366f1;
+        }
+        .switch-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #ffffff;
+            transition: transform 0.2s ease;
+        }
+        .switch-pill.on .switch-knob {
+            transform: translateX(20px);
         }
 
         /* Custom Audio Player (Zero download menu) */
@@ -315,7 +381,7 @@
             animation-delay: var(--cdelay, 0s);
         }
 
-        /* Custom Notification Toast / Modal */
+        /* Custom Notification Toast */
         .toast-banner {
             position: fixed;
             bottom: 20px;
@@ -337,7 +403,126 @@
             gap: 10px;
         }
 
-        /* Complete Self-Contained Utility & Form Classes */
+        /* TikTok Pro Interactive Stages Styles */
+        @keyframes pin-shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+        }
+        .shake-anim {
+            animation: pin-shake 0.38s ease-in-out;
+        }
+        .pin-dots-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 14px 0;
+        }
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            border: 2px solid #fb7185;
+            background: transparent;
+            transition: all 0.15s ease;
+        }
+        .pin-dot.filled {
+            background: #fb7185;
+            transform: scale(1.15);
+            box-shadow: 0 0 10px rgba(251, 113, 133, 0.7);
+        }
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 68px);
+            justify-content: center;
+            gap: 12px;
+            margin: 12px auto 4px;
+        }
+        .keypad-btn {
+            width: 68px;
+            height: 68px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 600;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s ease, background 0.15s ease;
+        }
+        .keypad-btn:active {
+            transform: scale(0.92);
+            background: rgba(244, 63, 94, 0.45);
+        }
+        .runaway-arena {
+            position: relative;
+            min-height: 220px;
+            border-radius: 18px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1px dashed rgba(251, 113, 133, 0.35);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            overflow: hidden;
+        }
+        .scratch-card-wrap {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.65);
+            user-select: none;
+            touch-action: none;
+        }
+        .scratch-secret-underlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            color: #881337;
+        }
+        .scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+            touch-action: none;
+            transition: opacity 0.45s ease;
+        }
+        .anniversary-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(236, 72, 153, 0.22));
+            border: 1px solid rgba(251, 113, 133, 0.5);
+            color: #fda4af;
+            box-shadow: 0 6px 18px -4px rgba(244, 63, 94, 0.35);
+        }
+
+        /* Self-Contained Layout & Form Utilities */
         .is-hidden {
             display: none !important;
         }
@@ -564,7 +749,7 @@
 
                         <div>
                             <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">2. ไอคอนตรงกลางซอง</div>
-                            <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+                            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
                                 <button type="button" onclick="selectEnvelopeIcon('mail')" id="env-icon-mail" class="btn-base env-icon-btn" style="background:#4f46e5;color:#ffffff;border-color:#818cf8;">✉️ ซองจดหมาย</button>
                                 <button type="button" onclick="selectEnvelopeIcon('love')" id="env-icon-love" class="btn-base env-icon-btn">💌 จดหมายรัก</button>
                                 <button type="button" onclick="selectEnvelopeIcon('gift')" id="env-icon-gift" class="btn-base env-icon-btn">🎁 กล่องของขวัญ</button>
@@ -603,28 +788,159 @@
 
                     <!-- Lover-only Romantic Envelope Burst & Edge Floating Effects -->
                     <div id="loverEffectSection" class="sub-box stack-md is-hidden" style="background:rgba(136,19,55,0.22);border-color:rgba(244,63,94,0.4);">
-                        <div class="row-flex" style="justify-content:space-between;align-items:flex-start;">
-                            <div>
-                                <div style="font-size:14px;font-weight:700;color:#fda4af;">เอฟเฟกต์เปิดซอง (เฉพาะส่งให้แฟน)</div>
-                                <div style="font-size:11px;color:#fecdd3;opacity:0.85;margin-top:2px;">ไอคอนจะพุ่งกระจายตอนเปิดซอง แล้วลอยดุ๊กดิ๊กอยู่ริมขอบจอซ้ายขวา</div>
-                            </div>
-                            <button type="button" onclick="previewLoverEffectNow()" class="btn-base shrink-0" style="background:#e11d48;color:#ffffff;border-color:#fb7185;font-size:11px;padding:7px 11px;">
-                                ลองดูเอฟเฟกต์
+                        <div>
+                            <div style="font-size:14px;font-weight:700;color:#fda4af;">ลูกเล่นพิเศษสำหรับส่งให้แฟน</div>
+                            <div style="font-size:11px;color:#fecdd3;opacity:0.85;margin-top:2px;">เลือกได้ว่าจะใช้แบบเดิม หรือเปิดโหมดมินิเกมสุดฮิตแบบ TikTok</div>
+                        </div>
+
+                        <!-- Mode Switcher: Classic (Default) vs TikTok Pro Interactive -->
+                        <div class="grid-2">
+                            <button type="button" onclick="selectLoverMode('classic')" id="lover-mode-classic" class="btn-base" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
+                                แบบเดิม (Classic)
+                            </button>
+                            <button type="button" onclick="selectLoverMode('tiktok')" id="lover-mode-tiktok" class="btn-base">
+                                แบบใหม่ (TikTok Pro)
                             </button>
                         </div>
-                        <div class="grid-2">
-                            <button type="button" onclick="selectLoverEffect('roses')" id="eff-roses" class="btn-base eff-btn" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
-                                🌹🌷😘🩷 กุหลาบ & จุ๊บ
-                            </button>
-                            <button type="button" onclick="selectLoverEffect('hearts')" id="eff-hearts" class="btn-base eff-btn">
-                                💖💘🥰✨ หัวใจคลั่งรัก
-                            </button>
-                            <button type="button" onclick="selectLoverEffect('sweet')" id="eff-sweet" class="btn-base eff-btn">
-                                🧸🎀🌸💌 ตุ๊กตา & โบว์ชมพู
-                            </button>
-                            <button type="button" onclick="selectLoverEffect('butterfly')" id="eff-butterfly" class="btn-base eff-btn">
-                                🦋✨💜🌙 ผีเสื้อราตรี
-                            </button>
+
+                        <!-- Classic Mode Panel (Default) -->
+                        <div id="loverClassicPanel" class="stack-md">
+                            <div class="row-flex" style="justify-content:space-between;align-items:flex-start;">
+                                <div>
+                                    <div style="font-size:13px;font-weight:700;color:#fda4af;">เอฟเฟกต์เปิดซอง</div>
+                                    <div style="font-size:11px;color:#fecdd3;opacity:0.85;margin-top:2px;">ไอคอนจะพุ่งกระจายตอนเปิดซอง แล้วลอยดุ๊กดิ๊กอยู่ริมขอบจอซ้ายขวา</div>
+                                </div>
+                                <button type="button" onclick="previewLoverEffectNow()" class="btn-base shrink-0" style="background:#e11d48;color:#ffffff;border-color:#fb7185;font-size:11px;padding:7px 11px;">
+                                    ลองดูเอฟเฟกต์
+                                </button>
+                            </div>
+                            <div class="grid-2">
+                                <button type="button" onclick="selectLoverEffect('roses')" id="eff-roses" class="btn-base eff-btn" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
+                                    🌹🌷😘🩷 กุหลาบ & จุ๊บ
+                                </button>
+                                <button type="button" onclick="selectLoverEffect('hearts')" id="eff-hearts" class="btn-base eff-btn">
+                                    💖💘🥰✨ หัวใจคลั่งรัก
+                                </button>
+                                <button type="button" onclick="selectLoverEffect('sweet')" id="eff-sweet" class="btn-base eff-btn">
+                                    🧸🎀🌸💌 ตุ๊กตา & โบว์ชมพู
+                                </button>
+                                <button type="button" onclick="selectLoverEffect('butterfly')" id="eff-butterfly" class="btn-base eff-btn">
+                                    🦋✨💜🌙 ผีเสื้อราตรี
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TikTok Pro Interactive Panel -->
+                        <div id="loverTikTokPanel" class="stack-md is-hidden">
+                            <div style="font-size:12px;color:#fecdd3;background:rgba(2,6,23,0.45);padding:10px 12px;border-radius:12px;border:1px solid rgba(251,113,133,0.28);">
+                                เปิด-ปิดด่านเล่นสนุกทีละข้อได้ตามใจชอบ แฟนจะต้องเล่นผ่านด่านที่เปิดไว้ก่อนเข้าอ่านการ์ดจริง
+                            </div>
+
+                            <!-- Stage 1: 4-Digit Passcode Lock -->
+                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
+                                <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
+                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 1: ล็อกรหัสผ่าน 4 หลัก</span>
+                                    <input type="checkbox" id="chkTtPin" checked onchange="toggleTikTokStageBox('ttPinBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
+                                </label>
+                                <div id="ttPinBody" class="stack-sm" style="padding-top:6px;">
+                                    <div class="grid-2">
+                                        <div>
+                                            <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">รหัสผ่านตัวเลข 4 หลัก</div>
+                                            <input type="text" id="ttPinCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" value="1402" placeholder="เช่น 1402" class="text-input" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)">
+                                        </div>
+                                        <div>
+                                            <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">คำใบ้รหัสผ่าน</div>
+                                            <input type="text" id="ttPinHint" value="วันสำคัญของเรา 4 ตัวเลข" placeholder="เช่น วันครบรอบของเรา" class="text-input">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stage 2: Runaway "No" Button Mini-game -->
+                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
+                                <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
+                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 2: มินิเกมปุ่มหนี (กดปฏิเสธไม่ได้)</span>
+                                    <input type="checkbox" id="chkTtRunaway" checked onchange="toggleTikTokStageBox('ttRunawayBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
+                                </label>
+                                <div id="ttRunawayBody" class="stack-sm" style="padding-top:6px;">
+                                    <div>
+                                        <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">คำถามแกล้งแฟน</div>
+                                        <input type="text" id="ttRunQuestion" value="รักเค้ามั้ย? 🥺" placeholder="เช่น รักเค้ามั้ย? / หายงอนยัง?" class="text-input">
+                                    </div>
+                                    <div class="grid-2">
+                                        <div>
+                                            <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">ข้อความปุ่มตกลง (ขยายใหญ่ขึ้นเรื่อยๆ)</div>
+                                            <input type="text" id="ttRunYes" value="รักที่สุด ❤️" class="text-input">
+                                        </div>
+                                        <div>
+                                            <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">ข้อความปุ่มหนี</div>
+                                            <input type="text" id="ttRunNo" value="ไม่รัก 😜" class="text-input">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">คำอ้อนเวลาแฟนพยายามกดปุ่มหนี (คั่นด้วยเครื่องหมาย , )</div>
+                                        <input type="text" id="ttRunPleas" value="แน่ใจเหรอ?, กดผิดปุ่มป่าว?, อย่าใจร้ายสิ 🥺, กดปุ่มรักเถอะนะ!" class="text-input">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stage 3: Scratch-Off Secret Card / Coupon -->
+                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
+                                <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
+                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 3: การ์ดขูดความในใจ / คูปองลับ</span>
+                                    <input type="checkbox" id="chkTtScratch" checked onchange="toggleTikTokStageBox('ttScratchBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
+                                </label>
+                                <div id="ttScratchBody" class="stack-sm" style="padding-top:6px;">
+                                    <div>
+                                        <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">ข้อความลับหรือคูปองที่ซ่อนอยู่ใต้แผ่นขูด</div>
+                                        <input type="text" id="ttScratchText" value="คูปองตามใจ 1 วันเต็ม 🎟️ ห้ามปฏิเสธ!" placeholder="เช่น คูปองเลี้ยงชาบู 1 มื้อ หรือความลับที่อยากบอก" class="text-input">
+                                    </div>
+                                    <div>
+                                        <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">สีฟอยล์แผ่นขูด</div>
+                                        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+                                            <button type="button" onclick="selectScratchFoil('gold')" id="foil-gold" class="btn-base foil-btn" style="background:linear-gradient(135deg,#d97706,#fde047);color:#18181b;box-shadow:0 0 0 2px #ffffff;">ทองหรู</button>
+                                            <button type="button" onclick="selectScratchFoil('rosegold')" id="foil-rosegold" class="btn-base foil-btn" style="background:linear-gradient(135deg,#e11d48,#fda4af);color:#ffffff;">ชมพูโรสโกลด์</button>
+                                            <button type="button" onclick="selectScratchFoil('silver')" id="foil-silver" class="btn-base foil-btn" style="background:linear-gradient(135deg,#64748b,#e2e8f0);color:#0f172a;">เงินวิบวับ</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stage 4: Anniversary Day Counter -->
+                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
+                                <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
+                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ตัวนับวันคบกัน (โชว์ในการ์ดด้านใน)</span>
+                                    <input type="checkbox" id="chkTtAnni" onchange="toggleTikTokStageBox('ttAnniBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
+                                </label>
+                                <div id="ttAnniBody" class="stack-sm is-hidden" style="padding-top:6px;">
+                                    <div style="font-size:11px;color:#cbd5e1;margin-bottom:2px;">เลือกวันที่เริ่มคบกัน</div>
+                                    <input type="date" id="ttAnniDate" class="text-input">
+                                </div>
+                            </div>
+
+                            <!-- Opening Effect in TikTok Pro Mode -->
+                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
+                                <div class="row-flex" style="justify-content:space-between;">
+                                    <span style="font-size:12px;font-weight:700;color:#fda4af;">เอฟเฟกต์พุ่งกระจายเมื่อเปิดการ์ดสำเร็จ</span>
+                                    <button type="button" onclick="previewLoverEffectNow()" class="btn-base shrink-0" style="background:#e11d48;color:#ffffff;border-color:#fb7185;font-size:11px;padding:5px 10px;">
+                                        ลองดู
+                                    </button>
+                                </div>
+                                <div class="grid-2">
+                                    <button type="button" onclick="selectLoverEffect('roses')" id="eff-tt-roses" class="btn-base eff-tt-btn" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
+                                        🌹🌷😘🩷 กุหลาบ & จุ๊บ
+                                    </button>
+                                    <button type="button" onclick="selectLoverEffect('hearts')" id="eff-tt-hearts" class="btn-base eff-tt-btn">
+                                        💖💘🥰✨ หัวใจคลั่งรัก
+                                    </button>
+                                    <button type="button" onclick="selectLoverEffect('sweet')" id="eff-tt-sweet" class="btn-base eff-tt-btn">
+                                        🧸🎀🌸💌 ตุ๊กตา & โบว์ชมพู
+                                    </button>
+                                    <button type="button" onclick="selectLoverEffect('butterfly')" id="eff-tt-butterfly" class="btn-base eff-tt-btn">
+                                        🦋✨💜🌙 ผีเสื้อราตรี
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -695,6 +1011,52 @@
                         <div id="creatorVideoTestBox" class="stack-sm is-hidden" style="padding-top:10px;border-top:1px solid #1e293b;">
                             <span id="creatorVideoStatus" style="font-size:12px;color:#34d399;display:block;">พร้อมเล่น</span>
                             <video id="creatorVideoPreview" controls playsinline style="width:100%;border-radius:12px;background:#000;max-height:224px;"></video>
+                        </div>
+                    </div>
+
+                    <!-- Audio Visualizer / Disc Customization Panel (Shown when MP3 or Record is active) -->
+                    <div id="audioVisualizerPanel" class="sub-box stack-md is-hidden" style="border-color:#334155;">
+                        <div>
+                            <div style="font-size:14px;font-weight:700;color:#e2e8f0;">ตกแต่งตัวเล่นเสียง & การหมุน</div>
+                            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">เลือกรูปแบบแผ่นเสียง เปลี่ยนเป็นคลื่นเสียง ปิดการแสดงผล หรือเลือกหมุน/ไม่หมุน</div>
+                        </div>
+
+                        <div>
+                            <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">1. รูปแบบการแสดงผล</div>
+                            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+                                <button type="button" onclick="selectAudioVisStyle('vinyl')" id="avis-vinyl" class="btn-base avis-style-btn" style="background:#4f46e5;color:#ffffff;border-color:#818cf8;">💿 แผ่นเสียง</button>
+                                <button type="button" onclick="selectAudioVisStyle('bars')" id="avis-bars" class="btn-base avis-style-btn">📊 คลื่นเสียง</button>
+                                <button type="button" onclick="selectAudioVisStyle('none')" id="avis-none" class="btn-base avis-style-btn">🚫 ปิด / ไม่แสดง</button>
+                            </div>
+                        </div>
+
+                        <div id="audioVisOptionsWrap" class="stack-md">
+                            <div>
+                                <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">2. โทนสีตัวเล่นเสียง</div>
+                                <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;">
+                                    <button type="button" onclick="selectAudioVisColor('sunset')" id="acolor-sunset" class="btn-base acolor-btn" style="background:linear-gradient(135deg,#f43f5e,#fbbf24);color:#ffffff;box-shadow:0 0 0 2px #ffffff;padding:8px 4px;font-size:11px;">ส้มชมพู</button>
+                                    <button type="button" onclick="selectAudioVisColor('rose')" id="acolor-rose" class="btn-base acolor-btn" style="background:linear-gradient(135deg,#ec4899,#f472b6);color:#ffffff;padding:8px 4px;font-size:11px;">โรสพิงก์</button>
+                                    <button type="button" onclick="selectAudioVisColor('cyan')" id="acolor-cyan" class="btn-base acolor-btn" style="background:linear-gradient(135deg,#06b6d4,#6366f1);color:#ffffff;padding:8px 4px;font-size:11px;">ฟ้านีออน</button>
+                                    <button type="button" onclick="selectAudioVisColor('gold')" id="acolor-gold" class="btn-base acolor-btn" style="background:linear-gradient(135deg,#d97706,#fde047);color:#18181b;padding:8px 4px;font-size:11px;">ทองหรู</button>
+                                    <button type="button" onclick="selectAudioVisColor('mint')" id="acolor-mint" class="btn-base acolor-btn" style="background:linear-gradient(135deg,#10b981,#34d399);color:#022c22;padding:8px 4px;font-size:11px;">เขียวมิ้นต์</button>
+                                </div>
+                            </div>
+
+                            <div class="switch-row" role="switch" aria-checked="true" tabindex="0" onclick="toggleAudioVisSpin()">
+                                <div>
+                                    <div style="font-size:13px;font-weight:600;color:#f1f5f9;">เปิดการหมุน / เคลื่อนไหว</div>
+                                    <div id="audioSpinSubtext" style="font-size:11px;color:#94a3b8;">ติ๊กเปิด: หมุนและเคลื่อนไหวตามจังหวะขณะเล่นเพลง</div>
+                                </div>
+                                <div id="audioSpinSwitchPill" class="switch-pill on">
+                                    <div class="switch-knob"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Audio Visualizer Preview -->
+                        <div id="creatorAudioVisPreviewStage" style="padding:16px;border-radius:16px;background:#020617;border:1px solid #1e293b;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;">
+                            <div id="creatorAudioVisRender"></div>
+                            <div id="creatorAudioVisCaption" style="font-size:11px;color:#94a3b8;margin-top:8px;">ตัวอย่างรูปแบบตัวเล่นเสียง</div>
                         </div>
                     </div>
 
@@ -781,18 +1143,78 @@
                     </button>
                 </div>
 
+                <!-- TikTok Pro Interactive Stage 1: 4-Digit Passcode Lock -->
+                <div id="ttStagePin" class="card-panel stack-md is-hidden" style="margin:20px 0;padding:28px 20px;text-align:center;background:linear-gradient(160deg,#1e1b4b 0%,#4c0519 100%);border-color:rgba(251,113,133,0.45);">
+                    <div style="font-size:32px;">🔒</div>
+                    <div>
+                        <h3 style="margin:0;font-size:19px;font-weight:700;color:#fff1f2;">ใส่รหัสผ่าน 4 หลักเพื่อปลดล็อก</h3>
+                        <p id="ttViewerPinHint" style="margin:4px 0 0;font-size:13px;color:#fda4af;"></p>
+                    </div>
+                    <div id="ttPinDotsRow" class="pin-dots-row">
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                    </div>
+                    <div id="ttPinErrorText" style="min-height:18px;font-size:12px;color:#fbbf24;font-weight:600;"></div>
+                    <div class="keypad-grid">
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('1')">1</button>
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('2')">2</button>
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('3')">3</button>
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('4')">4</button>
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('5')">5</button>
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('6')">6</button>
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('7')">7</button>
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('8')">8</button>
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('9')">9</button>
+                        <button type="button" class="keypad-btn" style="font-size:13px;color:#fda4af;" onclick="clearPinDigits()">ล้าง</button>
+                        <button type="button" class="keypad-btn" onclick="pressPinDigit('0')">0</button>
+                        <button type="button" class="keypad-btn" style="font-size:16px;" onclick="backspacePinDigit()">⌫</button>
+                    </div>
+                </div>
+
+                <!-- TikTok Pro Interactive Stage 2: Runaway "No" Button Mini-Game -->
+                <div id="ttStageRunaway" class="card-panel stack-md is-hidden" style="margin:20px 0;padding:28px 20px;text-align:center;background:linear-gradient(160deg,#3b0764 0%,#881337 100%);border-color:rgba(251,113,133,0.45);">
+                    <div style="font-size:36px;">🥺💖</div>
+                    <h3 id="ttViewerRunQuestion" style="margin:0;font-size:21px;font-weight:700;color:#ffffff;">รักเค้ามั้ย?</h3>
+                    <p id="ttViewerRunPlea" style="margin:0;min-height:20px;font-size:13px;color:#fde68a;font-weight:600;"></p>
+                    <div id="ttRunawayArena" class="runaway-arena">
+                        <button type="button" id="ttBtnRunYes" onclick="completeRunawayStage()" class="btn-base" style="background:linear-gradient(135deg,#e11d48,#f43f5e);color:#ffffff;border-color:#fda4af;font-size:16px;padding:13px 26px;border-radius:9999px;box-shadow:0 10px 24px -6px rgba(244,63,94,0.7);z-index:3;transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1);">
+                            รักที่สุด ❤️
+                        </button>
+                        <button type="button" id="ttBtnRunNo" onmouseover="dodgeRunawayNoBtn()" ontouchstart="dodgeRunawayNoBtn(event)" onclick="dodgeRunawayNoBtn(event)" class="btn-base" style="background:rgba(15,23,42,0.88);color:#cbd5e1;border-color:#475569;font-size:13px;padding:9px 18px;border-radius:9999px;z-index:4;">
+                            ไม่รัก 😜
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Opened Card -->
                 <div id="openedCard" class="stack-lg is-hidden" style="position:relative;overflow:hidden;border-radius:24px;padding:24px;border:1px solid #1e293b;box-shadow:0 24px 42px -16px rgba(0,0,0,0.75);">
                     <!-- Matching Theme Header Banner Strip -->
-                    <div id="cardTopBanner" class="card-top-banner" style="height:14px;padding:0;"></div>
+                    <div id="cardTopBanner" class="card-top-banner"></div>
 
                     <div id="cardHeaderBorder" style="position:relative;z-index:10;padding-bottom:16px;border-bottom:1px solid #1e293b;">
                         <h1 id="cardTitle" style="margin:0;font-size:24px;font-weight:700;"></h1>
                         <p id="cardSender" style="margin:4px 0 0;font-size:14px;opacity:0.82;"></p>
+                        <div id="cardAnniversaryWrap" class="is-hidden" style="margin-top:10px;">
+                            <span id="cardAnniversaryBadge" class="anniversary-pill"></span>
+                        </div>
                     </div>
 
                     <!-- Message Body (Placed right below card header, above GIF/Audio/Video) -->
                     <div id="cardMessageBox" style="position:relative;z-index:10;border-radius:16px;padding:16px;font-size:16px;line-height:1.65;white-space:pre-wrap;"></div>
+
+                    <!-- TikTok Pro Interactive Stage 3: Scratch-Off Foil Card -->
+                    <div id="cardScratchSection" class="stack-sm is-hidden" style="position:relative;z-index:10;">
+                        <div style="font-size:12px;font-weight:700;opacity:0.85;text-align:center;">ใช้นิ้วขูดแผ่นฟอยล์ด้านล่างเพื่อเปิดดูความลับ</div>
+                        <div class="scratch-card-wrap">
+                            <div class="scratch-secret-underlay">
+                                <div style="font-size:11px;font-weight:700;color:#e11d48;margin-bottom:4px;">รางวัล / ข้อความลับสำหรับคุณ</div>
+                                <div id="cardScratchSecretText" style="font-size:17px;font-weight:700;line-height:1.45;"></div>
+                            </div>
+                            <canvas id="cardScratchCanvas" class="scratch-canvas"></canvas>
+                        </div>
+                    </div>
 
                     <!-- GIF Display -->
                     <div id="cardGifBox" class="is-hidden" style="position:relative;z-index:10;">
@@ -801,11 +1223,7 @@
 
                     <!-- Custom Sleek Audio Player (Zero Download Option) -->
                     <div id="cardAudioBox" class="is-hidden" style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:16px;padding:10px 0;">
-                        <div id="vinylDisc" class="vinyl-disc animate-vinyl">
-                            <div class="vinyl-center">
-                                <div class="vinyl-hole"></div>
-                            </div>
-                        </div>
+                        <div id="cardAudioVisualizerMount" style="display:flex;align-items:center;justify-content:center;width:100%;"></div>
                         <audio id="cardAudioPlayer" playsinline preload="auto" class="is-hidden"></audio>
                         <div class="custom-audio-player" role="region" aria-label="ตัวเล่นเสียง">
                             <button type="button" id="customAudioPlayBtn" onclick="toggleCustomAudio()" class="audio-ctrl-btn audio-play-btn" aria-label="เล่นหรือหยุดเสียง">
@@ -848,11 +1266,16 @@
 
     <script>
         let currentCategory = 'friend';
+        let currentLoverMode = 'classic';
+        let currentScratchFoil = 'gold';
         let currentEnvelopeTheme = 'dark';
         let currentEnvelopeIcon = 'mail';
         let currentEnvelopeDeco = 'none';
         let currentLoverEffect = 'roses';
         let currentMediaType = 'none';
+        let currentAudioVisStyle = 'vinyl';
+        let currentAudioVisColor = 'sunset';
+        let currentAudioVisSpin = true;
         let currentTheme = 'dark';
         let selectedFile = null;
         let recordedBlob = null;
@@ -861,7 +1284,125 @@
         let recordInterval = null;
         let recordSeconds = 0;
         let activeCardEffect = 'none';
+        let activeViewerPayload = null;
+        let enteredPinBuffer = '';
+        let runawayDodgeCount = 0;
         let toastTimer = null;
+
+        const CARD_THEMES = {
+            dark: {
+                name: 'Minimal Dark',
+                pageBg: '#020617',
+                cardBg: '#0f172a',
+                cardText: '#f1f5f9',
+                cardBorder: '#1e293b',
+                bannerBg: 'linear-gradient(90deg, #312e81 0%, #4f46e5 50%, #1e1b4b 100%)',
+                msgBg: 'rgba(2, 6, 23, 0.85)',
+                msgText: '#e2e8f0',
+                msgBorder: '1px solid #1e293b',
+                divider: '#1e293b',
+                accent: '#6366f1',
+                accentText: '#ffffff'
+            },
+            cyber: {
+                name: 'Cyberpunk',
+                pageBg: '#030712',
+                cardBg: '#050816',
+                cardText: '#ecfeff',
+                cardBorder: 'rgba(34, 211, 238, 0.55)',
+                bannerBg: 'linear-gradient(90deg, #06b6d4 0%, #3b82f6 50%, #e879f9 100%)',
+                msgBg: 'rgba(15, 23, 42, 0.92)',
+                msgText: '#cffafe',
+                msgBorder: '1px solid rgba(34, 211, 238, 0.35)',
+                divider: 'rgba(34, 211, 238, 0.3)',
+                accent: '#22d3ee',
+                accentText: '#020617'
+            },
+            pastel: {
+                name: 'Pastel Sweet',
+                pageBg: '#fff1f2',
+                cardBg: '#ffe4e6',
+                cardText: '#881337',
+                cardBorder: '#fecdd3',
+                bannerBg: 'linear-gradient(90deg, #f43f5e 0%, #fb7185 50%, #fda4af 100%)',
+                msgBg: 'rgba(255, 255, 255, 0.88)',
+                msgText: '#881337',
+                msgBorder: '1px solid #fecdd3',
+                divider: '#fecdd3',
+                accent: '#e11d48',
+                accentText: '#ffffff'
+            },
+            retro: {
+                name: 'Retro Tape',
+                pageBg: '#fef9c3',
+                cardBg: '#fef3c7',
+                cardText: '#451a03',
+                cardBorder: '#fcd34d',
+                bannerBg: 'linear-gradient(90deg, #92400e 0%, #d97706 50%, #b45309 100%)',
+                msgBg: 'rgba(255, 251, 235, 0.92)',
+                msgText: '#451a03',
+                msgBorder: '1px solid #fde68a',
+                divider: '#fde68a',
+                accent: '#b45309',
+                accentText: '#ffffff'
+            },
+            sunset: {
+                name: 'Sunset Glow',
+                pageBg: '#450a0a',
+                cardBg: '#7c2d12',
+                cardText: '#ffedd5',
+                cardBorder: 'rgba(251, 146, 60, 0.5)',
+                bannerBg: 'linear-gradient(90deg, #ea580c 0%, #e11d48 50%, #9333ea 100%)',
+                msgBg: 'rgba(67, 20, 7, 0.72)',
+                msgText: '#ffedd5',
+                msgBorder: '1px solid rgba(251, 146, 60, 0.35)',
+                divider: 'rgba(251, 146, 60, 0.3)',
+                accent: '#fb923c',
+                accentText: '#431407'
+            },
+            ocean: {
+                name: 'Midnight Ocean',
+                pageBg: '#042f2e',
+                cardBg: '#082f49',
+                cardText: '#e0f2fe',
+                cardBorder: 'rgba(56, 189, 248, 0.45)',
+                bannerBg: 'linear-gradient(90deg, #0284c7 0%, #0d9488 50%, #0369a1 100%)',
+                msgBg: 'rgba(12, 74, 110, 0.72)',
+                msgText: '#e0f2fe',
+                msgBorder: '1px solid rgba(56, 189, 248, 0.3)',
+                divider: 'rgba(56, 189, 248, 0.25)',
+                accent: '#38bdf8',
+                accentText: '#082f49'
+            },
+            matcha: {
+                name: 'Matcha Latte',
+                pageBg: '#f0fdf4',
+                cardBg: '#ecfdf5',
+                cardText: '#14532d',
+                cardBorder: '#a7f3d0',
+                bannerBg: 'linear-gradient(90deg, #15803d 0%, #10b981 50%, #059669 100%)',
+                msgBg: 'rgba(255, 255, 255, 0.88)',
+                msgText: '#14532d',
+                msgBorder: '1px solid #a7f3d0',
+                divider: '#a7f3d0',
+                accent: '#16a34a',
+                accentText: '#ffffff'
+            },
+            royal: {
+                name: 'Royal Gold',
+                pageBg: '#1e1b4b',
+                cardBg: '#2e1065',
+                cardText: '#fef3c7',
+                cardBorder: 'rgba(251, 191, 36, 0.55)',
+                bannerBg: 'linear-gradient(90deg, #78350f 0%, #f59e0b 50%, #881337 100%)',
+                msgBg: 'rgba(46, 16, 101, 0.72)',
+                msgText: '#fef3c7',
+                msgBorder: '1px solid rgba(251, 191, 36, 0.38)',
+                divider: 'rgba(251, 191, 36, 0.3)',
+                accent: '#fbbf24',
+                accentText: '#2e1065'
+            }
+        };
 
         const ENVELOPE_ICONS = {
             mail: '✉️',
@@ -885,142 +1426,31 @@
             butterfly: ['🦋', '✨', '💜', '🌙']
         };
 
-        const CARD_THEMES = {
-            dark: {
-                name: 'Minimal Dark',
-                pattern: 'DARK EDITION',
-                desc: 'ดาร์กมินิมอล สบายตา ดูสุขุมทันสมัย',
-                pageBg: '#020617',
-                cardBg: '#0f172a',
-                cardText: '#f1f5f9',
-                cardBorder: '#1e293b',
-                bannerBg: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%)',
-                bannerText: '#c7d2fe',
-                msgBg: 'rgba(2, 6, 23, 0.85)',
-                msgText: '#e2e8f0',
-                msgBorder: '1px solid #1e293b',
-                divider: '#1e293b',
-                accent: '#6366f1',
-                accentText: '#ffffff'
-            },
-            cyber: {
-                name: 'Cyberpunk Neon',
-                pattern: 'NEON EDITION',
-                desc: 'ไซเบอร์พังก์นีออน ฟ้า-ชมพูเรืองแสง',
-                pageBg: '#03050d',
-                cardBg: '#050816',
-                cardText: '#ecfeff',
-                cardBorder: 'rgba(34, 211, 238, 0.55)',
-                bannerBg: 'linear-gradient(135deg, #083344 0%, #4a044e 55%, #090d16 100%)',
-                bannerText: '#67e8f9',
-                msgBg: 'rgba(15, 23, 42, 0.92)',
-                msgText: '#cffafe',
-                msgBorder: '1px solid rgba(34, 211, 238, 0.35)',
-                divider: 'rgba(34, 211, 238, 0.3)',
-                accent: '#06b6d4',
-                accentText: '#042f2e'
-            },
-            pastel: {
-                name: 'Pastel Sweet',
-                pattern: 'SOFT ROSE',
-                desc: 'ชมพูพาสเทลหวานละมุน โรแมนติก',
-                pageBg: '#ffe4e6',
-                cardBg: '#fff1f2',
-                cardText: '#4c0519',
-                cardBorder: '#fecdd3',
-                bannerBg: 'linear-gradient(135deg, #fda4af 0%, #fbcfe8 55%, #ffe4e6 100%)',
-                bannerText: '#881337',
-                msgBg: 'rgba(255, 255, 255, 0.9)',
-                msgText: '#4c0519',
-                msgBorder: '1px solid #fecdd3',
-                divider: '#fecdd3',
-                accent: '#e11d48',
-                accentText: '#ffffff'
-            },
-            retro: {
-                name: 'Retro Tape',
-                pattern: 'VINTAGE',
-                desc: 'วินเทจครีมอบอุ่น สไตล์เทปคาสเซ็ต',
-                pageBg: '#fde68a',
-                cardBg: '#fffbeb',
-                cardText: '#451a03',
-                cardBorder: '#fcd34d',
-                bannerBg: 'linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #fef3c7 100%)',
-                bannerText: '#451a03',
-                msgBg: 'rgba(254, 243, 199, 0.85)',
-                msgText: '#451a03',
-                msgBorder: '1px solid #fde68a',
-                divider: '#fde68a',
-                accent: '#b45309',
-                accentText: '#ffffff'
-            },
+        const AUDIO_VIS_COLORS = {
             sunset: {
-                name: 'Sunset Glow',
-                pattern: 'WARM DUSK',
-                desc: 'แสงอาทิตย์ยามเย็น ส้มอมชมพูอบอุ่น',
-                pageBg: '#190a10',
-                cardBg: '#27131a',
-                cardText: '#ffedd5',
-                cardBorder: 'rgba(251, 146, 60, 0.45)',
-                bannerBg: 'linear-gradient(135deg, #ea580c 0%, #e11d48 55%, #7c2d12 100%)',
-                bannerText: '#ffedd5',
-                msgBg: 'rgba(67, 20, 7, 0.68)',
-                msgText: '#fed7aa',
-                msgBorder: '1px solid rgba(251, 146, 60, 0.3)',
-                divider: 'rgba(251, 146, 60, 0.3)',
-                accent: '#f97316',
-                accentText: '#ffffff'
+                grad: 'linear-gradient(135deg, #f43f5e, #fbbf24)',
+                barGrad: 'linear-gradient(180deg, #fbbf24 0%, #f43f5e 100%)',
+                glow: 'rgba(244, 63, 94, 0.5)'
             },
-            ocean: {
-                name: 'Midnight Ocean',
-                pattern: 'DEEP SEA',
-                desc: 'ทะเลลึกยามค่ำคืน สงบ เย็นสบาย',
-                pageBg: '#030e1a',
-                cardBg: '#061a2b',
-                cardText: '#e0f2fe',
-                cardBorder: 'rgba(56, 189, 248, 0.42)',
-                bannerBg: 'linear-gradient(135deg, #0369a1 0%, #0d9488 60%, #082f49 100%)',
-                bannerText: '#e0f2fe',
-                msgBg: 'rgba(12, 74, 110, 0.48)',
-                msgText: '#bae6fd',
-                msgBorder: '1px solid rgba(56, 189, 248, 0.3)',
-                divider: 'rgba(56, 189, 248, 0.3)',
-                accent: '#0284c7',
-                accentText: '#ffffff'
+            rose: {
+                grad: 'linear-gradient(135deg, #ec4899, #f472b6)',
+                barGrad: 'linear-gradient(180deg, #fbcfe8 0%, #ec4899 100%)',
+                glow: 'rgba(236, 72, 153, 0.5)'
             },
-            matcha: {
-                name: 'Matcha Latte',
-                pattern: 'MINIMAL GREEN',
-                desc: 'เขียวมัทฉะละมุนตา สไตล์คาเฟ่มินิมอล',
-                pageBg: '#dcfce7',
-                cardBg: '#f0fdf4',
-                cardText: '#14532d',
-                cardBorder: '#bbf7d0',
-                bannerBg: 'linear-gradient(135deg, #86efac 0%, #a7f3d0 55%, #dcfce7 100%)',
-                bannerText: '#14532d',
-                msgBg: 'rgba(255, 255, 255, 0.88)',
-                msgText: '#166534',
-                msgBorder: '1px solid #bbf7d0',
-                divider: '#bbf7d0',
-                accent: '#15803d',
-                accentText: '#ffffff'
+            cyan: {
+                grad: 'linear-gradient(135deg, #06b6d4, #6366f1)',
+                barGrad: 'linear-gradient(180deg, #67e8f9 0%, #6366f1 100%)',
+                glow: 'rgba(6, 182, 212, 0.5)'
             },
-            royal: {
-                name: 'Royal Gold',
-                pattern: 'LUXURY',
-                desc: 'ม่วงกำมะหยี่ตัดขอบทอง หรูหราเหนือระดับ',
-                pageBg: '#10081a',
-                cardBg: '#1c102b',
-                cardText: '#fef3c7',
-                cardBorder: 'rgba(251, 191, 36, 0.5)',
-                bannerBg: 'linear-gradient(135deg, #4c1d95 0%, #881337 55%, #78350f 100%)',
-                bannerText: '#fde68a',
-                msgBg: 'rgba(46, 16, 101, 0.58)',
-                msgText: '#fef3c7',
-                msgBorder: '1px solid rgba(251, 191, 36, 0.32)',
-                divider: 'rgba(251, 191, 36, 0.32)',
-                accent: '#d97706',
-                accentText: '#ffffff'
+            gold: {
+                grad: 'linear-gradient(135deg, #d97706, #fde047)',
+                barGrad: 'linear-gradient(180deg, #fef08a 0%, #d97706 100%)',
+                glow: 'rgba(245, 158, 11, 0.5)'
+            },
+            mint: {
+                grad: 'linear-gradient(135deg, #10b981, #34d399)',
+                barGrad: 'linear-gradient(180deg, #a7f3d0 0%, #10b981 100%)',
+                glow: 'rgba(16, 185, 129, 0.5)'
             }
         };
 
@@ -1112,17 +1542,51 @@
 
         function selectLoverEffect(eff) {
             currentLoverEffect = LOVER_EFFECT_SETS[eff] ? eff : 'roses';
-            document.querySelectorAll('.eff-btn').forEach(btn => {
+            document.querySelectorAll('.eff-btn, .eff-tt-btn').forEach(btn => {
                 btn.style.backgroundColor = '#020617';
                 btn.style.color = '#cbd5e1';
                 btn.style.borderColor = '#1e293b';
             });
-            const active = document.getElementById('eff-' + currentLoverEffect);
-            if (active) {
-                active.style.backgroundColor = '#e11d48';
-                active.style.color = '#ffffff';
-                active.style.borderColor = '#fb7185';
+            ['eff-' + currentLoverEffect, 'eff-tt-' + currentLoverEffect].forEach(id => {
+                const active = document.getElementById(id);
+                if (active) {
+                    active.style.backgroundColor = '#e11d48';
+                    active.style.color = '#ffffff';
+                    active.style.borderColor = '#fb7185';
+                }
+            });
+        }
+
+        function selectLoverMode(mode) {
+            currentLoverMode = mode === 'tiktok' ? 'tiktok' : 'classic';
+            const classicBtn = document.getElementById('lover-mode-classic');
+            const tiktokBtn = document.getElementById('lover-mode-tiktok');
+            if (classicBtn) {
+                classicBtn.style.backgroundColor = currentLoverMode === 'classic' ? '#e11d48' : '#020617';
+                classicBtn.style.color = currentLoverMode === 'classic' ? '#ffffff' : '#cbd5e1';
+                classicBtn.style.borderColor = currentLoverMode === 'classic' ? '#fb7185' : '#1e293b';
             }
+            if (tiktokBtn) {
+                tiktokBtn.style.backgroundColor = currentLoverMode === 'tiktok' ? '#e11d48' : '#020617';
+                tiktokBtn.style.color = currentLoverMode === 'tiktok' ? '#ffffff' : '#cbd5e1';
+                tiktokBtn.style.borderColor = currentLoverMode === 'tiktok' ? '#fb7185' : '#1e293b';
+            }
+            setVisible(document.getElementById('loverClassicPanel'), currentLoverMode === 'classic');
+            setVisible(document.getElementById('loverTikTokPanel'), currentLoverMode === 'tiktok');
+            selectLoverEffect(currentLoverEffect);
+        }
+
+        function toggleTikTokStageBox(boxId, isChecked) {
+            setVisible(document.getElementById(boxId), Boolean(isChecked));
+        }
+
+        function selectScratchFoil(foil) {
+            currentScratchFoil = ['gold', 'rosegold', 'silver'].includes(foil) ? foil : 'gold';
+            document.querySelectorAll('.foil-btn').forEach(btn => {
+                btn.style.boxShadow = 'none';
+            });
+            const active = document.getElementById('foil-' + currentScratchFoil);
+            if (active) active.style.boxShadow = '0 0 0 2px #ffffff';
         }
 
         function previewLoverEffectNow() {
@@ -1271,6 +1735,7 @@
             if (!isLover) {
                 clearFloatingDecorations();
             } else {
+                selectLoverMode(currentLoverMode);
                 selectLoverEffect(currentLoverEffect);
             }
         }
@@ -1346,6 +1811,113 @@
             setVisible(document.getElementById('panel-mp3'), type === 'mp3');
             setVisible(document.getElementById('panel-record'), type === 'record');
             setVisible(document.getElementById('panel-mp4'), type === 'mp4');
+            const showAudioVis = (type === 'mp3' || type === 'record');
+            setVisible(document.getElementById('audioVisualizerPanel'), showAudioVis);
+            if (showAudioVis) {
+                renderCreatorAudioVisPreview();
+            }
+        }
+
+        function buildAudioVisualizerHTML(styleKey, colorKey, spinEnabled, isPreview) {
+            const style = ['vinyl', 'bars', 'none'].includes(styleKey) ? styleKey : 'vinyl';
+            if (style === 'none') return '';
+
+            const c = AUDIO_VIS_COLORS[colorKey] || AUDIO_VIS_COLORS.sunset;
+            const stateClasses = (isPreview ? 'playing ' : '') + (spinEnabled ? '' : 'no-spin');
+
+            if (style === 'bars') {
+                const durations = [0.72, 0.95, 0.64, 1.05, 0.78, 0.88, 0.68, 0.98, 0.75];
+                const delays = [0.0, 0.15, 0.3, 0.1, 0.25, 0.4, 0.05, 0.2, 0.35];
+                let barsHtml = '';
+                for (let i = 0; i < durations.length; i++) {
+                    barsHtml += `<div class="eq-bar" style="background:${c.barGrad};--eq-dur:${durations[i]}s;--eq-delay:${delays[i]}s;"></div>`;
+                }
+                return `<div class="audio-vis-root eq-stage ${stateClasses}">${barsHtml}</div>`;
+            }
+
+            // Default: classic vinyl disc
+            const discSize = isPreview ? '118px' : '168px';
+            const centerSize = isPreview ? '44px' : '62px';
+            const holeSize = isPreview ? '10px' : '14px';
+            return `
+                <div class="audio-vis-root vinyl-disc animate-vinyl ${stateClasses}" style="width:${discSize};height:${discSize};">
+                    <div class="vinyl-center" style="width:${centerSize};height:${centerSize};background:${c.grad};">
+                        <div class="vinyl-hole" style="width:${holeSize};height:${holeSize};"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCreatorAudioVisPreview() {
+            const container = document.getElementById('creatorAudioVisRender');
+            const caption = document.getElementById('creatorAudioVisCaption');
+            const optionsWrap = document.getElementById('audioVisOptionsWrap');
+            if (!container) return;
+
+            const isNone = currentAudioVisStyle === 'none';
+            setVisible(optionsWrap, !isNone);
+
+            if (isNone) {
+                container.innerHTML = `<div style="font-size:12px;color:#64748b;padding:12px 0;">ปิดแผ่นเสียงและแอนิเมชันแล้ว (ผู้รับจะเห็นเฉพาะแถบกดเล่นเสียง)</div>`;
+                if (caption) caption.textContent = 'โหมดเรียบง่ายไม่มีแผ่นเสียง';
+                return;
+            }
+
+            container.innerHTML = buildAudioVisualizerHTML(
+                currentAudioVisStyle,
+                currentAudioVisColor,
+                currentAudioVisSpin,
+                true
+            );
+            if (caption) {
+                caption.textContent = currentAudioVisSpin
+                    ? 'สถานะ: เปิดการหมุน / เคลื่อนไหวขณะเล่น'
+                    : 'สถานะ: หยุดนิ่ง (ไม่หมุน)';
+            }
+        }
+
+        function selectAudioVisStyle(style) {
+            currentAudioVisStyle = ['vinyl', 'bars', 'none'].includes(style) ? style : 'vinyl';
+            document.querySelectorAll('.avis-style-btn').forEach(btn => {
+                btn.style.backgroundColor = '#020617';
+                btn.style.color = '#cbd5e1';
+                btn.style.borderColor = '#1e293b';
+            });
+            const active = document.getElementById('avis-' + currentAudioVisStyle);
+            if (active) {
+                active.style.backgroundColor = '#4f46e5';
+                active.style.color = '#ffffff';
+                active.style.borderColor = '#818cf8';
+            }
+            renderCreatorAudioVisPreview();
+        }
+
+        function selectAudioVisColor(color) {
+            currentAudioVisColor = AUDIO_VIS_COLORS[color] ? color : 'sunset';
+            document.querySelectorAll('.acolor-btn').forEach(btn => {
+                btn.style.boxShadow = 'none';
+            });
+            const active = document.getElementById('acolor-' + currentAudioVisColor);
+            if (active) {
+                active.style.boxShadow = '0 0 0 2px #ffffff';
+            }
+            renderCreatorAudioVisPreview();
+        }
+
+        function toggleAudioVisSpin() {
+            currentAudioVisSpin = !currentAudioVisSpin;
+            const pill = document.getElementById('audioSpinSwitchPill');
+            const sub = document.getElementById('audioSpinSubtext');
+            if (pill) {
+                if (currentAudioVisSpin) pill.classList.add('on');
+                else pill.classList.remove('on');
+            }
+            if (sub) {
+                sub.textContent = currentAudioVisSpin
+                    ? 'ติ๊กเปิด: หมุนและเคลื่อนไหวตามจังหวะขณะเล่นเพลง'
+                    : 'ติ๊กปิด: แสดงภาพนิ่งไม่หมุนขณะเล่นเพลง';
+            }
+            renderCreatorAudioVisPreview();
         }
 
         function selectTheme(theme) {
@@ -1645,39 +2217,39 @@
             btn.textContent = 'กำลังตรวจสอบและสร้างลิงก์...';
 
             try {
-                let mediaUrl = '';
-                let finalType = currentMediaType;
-
-                if (currentMediaType === 'mp3') {
-                    const urlInput = document.getElementById('urlMp3').value.trim();
-                    if (selectedFile) {
-                        mediaUrl = await uploadFileToCloud(selectedFile, selectedFile.name || 'audio.mp3', 'audio');
-                    } else if (urlInput) {
-                        mediaUrl = normalizeDirectMediaUrl(urlInput);
-                        const ok = await verifyPlayableMedia(mediaUrl, 'audio');
-                        if (!ok) throw new Error('ลิงก์เสียงนี้ไม่สามารถเปิดเล่นได้ (อาจเป็นลิงก์หน้าเว็บไม่ใช่ไฟล์ MP3 ตรง หรือถูกจำกัดสิทธิ์)');
-                    } else {
-                        throw new Error('กรุณาเลือกไฟล์ MP3 หรือวางลิงก์ไฟล์เสียง');
+                let ttConfig = null;
+                if (currentCategory === 'lover' && currentLoverMode === 'tiktok') {
+                    const usePin = document.getElementById('chkTtPin').checked;
+                    const pinCode = (document.getElementById('ttPinCode').value || '').replace(/[^0-9]/g, '');
+                    if (usePin && pinCode.length !== 4) {
+                        throw new Error('กรุณากรอกรหัสผ่านตัวเลขให้ครบ 4 หลักสำหรับด่านล็อกรหัสผ่าน');
                     }
-                } else if (currentMediaType === 'record') {
-                    if (!recordedBlob) throw new Error('กรุณาอัดเสียงก่อนสร้างลิงก์');
-                    mediaUrl = await uploadFileToCloud(recordedBlob, 'voice-note.webm', 'audio');
-                    finalType = 'mp3';
-                } else if (currentMediaType === 'mp4') {
-                    const urlInput = document.getElementById('urlMp4').value.trim();
-                    if (selectedFile) {
-                        mediaUrl = await uploadFileToCloud(selectedFile, selectedFile.name || 'video.mp4', 'video');
-                    } else if (urlInput) {
-                        mediaUrl = normalizeDirectMediaUrl(urlInput);
-                        const ok = await verifyPlayableMedia(mediaUrl, 'video');
-                        if (!ok) throw new Error('ลิงก์วิดีโอนี้ไม่สามารถเปิดเล่นได้ (อาจเป็นลิงก์หน้าเว็บไม่ใช่ไฟล์ MP4 ตรง หรือถูกจำกัดสิทธิ์)');
-                    } else {
-                        throw new Error('กรุณาเลือกไฟล์ MP4 หรือวางลิงก์วิดีโอ');
+                    const useRunaway = document.getElementById('chkTtRunaway').checked;
+                    const useScratch = document.getElementById('chkTtScratch').checked;
+                    const useAnni = document.getElementById('chkTtAnni').checked;
+                    const anniDate = document.getElementById('ttAnniDate').value || '';
+                    if (useAnni && !anniDate) {
+                        throw new Error('กรุณาเลือกวันที่เริ่มคบกัน หรือติ๊กปิดตัวนับวันคบกัน');
                     }
+                    ttConfig = {
+                        p: usePin ? pinCode : '',
+                        ph: usePin ? (document.getElementById('ttPinHint').value.trim() || 'รหัสลับ 4 หลักของเรา') : '',
+                        r: useRunaway ? 1 : 0,
+                        rq: document.getElementById('ttRunQuestion').value.trim() || 'รักเค้ามั้ย? 🥺',
+                        ry: document.getElementById('ttRunYes').value.trim() || 'รักที่สุด ❤️',
+                        rn: document.getElementById('ttRunNo').value.trim() || 'ไม่รัก 😜',
+                        rp: document.getElementById('ttRunPleas').value.trim() || 'แน่ใจเหรอ?, กดผิดป่าว?, กดปุ่มรักเถอะนะ!',
+                        s: useScratch ? 1 : 0,
+                        st: document.getElementById('ttScratchText').value.trim() || 'คูปองตามใจ 1 วันเต็ม 🎟️',
+                        sf: currentScratchFoil,
+                        ad: useAnni ? anniDate : ''
+                    };
                 }
 
                 const payload = {
                     c: currentCategory,
+                    lm: currentCategory === 'lover' ? currentLoverMode : 'classic',
+                    tt: ttConfig,
                     et: currentEnvelopeTheme,
                     ei: currentEnvelopeIcon,
                     ed: currentEnvelopeDeco,
@@ -1688,6 +2260,9 @@
                     m: message,
                     mt: finalType,
                     mu: mediaUrl,
+                    as: currentAudioVisStyle,
+                    ac: currentAudioVisColor,
+                    ar: currentAudioVisSpin ? 1 : 0,
                     th: currentTheme,
                     d: new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
                 };
@@ -1839,6 +2414,8 @@
             selectEnvelopeTheme(currentEnvelopeTheme);
             selectEnvelopeIcon(currentEnvelopeIcon);
             selectEnvelopeDeco(currentEnvelopeDeco);
+            selectAudioVisStyle(currentAudioVisStyle);
+            selectAudioVisColor(currentAudioVisColor);
             selectMediaType(currentMediaType);
             selectTheme(currentTheme);
         }
@@ -1848,12 +2425,17 @@
                 showCreatorScreen();
                 return;
             }
+            activeViewerPayload = data;
+            enteredPinBuffer = '';
+            runawayDodgeCount = 0;
             clearFloatingDecorations();
             setVisible(document.getElementById('creatorView'), false);
             setVisible(document.getElementById('viewerView'), true);
             setVisible(document.getElementById('modeBadge'), false);
 
             setVisible(document.getElementById('envelopeCover'), true);
+            setVisible(document.getElementById('ttStagePin'), false);
+            setVisible(document.getElementById('ttStageRunaway'), false);
             setVisible(document.getElementById('openedCard'), false);
 
             activeCardEffect = (data.c === 'lover' && data.ef && LOVER_EFFECT_SETS[data.ef]) ? data.ef : 'none';
@@ -1910,6 +2492,31 @@
                 setVisible(msgBox, false);
             }
 
+            // Anniversary Counter Badge (TikTok Pro)
+            const anniWrap = document.getElementById('cardAnniversaryWrap');
+            const anniBadge = document.getElementById('cardAnniversaryBadge');
+            if (data.c === 'lover' && data.lm === 'tiktok' && data.tt && data.tt.ad) {
+                const startMs = new Date(data.tt.ad + 'T00:00:00').getTime();
+                if (!isNaN(startMs)) {
+                    const diffDays = Math.max(0, Math.floor((Date.now() - startMs) / (1000 * 60 * 60 * 24)));
+                    anniBadge.textContent = `คบกันมาแล้ว ${diffDays.toLocaleString('th-TH')} วัน 💕`;
+                    setVisible(anniWrap, true);
+                } else {
+                    setVisible(anniWrap, false);
+                }
+            } else {
+                setVisible(anniWrap, false);
+            }
+
+            // Scratch-off Foil Card inside Opened Card (TikTok Pro)
+            const scratchSec = document.getElementById('cardScratchSection');
+            if (data.c === 'lover' && data.lm === 'tiktok' && data.tt && data.tt.s) {
+                document.getElementById('cardScratchSecretText').textContent = data.tt.st || 'คูปองตามใจ 1 วันเต็ม 🎟️';
+                setVisible(scratchSec, true);
+            } else {
+                setVisible(scratchSec, false);
+            }
+
             const audioBox = document.getElementById('cardAudioBox');
             const videoBox = document.getElementById('cardVideoBox');
             const audioEl = document.getElementById('cardAudioPlayer');
@@ -1920,17 +2527,38 @@
             setVisible(document.getElementById('videoErrorMsg'), false);
 
             const cleanUrl = normalizeDirectMediaUrl(data.mu);
+            const visMount = document.getElementById('cardAudioVisualizerMount');
             if (data.mt === 'mp3' && cleanUrl) {
                 setVisible(audioBox, true);
+                const visStyle = ['vinyl', 'bars', 'none'].includes(data.as) ? data.as : 'vinyl';
+                const visColor = data.ac || 'sunset';
+                const visSpin = data.ar === undefined ? true : Boolean(data.ar);
+
+                if (visMount) {
+                    if (visStyle === 'none') {
+                        visMount.innerHTML = '';
+                        setVisible(visMount, false);
+                    } else {
+                        setVisible(visMount, true);
+                        visMount.innerHTML = buildAudioVisualizerHTML(visStyle, visColor, visSpin, false);
+                    }
+                }
+
                 audioEl.src = cleanUrl;
                 audioEl.load();
                 updateCustomAudioUI();
-                const disc = document.getElementById('vinylDisc');
+                const setVisPlaying = (isPlaying) => {
+                    if (!visMount) return;
+                    const root = visMount.querySelector('.audio-vis-root');
+                    if (!root) return;
+                    if (isPlaying) root.classList.add('playing');
+                    else root.classList.remove('playing');
+                };
                 audioEl.onloadedmetadata = updateCustomAudioUI;
                 audioEl.ontimeupdate = updateCustomAudioUI;
-                audioEl.onplay = () => { disc.classList.add('playing'); updateCustomAudioUI(); };
-                audioEl.onpause = () => { disc.classList.remove('playing'); updateCustomAudioUI(); };
-                audioEl.onended = () => { disc.classList.remove('playing'); updateCustomAudioUI(); };
+                audioEl.onplay = () => { setVisPlaying(true); updateCustomAudioUI(); };
+                audioEl.onpause = () => { setVisPlaying(false); updateCustomAudioUI(); };
+                audioEl.onended = () => { setVisPlaying(false); updateCustomAudioUI(); };
                 audioEl.onerror = () => setVisible(document.getElementById('audioErrorMsg'), true);
             } else if (data.mt === 'mp4' && cleanUrl) {
                 setVisible(videoBox, true);
@@ -1959,12 +2587,224 @@
 
         function openCardEnvelope() {
             setVisible(document.getElementById('envelopeCover'), false);
-            setVisible(document.getElementById('openedCard'), true);
             const coverDeco = document.getElementById('coverDecoLayer');
             if (coverDeco) coverDeco.innerHTML = '';
+
+            const data = activeViewerPayload;
+            if (data && data.c === 'lover' && data.lm === 'tiktok' && data.tt) {
+                if (data.tt.p && data.tt.p.length === 4) {
+                    startPinStage(data.tt);
+                    return;
+                }
+                if (data.tt.r) {
+                    startRunawayStage(data.tt);
+                    return;
+                }
+            }
+            revealFinalOpenedCard();
+        }
+
+        function startPinStage(tt) {
+            enteredPinBuffer = '';
+            updatePinDotsUI();
+            document.getElementById('ttPinErrorText').textContent = '';
+            document.getElementById('ttViewerPinHint').textContent = tt.ph ? `คำใบ้: ${tt.ph}` : '';
+            setVisible(document.getElementById('ttStagePin'), true);
+        }
+
+        function updatePinDotsUI() {
+            const dots = document.querySelectorAll('#ttPinDotsRow .pin-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < enteredPinBuffer.length) dot.classList.add('filled');
+                else dot.classList.remove('filled');
+            });
+        }
+
+        function pressPinDigit(digit) {
+            const tt = activeViewerPayload && activeViewerPayload.tt;
+            if (!tt || !tt.p) return;
+            if (enteredPinBuffer.length >= 4) return;
+            enteredPinBuffer += String(digit);
+            updatePinDotsUI();
+            document.getElementById('ttPinErrorText').textContent = '';
+
+            if (enteredPinBuffer.length === 4) {
+                if (enteredPinBuffer === tt.p) {
+                    setTimeout(() => {
+                        setVisible(document.getElementById('ttStagePin'), false);
+                        if (tt.r) {
+                            startRunawayStage(tt);
+                        } else {
+                            revealFinalOpenedCard();
+                        }
+                    }, 220);
+                } else {
+                    const row = document.getElementById('ttPinDotsRow');
+                    row.classList.remove('shake-anim');
+                    void row.offsetWidth;
+                    row.classList.add('shake-anim');
+                    document.getElementById('ttPinErrorText').textContent = 'รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้งนะ 🥺';
+                    setTimeout(() => {
+                        enteredPinBuffer = '';
+                        updatePinDotsUI();
+                    }, 420);
+                }
+            }
+        }
+
+        function clearPinDigits() {
+            enteredPinBuffer = '';
+            updatePinDotsUI();
+            document.getElementById('ttPinErrorText').textContent = '';
+        }
+
+        function backspacePinDigit() {
+            enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+            updatePinDotsUI();
+        }
+
+        function startRunawayStage(tt) {
+            runawayDodgeCount = 0;
+            document.getElementById('ttViewerRunQuestion').textContent = tt.rq || 'รักเค้ามั้ย? 🥺';
+            document.getElementById('ttViewerRunPlea').textContent = '';
+            const yesBtn = document.getElementById('ttBtnRunYes');
+            const noBtn = document.getElementById('ttBtnRunNo');
+            yesBtn.textContent = tt.ry || 'รักที่สุด ❤️';
+            yesBtn.style.transform = 'scale(1)';
+            noBtn.textContent = tt.rn || 'ไม่รัก 😜';
+            noBtn.style.position = 'relative';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            setVisible(document.getElementById('ttStageRunaway'), true);
+        }
+
+        function dodgeRunawayNoBtn(ev) {
+            if (ev) ev.preventDefault();
+            const tt = activeViewerPayload && activeViewerPayload.tt;
+            const arena = document.getElementById('ttRunawayArena');
+            const noBtn = document.getElementById('ttBtnRunNo');
+            const yesBtn = document.getElementById('ttBtnRunYes');
+            const pleaEl = document.getElementById('ttViewerRunPlea');
+            if (!arena || !noBtn || !yesBtn) return;
+
+            runawayDodgeCount++;
+            const pleas = (tt && tt.rp ? tt.rp : 'แน่ใจเหรอ?, กดผิดป่าว?, กดปุ่มรักเถอะนะ!').split(',').map(s => s.trim()).filter(Boolean);
+            if (pleas.length && pleaEl) {
+                pleaEl.textContent = pleas[(runawayDodgeCount - 1) % pleas.length];
+            }
+
+            const arenaRect = arena.getBoundingClientRect();
+            const btnW = noBtn.offsetWidth || 90;
+            const btnH = noBtn.offsetHeight || 38;
+            const maxX = Math.max(12, arenaRect.width - btnW - 14);
+            const maxY = Math.max(12, arenaRect.height - btnH - 14);
+            const randX = Math.floor(10 + Math.random() * (maxX - 10));
+            const randY = Math.floor(10 + Math.random() * (maxY - 10));
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randX + 'px';
+            noBtn.style.top = randY + 'px';
+
+            const growScale = Math.min(2.15, 1 + runawayDodgeCount * 0.16);
+            yesBtn.style.transform = `scale(${growScale.toFixed(2)})`;
+        }
+
+        function completeRunawayStage() {
+            setVisible(document.getElementById('ttStageRunaway'), false);
+            revealFinalOpenedCard();
+        }
+
+        function initScratchCanvas(foilType) {
+            const canvas = document.getElementById('cardScratchCanvas');
+            if (!canvas) return;
+            canvas.style.opacity = '1';
+            canvas.style.pointerEvents = 'auto';
+
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const w = Math.max(240, Math.floor(rect.width || 300));
+            const h = Math.max(130, Math.floor(rect.height || 150));
+            canvas.width = w;
+            canvas.height = h;
+
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            if (foilType === 'rosegold') {
+                grad.addColorStop(0, '#be123c');
+                grad.addColorStop(0.5, '#fb7185');
+                grad.addColorStop(1, '#fda4af');
+            } else if (foilType === 'silver') {
+                grad.addColorStop(0, '#475569');
+                grad.addColorStop(0.5, '#cbd5e1');
+                grad.addColorStop(1, '#94a3b8');
+            } else {
+                grad.addColorStop(0, '#b45309');
+                grad.addColorStop(0.5, '#fbbf24');
+                grad.addColorStop(1, '#fef08a');
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = foilType === 'rosegold' ? '#ffffff' : '#1e293b';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✨ ขูดตรงนี้เพื่อดูความลับ ✨', w / 2, h / 2);
+
+            let isDrawing = false;
+            let strokeCount = 0;
+
+            const scratchAt = (clientX, clientY) => {
+                const bounds = canvas.getBoundingClientRect();
+                const x = ((clientX - bounds.left) / bounds.width) * w;
+                const y = ((clientY - bounds.top) / bounds.height) * h;
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.fill();
+                strokeCount++;
+
+                if (strokeCount % 12 === 0) {
+                    const imgData = ctx.getImageData(0, 0, w, h).data;
+                    let cleared = 0;
+                    const step = 16;
+                    for (let i = 3; i < imgData.length; i += 4 * step) {
+                        if (imgData[i] === 0) cleared++;
+                    }
+                    const ratio = cleared / (imgData.length / (4 * step));
+                    if (ratio > 0.45) {
+                        canvas.style.opacity = '0';
+                        canvas.style.pointerEvents = 'none';
+                    }
+                }
+            };
+
+            canvas.onmousedown = (e) => { isDrawing = true; scratchAt(e.clientX, e.clientY); };
+            canvas.onmousemove = (e) => { if (isDrawing) scratchAt(e.clientX, e.clientY); };
+            window.addEventListener('mouseup', () => { isDrawing = false; });
+
+            canvas.ontouchstart = (e) => {
+                e.preventDefault();
+                isDrawing = true;
+                if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+            };
+            canvas.ontouchmove = (e) => {
+                e.preventDefault();
+                if (isDrawing && e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+            };
+            canvas.ontouchend = () => { isDrawing = false; };
+        }
+
+        function revealFinalOpenedCard() {
+            setVisible(document.getElementById('openedCard'), true);
             document.body.style.backgroundColor = '#020617';
             const shell = document.getElementById('appShell');
             if (shell) shell.style.background = '#020617';
+
+            const data = activeViewerPayload;
+            if (data && data.c === 'lover' && data.lm === 'tiktok' && data.tt && data.tt.s) {
+                requestAnimationFrame(() => initScratchCanvas(data.tt.sf || 'gold'));
+            }
+
             if (activeCardEffect && activeCardEffect !== 'none') {
                 triggerLoverEffect(activeCardEffect);
             }
@@ -1987,4 +2827,4 @@
         });
     </script>
 </body>
-</html>
+    </html>
