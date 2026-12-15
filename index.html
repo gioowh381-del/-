@@ -508,18 +508,137 @@
             touch-action: none;
             transition: opacity 0.45s ease;
         }
-        .anniversary-pill {
-            display: inline-flex;
+
+        /* Matchstick & Burn Paper Mini-Game Styles */
+        .match-stage-arena {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 35%, #291d18 0%, #0f0a08 100%);
+            border: 1px solid rgba(251, 146, 60, 0.35);
+            overflow: hidden;
+            user-select: none;
+            touch-action: none;
+        }
+        .burn-paper-box {
+            position: relative;
+            width: 86%;
+            max-width: 340px;
+            height: 148px;
+            margin: 18px auto 0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        .burn-paper-secret {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            color: #881337;
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
+            justify-content: center;
+            padding: 14px;
+            text-align: center;
+        }
+        .burn-paper-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: opacity 0.55s ease;
+        }
+        .matchbox-prop {
+            position: absolute;
+            left: 22px;
+            bottom: 24px;
+            width: 112px;
+            height: 66px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+            border: 1px solid #fca5a5;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8px;
+            pointer-events: none;
+        }
+        .matchbox-striker {
+            width: 100%;
+            height: 16px;
+            border-radius: 4px;
+            background: repeating-linear-gradient(45deg, #451a03, #451a03 4px, #78350f 4px, #78350f 8px);
+            border: 1px solid #d97706;
+        }
+        .matchstick-draggable {
+            position: absolute;
+            right: 36px;
+            bottom: 26px;
+            width: 34px;
+            height: 108px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: grab;
+            touch-action: none;
+            z-index: 15;
+            transform: rotate(-18deg);
+        }
+        .matchstick-draggable:active {
+            cursor: grabbing;
+        }
+        .match-head {
+            width: 15px;
+            height: 22px;
+            border-radius: 50% 50% 42% 42%;
+            background: radial-gradient(circle at 35% 35%, #f43f5e, #881337);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+        .match-stick-wood {
+            width: 6px;
+            height: 82px;
+            background: linear-gradient(90deg, #d97706, #fde68a, #b45309);
+            border-radius: 0 0 4px 4px;
+            margin-top: -3px;
+        }
+        @keyframes flame-flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+            33% { transform: translateX(-50%) scale(1.12, 0.94) rotate(4deg); }
+            66% { transform: translateX(-50%) scale(0.95, 1.1) rotate(-2deg); }
+        }
+        .match-flame {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            width: 26px;
+            height: 38px;
+            border-radius: 50% 50% 35% 35%;
+            background: radial-gradient(circle at 50% 70%, #ffffff 0%, #fef08a 35%, #f97316 72%, rgba(239, 68, 68, 0) 100%);
+            box-shadow: 0 0 22px 6px rgba(249, 115, 22, 0.75);
+            animation: flame-flicker 0.24s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes spark-fly {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.2); }
+        }
+        .strike-spark {
+            position: absolute;
+            width: 5px;
+            height: 5px;
             border-radius: 9999px;
-            font-size: 13px;
-            font-weight: 700;
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(236, 72, 153, 0.22));
-            border: 1px solid rgba(251, 113, 133, 0.5);
-            color: #fda4af;
-            box-shadow: 0 6px 18px -4px rgba(244, 63, 94, 0.35);
+            background: #fde047;
+            box-shadow: 0 0 8px #f97316;
+            pointer-events: none;
+            z-index: 20;
+            animation: spark-fly 0.45s ease-out forwards;
         }
 
         /* Self-Contained Layout & Form Utilities */
@@ -790,16 +909,16 @@
                     <div id="loverEffectSection" class="sub-box stack-md is-hidden" style="background:rgba(136,19,55,0.22);border-color:rgba(244,63,94,0.4);">
                         <div>
                             <div style="font-size:14px;font-weight:700;color:#fda4af;">ลูกเล่นพิเศษสำหรับส่งให้แฟน</div>
-                            <div style="font-size:11px;color:#fecdd3;opacity:0.85;margin-top:2px;">เลือกได้ว่าจะใช้แบบเดิม หรือเปิดโหมดมินิเกมสุดฮิตแบบ TikTok</div>
+                            <div style="font-size:11px;color:#fecdd3;opacity:0.85;margin-top:2px;">เลือกได้ว่าจะใช้แบบเก่า หรือเปิดลูกเล่นมินิเกมแบบใหม่</div>
                         </div>
 
-                        <!-- Mode Switcher: Classic (Default) vs TikTok Pro Interactive -->
+                        <!-- Mode Switcher: แบบเก่า (Default) vs แบบใหม่ -->
                         <div class="grid-2">
                             <button type="button" onclick="selectLoverMode('classic')" id="lover-mode-classic" class="btn-base" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
-                                แบบเดิม (Classic)
+                                แบบเก่า
                             </button>
-                            <button type="button" onclick="selectLoverMode('tiktok')" id="lover-mode-tiktok" class="btn-base">
-                                แบบใหม่ (TikTok Pro)
+                            <button type="button" onclick="selectLoverMode('new')" id="lover-mode-new" class="btn-base">
+                                แบบใหม่
                             </button>
                         </div>
 
@@ -819,19 +938,19 @@
                                     🌹🌷😘🩷 กุหลาบ & จุ๊บ
                                 </button>
                                 <button type="button" onclick="selectLoverEffect('hearts')" id="eff-hearts" class="btn-base eff-btn">
-                                    💖💘🥰✨ หัวใจคลั่งรัก
+                                    💖💘🥰❤️ หัวใจคลั่งรัก
                                 </button>
                                 <button type="button" onclick="selectLoverEffect('sweet')" id="eff-sweet" class="btn-base eff-btn">
                                     🧸🎀🌸💌 ตุ๊กตา & โบว์ชมพู
                                 </button>
                                 <button type="button" onclick="selectLoverEffect('butterfly')" id="eff-butterfly" class="btn-base eff-btn">
-                                    🦋✨💜🌙 ผีเสื้อราตรี
+                                    🦋💫💜🌙 ผีเสื้อราตรี
                                 </button>
                             </div>
                         </div>
 
-                        <!-- TikTok Pro Interactive Panel -->
-                        <div id="loverTikTokPanel" class="stack-md is-hidden">
+                        <!-- New Interactive Mode Panel -->
+                        <div id="loverNewPanel" class="stack-md is-hidden">
                             <div style="font-size:12px;color:#fecdd3;background:rgba(2,6,23,0.45);padding:10px 12px;border-radius:12px;border:1px solid rgba(251,113,133,0.28);">
                                 เปิด-ปิดด่านเล่นสนุกทีละข้อได้ตามใจชอบ แฟนจะต้องเล่นผ่านด่านที่เปิดไว้ก่อนเข้าอ่านการ์ดจริง
                             </div>
@@ -840,7 +959,7 @@
                             <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
                                 <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
                                     <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 1: ล็อกรหัสผ่าน 4 หลัก</span>
-                                    <input type="checkbox" id="chkTtPin" checked onchange="toggleTikTokStageBox('ttPinBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
+                                    <input type="checkbox" id="chkTtPin" checked onchange="toggleNewStageBox('ttPinBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
                                 </label>
                                 <div id="ttPinBody" class="stack-sm" style="padding-top:6px;">
                                     <div class="grid-2">
@@ -860,7 +979,7 @@
                             <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
                                 <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
                                     <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 2: มินิเกมปุ่มหนี (กดปฏิเสธไม่ได้)</span>
-                                    <input type="checkbox" id="chkTtRunaway" checked onchange="toggleTikTokStageBox('ttRunawayBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
+                                    <input type="checkbox" id="chkTtRunaway" checked onchange="toggleNewStageBox('ttRunawayBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
                                 </label>
                                 <div id="ttRunawayBody" class="stack-sm" style="padding-top:6px;">
                                     <div>
@@ -879,7 +998,7 @@
                                     </div>
                                     <div>
                                         <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">คำอ้อนเวลาแฟนพยายามกดปุ่มหนี (คั่นด้วยเครื่องหมาย , )</div>
-                                        <input type="text" id="ttRunPleas" value="แน่ใจเหรอ?, กดผิดปุ่มป่าว?, อย่าใจร้ายสิ 🥺, กดปุ่มรักเถอะนะ!" class="text-input">
+                                        <input type="text" id="ttRunPleas" value="แน่ใจเหรอ?, กดผิดป่าว?, อย่าใจร้ายสิ 🥺, กดปุ่มรักเถอะนะ!" class="text-input">
                                     </div>
                                 </div>
                             </div>
@@ -888,7 +1007,7 @@
                             <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
                                 <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
                                     <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 3: การ์ดขูดความในใจ / คูปองลับ</span>
-                                    <input type="checkbox" id="chkTtScratch" checked onchange="toggleTikTokStageBox('ttScratchBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
+                                    <input type="checkbox" id="chkTtScratch" checked onchange="toggleNewStageBox('ttScratchBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
                                 </label>
                                 <div id="ttScratchBody" class="stack-sm" style="padding-top:6px;">
                                     <div>
@@ -906,19 +1025,19 @@
                                 </div>
                             </div>
 
-                            <!-- Stage 4: Anniversary Day Counter -->
+                            <!-- Stage 4: Matchstick & Burn Paper Reveal Mini-game -->
                             <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
                                 <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
-                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ตัวนับวันคบกัน (โชว์ในการ์ดด้านใน)</span>
-                                    <input type="checkbox" id="chkTtAnni" onchange="toggleTikTokStageBox('ttAnniBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
+                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 4: จุดไม้ขีดไฟเผากระดาษเผยคำอวยพร</span>
+                                    <input type="checkbox" id="chkTtMatch" checked onchange="toggleNewStageBox('ttMatchBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
                                 </label>
-                                <div id="ttAnniBody" class="stack-sm is-hidden" style="padding-top:6px;">
-                                    <div style="font-size:11px;color:#cbd5e1;margin-bottom:2px;">เลือกวันที่เริ่มคบกัน</div>
-                                    <input type="date" id="ttAnniDate" class="text-input">
+                                <div id="ttMatchBody" class="stack-sm" style="padding-top:6px;">
+                                    <div style="font-size:11px;color:#cbd5e1;margin-bottom:2px;">ข้อความหรือคำอวยพรที่ซ่อนอยู่ใต้กระดาษ</div>
+                                    <input type="text" id="ttMatchText" value="รักเธอที่สุดในโลกเลยนะ 💕 ขอบคุณที่อยู่ข้างกันเสมอ" placeholder="พิมพ์คำอวยพรหรือความในใจเมื่อเผากระดาษเสร็จ" class="text-input">
                                 </div>
                             </div>
 
-                            <!-- Opening Effect in TikTok Pro Mode -->
+                            <!-- Opening Effect in New Mode -->
                             <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
                                 <div class="row-flex" style="justify-content:space-between;">
                                     <span style="font-size:12px;font-weight:700;color:#fda4af;">เอฟเฟกต์พุ่งกระจายเมื่อเปิดการ์ดสำเร็จ</span>
@@ -931,13 +1050,13 @@
                                         🌹🌷😘🩷 กุหลาบ & จุ๊บ
                                     </button>
                                     <button type="button" onclick="selectLoverEffect('hearts')" id="eff-tt-hearts" class="btn-base eff-tt-btn">
-                                        💖💘🥰✨ หัวใจคลั่งรัก
+                                        💖💘🥰❤️ หัวใจคลั่งรัก
                                     </button>
                                     <button type="button" onclick="selectLoverEffect('sweet')" id="eff-tt-sweet" class="btn-base eff-tt-btn">
                                         🧸🎀🌸💌 ตุ๊กตา & โบว์ชมพู
                                     </button>
                                     <button type="button" onclick="selectLoverEffect('butterfly')" id="eff-tt-butterfly" class="btn-base eff-tt-btn">
-                                        🦋✨💜🌙 ผีเสื้อราตรี
+                                        🦋💫💜🌙 ผีเสื้อราตรี
                                     </button>
                                 </div>
                             </div>
@@ -1143,7 +1262,7 @@
                     </button>
                 </div>
 
-                <!-- TikTok Pro Interactive Stage 1: 4-Digit Passcode Lock -->
+                <!-- Interactive Stage 1: 4-Digit Passcode Lock -->
                 <div id="ttStagePin" class="card-panel stack-md is-hidden" style="margin:20px 0;padding:28px 20px;text-align:center;background:linear-gradient(160deg,#1e1b4b 0%,#4c0519 100%);border-color:rgba(251,113,133,0.45);">
                     <div style="font-size:32px;">🔒</div>
                     <div>
@@ -1173,7 +1292,7 @@
                     </div>
                 </div>
 
-                <!-- TikTok Pro Interactive Stage 2: Runaway "No" Button Mini-Game -->
+                <!-- Interactive Stage 2: Runaway "No" Button Mini-Game -->
                 <div id="ttStageRunaway" class="card-panel stack-md is-hidden" style="margin:20px 0;padding:28px 20px;text-align:center;background:linear-gradient(160deg,#3b0764 0%,#881337 100%);border-color:rgba(251,113,133,0.45);">
                     <div style="font-size:36px;">🥺💖</div>
                     <h3 id="ttViewerRunQuestion" style="margin:0;font-size:21px;font-weight:700;color:#ffffff;">รักเค้ามั้ย?</h3>
@@ -1188,6 +1307,41 @@
                     </div>
                 </div>
 
+                <!-- Interactive Stage 4: Matchstick & Burn Paper Reveal Mini-Game -->
+                <div id="ttStageMatch" class="card-panel stack-md is-hidden" style="margin:20px 0;padding:24px 18px;text-align:center;background:linear-gradient(160deg,#1c1917 0%,#451a03 100%);border-color:rgba(251,146,60,0.45);">
+                    <div>
+                        <h3 style="margin:0;font-size:19px;font-weight:700;color:#ffedd5;">จุดไม้ขีดไฟแล้วนำไปเผากระดาษ</h3>
+                        <p id="ttMatchInstruction" style="margin:4px 0 0;font-size:12px;color:#fdba74;">1. ลากก้านไม้ขีดไฟไปขีดที่แถบข้างกล่องให้ไฟติด</p>
+                    </div>
+
+                    <div id="matchStageArena" class="match-stage-arena">
+                        <div class="burn-paper-box" id="burnPaperBox">
+                            <div class="burn-paper-secret">
+                                <div style="font-size:11px;font-weight:700;color:#e11d48;margin-bottom:4px;">ข้อความลับหลังเผากระดาษ</div>
+                                <div id="ttMatchSecretReveal" style="font-size:16px;font-weight:700;line-height:1.45;"></div>
+                            </div>
+                            <canvas id="burnPaperCanvas" class="burn-paper-canvas"></canvas>
+                        </div>
+
+                        <div class="matchbox-prop" id="matchboxProp">
+                            <div style="font-size:10px;font-weight:700;color:#fecaca;letter-spacing:0.5px;">MATCHBOX</div>
+                            <div class="matchbox-striker" id="matchboxStriker"></div>
+                            <div style="font-size:9px;color:#fda4af;">ขีดตรงนี้</div>
+                        </div>
+
+                        <div class="matchstick-draggable" id="matchstickDraggable">
+                            <div class="match-head" id="matchHead">
+                                <div class="match-flame is-hidden" id="matchFlame"></div>
+                            </div>
+                            <div class="match-stick-wood"></div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btnFinishMatchStage" onclick="completeMatchStage()" class="btn-base btn-primary is-hidden" style="background:linear-gradient(135deg,#e11d48,#f97316);border-color:#fdba74;">
+                        เปิดอ่านการ์ดหลัก
+                    </button>
+                </div>
+
                 <!-- Opened Card -->
                 <div id="openedCard" class="stack-lg is-hidden" style="position:relative;overflow:hidden;border-radius:24px;padding:24px;border:1px solid #1e293b;box-shadow:0 24px 42px -16px rgba(0,0,0,0.75);">
                     <!-- Matching Theme Header Banner Strip -->
@@ -1196,15 +1350,12 @@
                     <div id="cardHeaderBorder" style="position:relative;z-index:10;padding-bottom:16px;border-bottom:1px solid #1e293b;">
                         <h1 id="cardTitle" style="margin:0;font-size:24px;font-weight:700;"></h1>
                         <p id="cardSender" style="margin:4px 0 0;font-size:14px;opacity:0.82;"></p>
-                        <div id="cardAnniversaryWrap" class="is-hidden" style="margin-top:10px;">
-                            <span id="cardAnniversaryBadge" class="anniversary-pill"></span>
-                        </div>
                     </div>
 
                     <!-- Message Body (Placed right below card header, above GIF/Audio/Video) -->
                     <div id="cardMessageBox" style="position:relative;z-index:10;border-radius:16px;padding:16px;font-size:16px;line-height:1.65;white-space:pre-wrap;"></div>
 
-                    <!-- TikTok Pro Interactive Stage 3: Scratch-Off Foil Card -->
+                    <!-- Interactive Stage 3: Scratch-Off Foil Card -->
                     <div id="cardScratchSection" class="stack-sm is-hidden" style="position:relative;z-index:10;">
                         <div style="font-size:12px;font-weight:700;opacity:0.85;text-align:center;">ใช้นิ้วขูดแผ่นฟอยล์ด้านล่างเพื่อเปิดดูความลับ</div>
                         <div class="scratch-card-wrap">
@@ -1421,9 +1572,9 @@
 
         const LOVER_EFFECT_SETS = {
             roses: ['🌹', '🌷', '😘', '🩷'],
-            hearts: ['💖', '💘', '🥰', '✨'],
+            hearts: ['💖', '💘', '🥰', '❤️'],
             sweet: ['🧸', '🎀', '🌸', '💌'],
-            butterfly: ['🦋', '✨', '💜', '🌙']
+            butterfly: ['🦋', '💫', '💜', '🌙']
         };
 
         const AUDIO_VIS_COLORS = {
@@ -1558,25 +1709,25 @@
         }
 
         function selectLoverMode(mode) {
-            currentLoverMode = mode === 'tiktok' ? 'tiktok' : 'classic';
+            currentLoverMode = mode === 'new' ? 'new' : 'classic';
             const classicBtn = document.getElementById('lover-mode-classic');
-            const tiktokBtn = document.getElementById('lover-mode-tiktok');
+            const newBtn = document.getElementById('lover-mode-new');
             if (classicBtn) {
                 classicBtn.style.backgroundColor = currentLoverMode === 'classic' ? '#e11d48' : '#020617';
                 classicBtn.style.color = currentLoverMode === 'classic' ? '#ffffff' : '#cbd5e1';
                 classicBtn.style.borderColor = currentLoverMode === 'classic' ? '#fb7185' : '#1e293b';
             }
-            if (tiktokBtn) {
-                tiktokBtn.style.backgroundColor = currentLoverMode === 'tiktok' ? '#e11d48' : '#020617';
-                tiktokBtn.style.color = currentLoverMode === 'tiktok' ? '#ffffff' : '#cbd5e1';
-                tiktokBtn.style.borderColor = currentLoverMode === 'tiktok' ? '#fb7185' : '#1e293b';
+            if (newBtn) {
+                newBtn.style.backgroundColor = currentLoverMode === 'new' ? '#e11d48' : '#020617';
+                newBtn.style.color = currentLoverMode === 'new' ? '#ffffff' : '#cbd5e1';
+                newBtn.style.borderColor = currentLoverMode === 'new' ? '#fb7185' : '#1e293b';
             }
             setVisible(document.getElementById('loverClassicPanel'), currentLoverMode === 'classic');
-            setVisible(document.getElementById('loverTikTokPanel'), currentLoverMode === 'tiktok');
+            setVisible(document.getElementById('loverNewPanel'), currentLoverMode === 'new');
             selectLoverEffect(currentLoverEffect);
         }
 
-        function toggleTikTokStageBox(boxId, isChecked) {
+        function toggleNewStageBox(boxId, isChecked) {
             setVisible(document.getElementById(boxId), Boolean(isChecked));
         }
 
@@ -2217,8 +2368,41 @@
             btn.textContent = 'กำลังตรวจสอบและสร้างลิงก์...';
 
             try {
+                let finalType = currentMediaType;
+                let mediaUrl = '';
+
+                if (finalType === 'mp3') {
+                    const urlInput = normalizeDirectMediaUrl(document.getElementById('urlMp3').value);
+                    if (selectedFile) {
+                        mediaUrl = await uploadFileToCloud(selectedFile, selectedFile.name || 'audio.mp3', 'audio');
+                    } else if (urlInput) {
+                        const ok = await verifyPlayableMedia(urlInput, 'audio');
+                        if (!ok) throw new Error('ไม่สามารถเล่นไฟล์เสียงจากลิงก์นี้ได้ กรุณาตรวจสอบลิงก์ MP3 อีกครั้ง');
+                        mediaUrl = urlInput;
+                    } else {
+                        throw new Error('กรุณาเลือกไฟล์ MP3 หรือวางลิงก์ไฟล์เสียงก่อนสร้างลิงก์');
+                    }
+                } else if (finalType === 'record') {
+                    if (!recordedBlob) {
+                        throw new Error('กรุณาอัดเสียงก่อนสร้างลิงก์');
+                    }
+                    mediaUrl = await uploadFileToCloud(recordedBlob, 'voice-message.webm', 'audio');
+                    finalType = 'mp3';
+                } else if (finalType === 'mp4') {
+                    const urlInput = normalizeDirectMediaUrl(document.getElementById('urlMp4').value);
+                    if (selectedFile) {
+                        mediaUrl = await uploadFileToCloud(selectedFile, selectedFile.name || 'video.mp4', 'video');
+                    } else if (urlInput) {
+                        const ok = await verifyPlayableMedia(urlInput, 'video');
+                        if (!ok) throw new Error('ไม่สามารถเล่นวิดีโอจากลิงก์นี้ได้ กรุณาตรวจสอบลิงก์ MP4 อีกครั้ง');
+                        mediaUrl = urlInput;
+                    } else {
+                        throw new Error('กรุณาเลือกไฟล์วิดีโอ MP4 หรือวางลิงก์วิดีโอก่อนสร้างลิงก์');
+                    }
+                }
+
                 let ttConfig = null;
-                if (currentCategory === 'lover' && currentLoverMode === 'tiktok') {
+                if (currentCategory === 'lover' && currentLoverMode === 'new') {
                     const usePin = document.getElementById('chkTtPin').checked;
                     const pinCode = (document.getElementById('ttPinCode').value || '').replace(/[^0-9]/g, '');
                     if (usePin && pinCode.length !== 4) {
@@ -2226,11 +2410,7 @@
                     }
                     const useRunaway = document.getElementById('chkTtRunaway').checked;
                     const useScratch = document.getElementById('chkTtScratch').checked;
-                    const useAnni = document.getElementById('chkTtAnni').checked;
-                    const anniDate = document.getElementById('ttAnniDate').value || '';
-                    if (useAnni && !anniDate) {
-                        throw new Error('กรุณาเลือกวันที่เริ่มคบกัน หรือติ๊กปิดตัวนับวันคบกัน');
-                    }
+                    const useMatch = document.getElementById('chkTtMatch').checked;
                     ttConfig = {
                         p: usePin ? pinCode : '',
                         ph: usePin ? (document.getElementById('ttPinHint').value.trim() || 'รหัสลับ 4 หลักของเรา') : '',
@@ -2242,7 +2422,8 @@
                         s: useScratch ? 1 : 0,
                         st: document.getElementById('ttScratchText').value.trim() || 'คูปองตามใจ 1 วันเต็ม 🎟️',
                         sf: currentScratchFoil,
-                        ad: useAnni ? anniDate : ''
+                        m: useMatch ? 1 : 0,
+                        mt: document.getElementById('ttMatchText').value.trim() || 'รักเธอที่สุดในโลกเลยนะ 💕 ขอบคุณที่อยู่ข้างกันเสมอ'
                     };
                 }
 
@@ -2436,6 +2617,7 @@
             setVisible(document.getElementById('envelopeCover'), true);
             setVisible(document.getElementById('ttStagePin'), false);
             setVisible(document.getElementById('ttStageRunaway'), false);
+            setVisible(document.getElementById('ttStageMatch'), false);
             setVisible(document.getElementById('openedCard'), false);
 
             activeCardEffect = (data.c === 'lover' && data.ef && LOVER_EFFECT_SETS[data.ef]) ? data.ef : 'none';
@@ -2492,25 +2674,9 @@
                 setVisible(msgBox, false);
             }
 
-            // Anniversary Counter Badge (TikTok Pro)
-            const anniWrap = document.getElementById('cardAnniversaryWrap');
-            const anniBadge = document.getElementById('cardAnniversaryBadge');
-            if (data.c === 'lover' && data.lm === 'tiktok' && data.tt && data.tt.ad) {
-                const startMs = new Date(data.tt.ad + 'T00:00:00').getTime();
-                if (!isNaN(startMs)) {
-                    const diffDays = Math.max(0, Math.floor((Date.now() - startMs) / (1000 * 60 * 60 * 24)));
-                    anniBadge.textContent = `คบกันมาแล้ว ${diffDays.toLocaleString('th-TH')} วัน 💕`;
-                    setVisible(anniWrap, true);
-                } else {
-                    setVisible(anniWrap, false);
-                }
-            } else {
-                setVisible(anniWrap, false);
-            }
-
-            // Scratch-off Foil Card inside Opened Card (TikTok Pro)
+            // Scratch-off Foil Card inside Opened Card (New Mode)
             const scratchSec = document.getElementById('cardScratchSection');
-            if (data.c === 'lover' && data.lm === 'tiktok' && data.tt && data.tt.s) {
+            if (data.c === 'lover' && data.lm === 'new' && data.tt && data.tt.s) {
                 document.getElementById('cardScratchSecretText').textContent = data.tt.st || 'คูปองตามใจ 1 วันเต็ม 🎟️';
                 setVisible(scratchSec, true);
             } else {
@@ -2591,13 +2757,17 @@
             if (coverDeco) coverDeco.innerHTML = '';
 
             const data = activeViewerPayload;
-            if (data && data.c === 'lover' && data.lm === 'tiktok' && data.tt) {
+            if (data && data.c === 'lover' && data.lm === 'new' && data.tt) {
                 if (data.tt.p && data.tt.p.length === 4) {
                     startPinStage(data.tt);
                     return;
                 }
                 if (data.tt.r) {
                     startRunawayStage(data.tt);
+                    return;
+                }
+                if (data.tt.m) {
+                    startMatchStage(data.tt);
                     return;
                 }
             }
@@ -2634,6 +2804,8 @@
                         setVisible(document.getElementById('ttStagePin'), false);
                         if (tt.r) {
                             startRunawayStage(tt);
+                        } else if (tt.m) {
+                            startMatchStage(tt);
                         } else {
                             revealFinalOpenedCard();
                         }
@@ -2711,6 +2883,229 @@
 
         function completeRunawayStage() {
             setVisible(document.getElementById('ttStageRunaway'), false);
+            const tt = activeViewerPayload && activeViewerPayload.tt;
+            if (tt && tt.m) {
+                startMatchStage(tt);
+                return;
+            }
+            revealFinalOpenedCard();
+        }
+
+        function playMatchSound(type) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const bufferSize = ctx.sampleRate * (type === 'ignite' ? 0.28 : 0.12);
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = type === 'ignite' ? 1400 : 2600;
+                const gain = ctx.createGain();
+                gain.gain.value = type === 'ignite' ? 0.25 : 0.12;
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        function spawnStrikeSparks(arena, x, y) {
+            for (let i = 0; i < 8; i++) {
+                const sp = document.createElement('div');
+                sp.className = 'strike-spark';
+                sp.style.left = x + 'px';
+                sp.style.top = y + 'px';
+                sp.style.setProperty('--sx', Math.round((Math.random() - 0.5) * 70) + 'px');
+                sp.style.setProperty('--sy', Math.round(-15 - Math.random() * 55) + 'px');
+                arena.appendChild(sp);
+                setTimeout(() => { if (sp.parentNode) sp.remove(); }, 460);
+            }
+        }
+
+        function startMatchStage(tt) {
+            const stage = document.getElementById('ttStageMatch');
+            const arena = document.getElementById('matchStageArena');
+            const matchstick = document.getElementById('matchstickDraggable');
+            const flame = document.getElementById('matchFlame');
+            const instruction = document.getElementById('ttMatchInstruction');
+            const finishBtn = document.getElementById('btnFinishMatchStage');
+            const canvas = document.getElementById('burnPaperCanvas');
+            const striker = document.getElementById('matchboxStriker');
+
+            document.getElementById('ttMatchSecretReveal').textContent = tt.mt || 'รักเธอที่สุดในโลกเลยนะ 💕 ขอบคุณที่อยู่ข้างกันเสมอ';
+            instruction.textContent = '1. ลากก้านไม้ขีดไฟไปขีดที่แถบข้างกล่องให้ไฟติด';
+            setVisible(flame, false);
+            setVisible(finishBtn, false);
+            setVisible(stage, true);
+
+            // Reset matchstick default position
+            matchstick.style.left = '';
+            matchstick.style.top = '';
+            matchstick.style.right = '36px';
+            matchstick.style.bottom = '26px';
+
+            let isLit = false;
+            let isDragging = false;
+            let strikeDistance = 0;
+            let lastPos = null;
+            let burnCompleted = false;
+            let burnCheckTick = 0;
+
+            // Setup parchment paper canvas
+            requestAnimationFrame(() => {
+                canvas.style.opacity = '1';
+                const pRect = canvas.parentElement.getBoundingClientRect();
+                const pw = Math.max(240, Math.floor(pRect.width || 300));
+                const ph = Math.max(130, Math.floor(pRect.height || 148));
+                canvas.width = pw;
+                canvas.height = ph;
+
+                const ctx = canvas.getContext('2d');
+                const pGrad = ctx.createLinearGradient(0, 0, pw, ph);
+                pGrad.addColorStop(0, '#fef3c7');
+                pGrad.addColorStop(0.5, '#fde68a');
+                pGrad.addColorStop(1, '#fcd34d');
+                ctx.fillStyle = pGrad;
+                ctx.fillRect(0, 0, pw, ph);
+
+                ctx.strokeStyle = 'rgba(180, 83, 9, 0.35)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(8, 8, pw - 16, ph - 16);
+
+                ctx.fillStyle = '#78350f';
+                ctx.font = 'bold 14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('🔥 นำไม้ขีดไฟที่ติดไฟแล้วมาเผากระดาษนี้ 🔥', pw / 2, ph / 2);
+
+                const burnAtHead = (headClientX, headClientY) => {
+                    if (burnCompleted) return;
+                    const cRect = canvas.getBoundingClientRect();
+                    if (
+                        headClientX >= cRect.left - 12 &&
+                        headClientX <= cRect.right + 12 &&
+                        headClientY >= cRect.top - 12 &&
+                        headClientY <= cRect.bottom + 12
+                    ) {
+                        const bx = ((headClientX - cRect.left) / cRect.width) * pw;
+                        const by = ((headClientY - cRect.top) / cRect.height) * ph;
+
+                        // Glowing ember ring around burned hole
+                        ctx.save();
+                        ctx.globalCompositeOperation = 'source-atop';
+                        const emberGrad = ctx.createRadialGradient(bx, by, 14, bx, by, 30);
+                        emberGrad.addColorStop(0, '#451a03');
+                        emberGrad.addColorStop(0.55, '#ea580c');
+                        emberGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+                        ctx.fillStyle = emberGrad;
+                        ctx.beginPath();
+                        ctx.arc(bx, by, 30, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+
+                        // Burn away paper hole
+                        ctx.save();
+                        ctx.globalCompositeOperation = 'destination-out';
+                        ctx.beginPath();
+                        ctx.arc(bx, by, 21, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+
+                        burnCheckTick++;
+                        if (burnCheckTick % 6 === 0) {
+                            playMatchSound('crackle');
+                            const imgData = ctx.getImageData(0, 0, pw, ph).data;
+                            let burned = 0;
+                            const step = 16;
+                            for (let i = 3; i < imgData.length; i += 4 * step) {
+                                if (imgData[i] === 0) burned++;
+                            }
+                            const ratio = burned / (imgData.length / (4 * step));
+                            if (ratio > 0.52) {
+                                burnCompleted = true;
+                                canvas.style.opacity = '0';
+                                instruction.textContent = 'เผากระดาษสำเร็จแล้ว! อ่านข้อความลับด้านบนได้เลย';
+                                setVisible(finishBtn, true);
+                            }
+                        }
+                    }
+                };
+
+                const onPointerMove = (clientX, clientY) => {
+                    if (!isDragging) return;
+                    const aRect = arena.getBoundingClientRect();
+                    const stickW = matchstick.offsetWidth || 34;
+                    const stickH = matchstick.offsetHeight || 108;
+
+                    let nx = clientX - aRect.left - stickW / 2;
+                    let ny = clientY - aRect.top - 16;
+                    nx = Math.max(4, Math.min(aRect.width - stickW - 4, nx));
+                    ny = Math.max(4, Math.min(aRect.height - stickH - 4, ny));
+
+                    matchstick.style.right = 'auto';
+                    matchstick.style.bottom = 'auto';
+                    matchstick.style.left = nx + 'px';
+                    matchstick.style.top = ny + 'px';
+
+                    const headRect = document.getElementById('matchHead').getBoundingClientRect();
+                    const headCx = headRect.left + headRect.width / 2;
+                    const headCy = headRect.top + headRect.height / 2;
+
+                    if (!isLit) {
+                        const sRect = striker.getBoundingClientRect();
+                        const hitStriker =
+                            headCx >= sRect.left - 14 &&
+                            headCx <= sRect.right + 14 &&
+                            headCy >= sRect.top - 16 &&
+                            headCy <= sRect.bottom + 16;
+
+                        if (hitStriker && lastPos) {
+                            const dist = Math.hypot(clientX - lastPos.x, clientY - lastPos.y);
+                            strikeDistance += dist;
+                            spawnStrikeSparks(arena, headCx - aRect.left, headCy - aRect.top);
+                            if (strikeDistance > 26) {
+                                isLit = true;
+                                setVisible(flame, true);
+                                playMatchSound('ignite');
+                                instruction.textContent = '2. ไฟติดแล้ว! ลากปลายไม้ขีดไฟไปเผากระดาษด้านบนได้เลย';
+                            }
+                        }
+                    } else {
+                        burnAtHead(headCx, headCy);
+                    }
+                    lastPos = { x: clientX, y: clientY };
+                };
+
+                matchstick.onmousedown = (e) => {
+                    e.preventDefault();
+                    isDragging = true;
+                    lastPos = { x: e.clientX, y: e.clientY };
+                };
+                window.onmousemove = (e) => onPointerMove(e.clientX, e.clientY);
+                window.onmouseup = () => { isDragging = false; lastPos = null; };
+
+                matchstick.ontouchstart = (e) => {
+                    e.preventDefault();
+                    isDragging = true;
+                    if (e.touches[0]) lastPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                };
+                matchstick.ontouchmove = (e) => {
+                    e.preventDefault();
+                    if (e.touches[0]) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+                };
+                matchstick.ontouchend = () => { isDragging = false; lastPos = null; };
+            });
+        }
+
+        function completeMatchStage() {
+            setVisible(document.getElementById('ttStageMatch'), false);
             revealFinalOpenedCard();
         }
 
@@ -2748,7 +3143,7 @@
             ctx.font = 'bold 15px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('✨ ขูดตรงนี้เพื่อดูความลับ ✨', w / 2, h / 2);
+            ctx.fillText('ขูดตรงนี้เพื่อดูความลับ', w / 2, h / 2);
 
             let isDrawing = false;
             let strokeCount = 0;
@@ -2801,7 +3196,7 @@
             if (shell) shell.style.background = '#020617';
 
             const data = activeViewerPayload;
-            if (data && data.c === 'lover' && data.lm === 'tiktok' && data.tt && data.tt.s) {
+            if (data && data.c === 'lover' && data.lm === 'new' && data.tt && data.tt.s) {
                 requestAnimationFrame(() => initScratchCanvas(data.tt.sf || 'gold'));
             }
 
@@ -2827,4 +3222,4 @@
         });
     </script>
 </body>
-</html>
+                                    </html>
