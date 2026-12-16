@@ -513,13 +513,93 @@
         .match-stage-arena {
             position: relative;
             width: 100%;
-            height: 330px;
-            border-radius: 18px;
-            background: radial-gradient(circle at 50% 35%, #291d18 0%, #0f0a08 100%);
+            height: 316px;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 35%, #271a14 0%, #0c0705 100%);
             border: 1px solid rgba(251, 146, 60, 0.35);
             overflow: visible;
             user-select: none;
             touch-action: none;
+            transition: height 0.35s ease;
+        }
+        .match-stage-arena.is-completed {
+            height: 210px;
+        }
+        .burn-paper-box {
+            position: relative;
+            width: 90%;
+            max-width: 360px;
+            height: 168px;
+            margin: 18px auto 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(251, 191, 36, 0.35);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .match-stage-arena.is-completed .burn-paper-box {
+            box-shadow: 0 16px 36px rgba(244, 63, 94, 0.35), 0 0 0 2px rgba(251, 113, 133, 0.65);
+        }
+        .burn-paper-secret {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 55%, #fecdd3 100%);
+            color: #881337;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 20px;
+            text-align: center;
+        }
+        .burn-paper-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: opacity 0.65s ease;
+        }
+        .matchbox-prop {
+            position: absolute;
+            left: 18px;
+            bottom: 18px;
+            width: 144px;
+            height: 82px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+            border: 1px solid #fca5a5;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 9px;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .matchbox-striker {
+            width: 100%;
+            height: 28px;
+            border-radius: 6px;
+            background: repeating-linear-gradient(45deg, #451a03, #451a03 4px, #78350f 4px, #78350f 8px);
+            border: 1px solid #fbbf24;
+            box-shadow: inset 0 0 8px rgba(251, 191, 36, 0.35);
+        }
+        .matchstick-draggable {
+            position: absolute;
+            right: 28px;
+            bottom: 22px;
+            width: 48px;
+            height: 116px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            cursor: grab;
+            touch-action: none;
+            z-index: 95;
+            transform: rotate(-16deg);
+            user-select: none;
+            transition: opacity 0.3s ease;
         }
         .burn-paper-box {
             position: relative;
@@ -1319,23 +1399,23 @@
                 <!-- Interactive Stage 4: Matchstick & Burn Paper Reveal Mini-Game -->
                 <div id="ttStageMatch" class="card-panel stack-md is-hidden" style="margin:20px 0;padding:24px 18px;text-align:center;background:linear-gradient(160deg,#1c1917 0%,#451a03 100%);border-color:rgba(251,146,60,0.45);">
                     <div>
-                        <h3 style="margin:0;font-size:19px;font-weight:700;color:#ffedd5;">จุดไม้ขีดไฟแล้วนำไปเผากระดาษ</h3>
-                        <p id="ttMatchInstruction" style="margin:4px 0 0;font-size:12px;color:#fdba74;">1. ลากก้านไม้ขีดไฟไปขีดที่แถบข้างกล่องให้ไฟติด</p>
+                        <h3 id="ttMatchHeading" style="margin:0;font-size:19px;font-weight:700;color:#ffedd5;">ความลับที่ซ่อนอยู่ในกระดาษ</h3>
+                        <p id="ttMatchInstruction" style="margin:4px 0 0;font-size:13px;color:#fdba74;">ลองลากไม้ขีดไฟขีดที่ข้างกล่องดูสิ...</p>
                     </div>
 
                     <div id="matchStageArena" class="match-stage-arena">
                         <div class="burn-paper-box" id="burnPaperBox">
-                            <div class="burn-paper-secret">
-                                <div style="font-size:11px;font-weight:700;color:#e11d48;margin-bottom:4px;">ข้อความลับหลังเผากระดาษ</div>
-                                <div id="ttMatchSecretReveal" style="font-size:16px;font-weight:700;line-height:1.45;"></div>
+                            <div id="burnPaperSecretBox" class="burn-paper-secret">
+                                <div id="ttMatchSecretTag" style="font-size:11px;font-weight:700;letter-spacing:0.4px;opacity:0.75;margin-bottom:6px;">ข้อความถึงคุณ</div>
+                                <div id="ttMatchSecretReveal" style="font-size:17px;font-weight:700;line-height:1.5;word-break:break-word;"></div>
                             </div>
                             <canvas id="burnPaperCanvas" class="burn-paper-canvas"></canvas>
                         </div>
 
                         <div class="matchbox-prop" id="matchboxProp">
-                            <div style="font-size:10px;font-weight:700;color:#fecaca;letter-spacing:0.5px;">MATCHBOX</div>
+                            <div style="font-size:10px;font-weight:700;color:#fecaca;letter-spacing:0.6px;">MATCHBOX</div>
                             <div class="matchbox-striker" id="matchboxStriker"></div>
-                            <div style="font-size:10px;color:#fde68a;font-weight:600;">ขีดไฟตรงนี้</div>
+                            <div style="font-size:10px;color:#fde68a;font-weight:600;">แถบจุดไฟ</div>
                         </div>
 
                         <div class="matchstick-draggable" id="matchstickDraggable">
@@ -1346,14 +1426,17 @@
                         </div>
                     </div>
 
-                    <div class="row-flex" style="justify-content:center;">
-                        <button type="button" id="btnAutoStrikeMatch" class="btn-base" style="background:rgba(249,115,22,0.2);color:#fed7aa;border-color:rgba(251,146,60,0.5);font-size:12px;padding:8px 14px;">
-                            🔥 ขีดไฟอัตโนมัติ
+                    <div id="matchHelperRow" class="row-flex" style="justify-content:center;gap:10px;">
+                        <button type="button" id="btnAutoStrikeMatch" class="btn-base" style="background:rgba(249,115,22,0.22);color:#fed7aa;border-color:rgba(251,146,60,0.5);font-size:12px;padding:9px 15px;border-radius:9999px;">
+                            จุดไฟให้เลย
+                        </button>
+                        <button type="button" id="btnInstantBurnMatch" class="btn-base is-hidden" style="background:rgba(244,63,94,0.24);color:#fecdd3;border-color:rgba(251,113,133,0.5);font-size:12px;padding:9px 15px;border-radius:9999px;">
+                            เผาให้เสร็จเลย
                         </button>
                     </div>
 
-                    <button type="button" id="btnFinishMatchStage" onclick="completeMatchStage()" class="btn-base btn-primary is-hidden" style="background:linear-gradient(135deg,#e11d48,#f97316);border-color:#fdba74;">
-                        เปิดอ่านการ์ดหลัก
+                    <button type="button" id="btnFinishMatchStage" onclick="completeMatchStage()" class="btn-base btn-primary is-hidden" style="border-radius:16px;padding:14px 20px;font-size:15px;">
+                        เปิดการ์ดเลย →
                     </button>
                 </div>
 
@@ -2907,33 +2990,103 @@
         }
 
         function spawnStrikeSparks(clientX, clientY) {
-            for (let i = 0; i < 9; i++) {
+            for (let i = 0; i < 8; i++) {
                 const sp = document.createElement('div');
                 sp.className = 'strike-spark';
                 sp.style.left = clientX + 'px';
                 sp.style.top = clientY + 'px';
-                sp.style.setProperty('--sx', Math.round((Math.random() - 0.5) * 84) + 'px');
-                sp.style.setProperty('--sy', Math.round(-18 - Math.random() * 64) + 'px');
+                sp.style.setProperty('--sx', Math.round((Math.random() - 0.5) * 90) + 'px');
+                sp.style.setProperty('--sy', Math.round(-22 - Math.random() * 68) + 'px');
                 document.body.appendChild(sp);
                 setTimeout(() => { if (sp.parentNode) sp.remove(); }, 460);
             }
         }
 
+        function playMatchSound(type) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!window._matchAudioCtx) {
+                    window._matchAudioCtx = new AudioCtx();
+                }
+                const ctx = window._matchAudioCtx;
+                if (ctx.state === 'suspended') ctx.resume();
+
+                const dur = type === 'ignite' ? 0.16 : 0.06;
+                const bufferSize = Math.floor(ctx.sampleRate * dur);
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+                }
+
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = type === 'ignite' ? 1800 : 2800;
+
+                const gain = ctx.createGain();
+                gain.gain.value = type === 'ignite' ? 0.14 : 0.05;
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
         function startMatchStage(tt) {
             const stage = document.getElementById('ttStageMatch');
+            const arena = document.getElementById('matchStageArena');
             const matchstick = document.getElementById('matchstickDraggable');
             const flame = document.getElementById('matchFlame');
+            const heading = document.getElementById('ttMatchHeading');
             const instruction = document.getElementById('ttMatchInstruction');
             const autoBtn = document.getElementById('btnAutoStrikeMatch');
+            const instantBurnBtn = document.getElementById('btnInstantBurnMatch');
+            const helperRow = document.getElementById('matchHelperRow');
             const finishBtn = document.getElementById('btnFinishMatchStage');
             const canvas = document.getElementById('burnPaperCanvas');
             const striker = document.getElementById('matchboxStriker');
             const matchbox = document.getElementById('matchboxProp');
+            const secretBox = document.getElementById('burnPaperSecretBox');
+            const secretTag = document.getElementById('ttMatchSecretTag');
 
-            document.getElementById('ttMatchSecretReveal').textContent = tt.mt || 'รักเธอที่สุดในโลกเลยนะ 💕 ขอบคุณที่อยู่ข้างกันเสมอ';
-            instruction.textContent = '1. ลากก้านไม้ขีดไฟไปขีดที่แถบข้างกล่องให้ไฟติด';
+            const themeKey = (activeViewerPayload && CARD_THEMES[activeViewerPayload.th]) ? activeViewerPayload.th : 'dark';
+            const themeCfg = CARD_THEMES[themeKey] || CARD_THEMES.dark;
+
+            stage.style.background = `linear-gradient(160deg, ${themeCfg.pageBg} 0%, ${themeCfg.cardBg} 100%)`;
+            stage.style.borderColor = themeCfg.cardBorder;
+            heading.style.color = themeCfg.cardText;
+            heading.textContent = 'ความลับที่ซ่อนอยู่ในกระดาษ';
+            instruction.style.color = themeCfg.accent;
+            instruction.textContent = 'ลองลากไม้ขีดไฟขีดที่ข้างกล่องดูสิ...';
+
+            if (secretBox) {
+                secretBox.style.background = themeCfg.msgBg;
+                secretBox.style.color = themeCfg.msgText;
+            }
+            if (secretTag) {
+                secretTag.style.color = themeCfg.accent;
+            }
+
+            finishBtn.style.background = themeCfg.accent;
+            finishBtn.style.color = themeCfg.accentText;
+            finishBtn.style.borderColor = themeCfg.accent;
+            finishBtn.style.boxShadow = `0 12px 26px -6px ${themeCfg.accent}88`;
+            finishBtn.textContent = 'เปิดการ์ดเลย →';
+
+            document.getElementById('ttMatchSecretReveal').textContent = tt.mt || 'รักเธอที่สุดในโลกเลยนะ ขอบคุณที่อยู่ข้างกันเสมอ';
+
+            arena.classList.remove('is-completed');
+            setVisible(matchbox, true);
+            setVisible(matchstick, true);
             setVisible(flame, false);
+            setVisible(helperRow, true);
             setVisible(autoBtn, true);
+            setVisible(instantBurnBtn, false);
             setVisible(finishBtn, false);
             setVisible(stage, true);
 
@@ -2950,16 +3103,31 @@
             let burnCompleted = false;
             let burnCheckTick = 0;
 
+            const finishBurningReveal = () => {
+                if (burnCompleted) return;
+                burnCompleted = true;
+                canvas.style.opacity = '0';
+                canvas.style.pointerEvents = 'none';
+                heading.textContent = 'เผยข้อความลับเรียบร้อยแล้ว';
+                instruction.textContent = 'กดปุ่มด้านล่างเพื่อเปิดอ่านการ์ดหลักได้เลย';
+                setVisible(matchbox, false);
+                setVisible(matchstick, false);
+                setVisible(helperRow, false);
+                arena.classList.add('is-completed');
+                setVisible(finishBtn, true);
+            };
+
             const igniteMatchstick = (sparkX, sparkY) => {
                 if (isLit) return;
                 isLit = true;
                 setVisible(flame, true);
                 setVisible(autoBtn, false);
+                setVisible(instantBurnBtn, true);
                 playMatchSound('ignite');
                 if (typeof sparkX === 'number' && typeof sparkY === 'number') {
                     spawnStrikeSparks(sparkX, sparkY);
                 }
-                instruction.textContent = '2. ไฟติดแล้ว! ลากปลายไม้ขีดไฟขึ้นไปเผากระดาษด้านบนได้เลย';
+                instruction.textContent = 'เอาเปลวไฟไปจ่อที่กระดาษเบาๆ...';
             };
 
             autoBtn.onclick = () => {
@@ -2972,11 +3140,19 @@
                 igniteMatchstick(cx, cy);
             };
 
+            instantBurnBtn.onclick = () => {
+                const pRect = canvas.getBoundingClientRect();
+                spawnStrikeSparks(pRect.left + pRect.width / 2, pRect.top + pRect.height / 2);
+                playMatchSound('ignite');
+                finishBurningReveal();
+            };
+
             requestAnimationFrame(() => {
                 canvas.style.opacity = '1';
+                canvas.style.pointerEvents = 'auto';
                 const pRect = canvas.parentElement.getBoundingClientRect();
                 const pw = Math.max(240, Math.floor(pRect.width || 300));
-                const ph = Math.max(130, Math.floor(pRect.height || 152));
+                const ph = Math.max(140, Math.floor(pRect.height || 168));
                 canvas.width = pw;
                 canvas.height = ph;
 
@@ -2988,49 +3164,49 @@
                 ctx.fillStyle = pGrad;
                 ctx.fillRect(0, 0, pw, ph);
 
-                ctx.strokeStyle = 'rgba(180, 83, 9, 0.35)';
+                ctx.strokeStyle = 'rgba(180, 83, 9, 0.32)';
                 ctx.lineWidth = 2;
-                ctx.strokeRect(8, 8, pw - 16, ph - 16);
+                ctx.strokeRect(10, 10, pw - 20, ph - 20);
 
                 ctx.fillStyle = '#78350f';
                 ctx.font = 'bold 14px sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText('🔥 นำไม้ขีดไฟที่ติดไฟแล้วมาเผากระดาษนี้ 🔥', pw / 2, ph / 2);
+                ctx.fillText('กระดาษซ่อนความลับ', pw / 2, ph / 2);
 
                 const burnAtHead = (headClientX, headClientY) => {
                     if (burnCompleted) return;
                     const cRect = canvas.getBoundingClientRect();
                     if (
-                        headClientX >= cRect.left - 24 &&
-                        headClientX <= cRect.right + 24 &&
-                        headClientY >= cRect.top - 24 &&
-                        headClientY <= cRect.bottom + 24
+                        headClientX >= cRect.left - 32 &&
+                        headClientX <= cRect.right + 32 &&
+                        headClientY >= cRect.top - 32 &&
+                        headClientY <= cRect.bottom + 32
                     ) {
                         const bx = ((headClientX - cRect.left) / cRect.width) * pw;
                         const by = ((headClientY - cRect.top) / cRect.height) * ph;
 
                         ctx.save();
                         ctx.globalCompositeOperation = 'source-atop';
-                        const emberGrad = ctx.createRadialGradient(bx, by, 18, bx, by, 38);
+                        const emberGrad = ctx.createRadialGradient(bx, by, 26, bx, by, 54);
                         emberGrad.addColorStop(0, '#451a03');
                         emberGrad.addColorStop(0.55, '#ea580c');
                         emberGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
                         ctx.fillStyle = emberGrad;
                         ctx.beginPath();
-                        ctx.arc(bx, by, 38, 0, Math.PI * 2);
+                        ctx.arc(bx, by, 54, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.restore();
 
                         ctx.save();
                         ctx.globalCompositeOperation = 'destination-out';
                         ctx.beginPath();
-                        ctx.arc(bx, by, 28, 0, Math.PI * 2);
+                        ctx.arc(bx, by, 42, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.restore();
 
                         burnCheckTick++;
-                        if (burnCheckTick % 4 === 0) {
+                        if (burnCheckTick % 3 === 0) {
                             playMatchSound('crackle');
                             spawnStrikeSparks(headClientX, headClientY);
                             const imgData = ctx.getImageData(0, 0, pw, ph).data;
@@ -3040,18 +3216,15 @@
                                 if (imgData[i] === 0) burned++;
                             }
                             const ratio = burned / (imgData.length / (4 * step));
-                            if (ratio > 0.42) {
-                                burnCompleted = true;
-                                canvas.style.opacity = '0';
-                                instruction.textContent = 'เผากระดาษสำเร็จแล้ว! อ่านข้อความลับด้านบนได้เลย';
-                                setVisible(finishBtn, true);
+                            if (ratio > 0.34) {
+                                finishBurningReveal();
                             }
                         }
                     }
                 };
 
                 const onPointerMove = (clientX, clientY) => {
-                    if (!isDragging) return;
+                    if (!isDragging || burnCompleted) return;
                     const stickW = matchstick.offsetWidth || 48;
                     const stickH = matchstick.offsetHeight || 116;
 
@@ -3073,16 +3246,16 @@
                     if (!isLit) {
                         const sRect = matchbox.getBoundingClientRect();
                         const hitBox =
-                            headCx >= sRect.left - 24 &&
-                            headCx <= sRect.right + 24 &&
-                            headCy >= sRect.top - 24 &&
-                            headCy <= sRect.bottom + 24;
+                            headCx >= sRect.left - 28 &&
+                            headCx <= sRect.right + 28 &&
+                            headCy >= sRect.top - 28 &&
+                            headCy <= sRect.bottom + 28;
 
                         if (hitBox && lastPos) {
                             const dist = Math.hypot(clientX - lastPos.x, clientY - lastPos.y);
                             strikeDistance += dist;
                             spawnStrikeSparks(headCx, headCy);
-                            if (strikeDistance > 16) {
+                            if (strikeDistance > 14) {
                                 igniteMatchstick(headCx, headCy);
                             }
                         }
