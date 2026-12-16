@@ -403,333 +403,6 @@
             gap: 10px;
         }
 
-        /* TikTok Pro Interactive Stages Styles */
-        @keyframes pin-shake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-10px); }
-            40% { transform: translateX(10px); }
-            60% { transform: translateX(-7px); }
-            80% { transform: translateX(7px); }
-        }
-        .shake-anim {
-            animation: pin-shake 0.38s ease-in-out;
-        }
-        .pin-dots-row {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin: 14px 0;
-        }
-        .pin-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 9999px;
-            border: 2px solid #fb7185;
-            background: transparent;
-            transition: all 0.15s ease;
-        }
-        .pin-dot.filled {
-            background: #fb7185;
-            transform: scale(1.15);
-            box-shadow: 0 0 10px rgba(251, 113, 133, 0.7);
-        }
-        .keypad-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 68px);
-            justify-content: center;
-            gap: 12px;
-            margin: 12px auto 4px;
-        }
-        .keypad-btn {
-            width: 68px;
-            height: 68px;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-            font-size: 22px;
-            font-weight: 600;
-            font-family: inherit;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            user-select: none;
-            transition: transform 0.1s ease, background 0.15s ease;
-        }
-        .keypad-btn:active {
-            transform: scale(0.92);
-            background: rgba(244, 63, 94, 0.45);
-        }
-        .runaway-arena {
-            position: relative;
-            min-height: 220px;
-            border-radius: 18px;
-            background: rgba(2, 6, 23, 0.45);
-            border: 1px dashed rgba(251, 113, 133, 0.35);
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            overflow: hidden;
-        }
-        .scratch-card-wrap {
-            position: relative;
-            width: 100%;
-            height: 150px;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 2px solid rgba(251, 191, 36, 0.55);
-            box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.65);
-            user-select: none;
-            touch-action: none;
-        }
-        .scratch-secret-underlay {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            text-align: center;
-            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-            color: #881337;
-        }
-        .scratch-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            cursor: pointer;
-            touch-action: none;
-            transition: opacity 0.45s ease;
-        }
-
-        /* Matchstick & Burn Paper Mini-Game Styles */
-        .match-stage-arena {
-            position: relative;
-            width: 100%;
-            height: 316px;
-            border-radius: 20px;
-            background: radial-gradient(circle at 50% 35%, #271a14 0%, #0c0705 100%);
-            border: 1px solid rgba(251, 146, 60, 0.35);
-            overflow: visible;
-            user-select: none;
-            touch-action: none;
-            transition: height 0.35s ease;
-        }
-        .match-stage-arena.is-completed {
-            height: 210px;
-        }
-        .burn-paper-box {
-            position: relative;
-            width: 90%;
-            max-width: 360px;
-            height: 168px;
-            margin: 18px auto 0;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(251, 191, 36, 0.35);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-        }
-        .match-stage-arena.is-completed .burn-paper-box {
-            box-shadow: 0 16px 36px rgba(244, 63, 94, 0.35), 0 0 0 2px rgba(251, 113, 133, 0.65);
-        }
-        .burn-paper-secret {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 55%, #fecdd3 100%);
-            color: #881337;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 18px 20px;
-            text-align: center;
-        }
-        .burn-paper-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            transition: opacity 0.65s ease;
-        }
-        .matchbox-prop {
-            position: absolute;
-            left: 18px;
-            bottom: 18px;
-            width: 144px;
-            height: 82px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
-            border: 1px solid #fca5a5;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 9px;
-            pointer-events: none;
-            transition: opacity 0.35s ease;
-        }
-        .matchbox-striker {
-            width: 100%;
-            height: 28px;
-            border-radius: 6px;
-            background: repeating-linear-gradient(45deg, #451a03, #451a03 4px, #78350f 4px, #78350f 8px);
-            border: 1px solid #fbbf24;
-            box-shadow: inset 0 0 8px rgba(251, 191, 36, 0.35);
-        }
-        .matchstick-draggable {
-            position: absolute;
-            right: 28px;
-            bottom: 22px;
-            width: 48px;
-            height: 116px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            cursor: grab;
-            touch-action: none;
-            z-index: 95;
-            transform: rotate(-16deg);
-            user-select: none;
-            transition: opacity 0.3s ease;
-        }
-        .burn-paper-box {
-            position: relative;
-            width: 88%;
-            max-width: 340px;
-            height: 152px;
-            margin: 16px auto 0;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-        }
-        .burn-paper-secret {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-            color: #881337;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-            text-align: center;
-        }
-        .burn-paper-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            transition: opacity 0.55s ease;
-        }
-        .matchbox-prop {
-            position: absolute;
-            left: 18px;
-            bottom: 18px;
-            width: 136px;
-            height: 82px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
-            border: 1px solid #fca5a5;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 9px;
-            pointer-events: none;
-        }
-        .matchbox-striker {
-            width: 100%;
-            height: 26px;
-            border-radius: 6px;
-            background: repeating-linear-gradient(45deg, #451a03, #451a03 4px, #78350f 4px, #78350f 8px);
-            border: 1px solid #fbbf24;
-            box-shadow: inset 0 0 8px rgba(251, 191, 36, 0.3);
-        }
-        .matchstick-draggable {
-            position: absolute;
-            right: 28px;
-            bottom: 22px;
-            width: 48px;
-            height: 116px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            cursor: grab;
-            touch-action: none;
-            z-index: 95;
-            transform: rotate(-16deg);
-            user-select: none;
-        }
-        .matchstick-draggable.is-floating {
-            position: fixed;
-            right: auto;
-            bottom: auto;
-            transform: rotate(-12deg) scale(1.06);
-        }
-        .matchstick-draggable:active {
-            cursor: grabbing;
-        }
-        .match-head {
-            width: 18px;
-            height: 25px;
-            border-radius: 50% 50% 42% 42%;
-            background: radial-gradient(circle at 35% 35%, #f43f5e, #881337);
-            position: relative;
-            z-index: 2;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-        }
-        .match-stick-wood {
-            width: 7px;
-            height: 86px;
-            background: linear-gradient(90deg, #d97706, #fde68a, #b45309);
-            border-radius: 0 0 4px 4px;
-            margin-top: -3px;
-        }
-        @keyframes flame-flicker {
-            0%, 100% { transform: translateX(-50%) scale(1) rotate(-3deg); }
-            33% { transform: translateX(-50%) scale(1.14, 0.94) rotate(4deg); }
-            66% { transform: translateX(-50%) scale(0.95, 1.12) rotate(-2deg); }
-        }
-        .match-flame {
-            position: absolute;
-            bottom: 12px;
-            left: 50%;
-            width: 30px;
-            height: 44px;
-            border-radius: 50% 50% 35% 35%;
-            background: radial-gradient(circle at 50% 70%, #ffffff 0%, #fef08a 35%, #f97316 72%, rgba(239, 68, 68, 0) 100%);
-            box-shadow: 0 0 24px 8px rgba(249, 115, 22, 0.8);
-            animation: flame-flicker 0.24s ease-in-out infinite;
-            pointer-events: none;
-        }
-        @keyframes spark-fly {
-            0% { opacity: 1; transform: translate(0, 0) scale(1); }
-            100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.2); }
-        }
-        .strike-spark {
-            position: fixed;
-            width: 6px;
-            height: 6px;
-            border-radius: 9999px;
-            background: #fde047;
-            box-shadow: 0 0 10px #f97316;
-            pointer-events: none;
-            z-index: 105;
-            animation: spark-fly 0.45s ease-out forwards;
-        }
-
         /* Self-Contained Layout & Form Utilities */
         .is-hidden {
             display: none !important;
@@ -996,159 +669,28 @@
 
                     <!-- Lover-only Romantic Envelope Burst & Edge Floating Effects -->
                     <div id="loverEffectSection" class="sub-box stack-md is-hidden" style="background:rgba(136,19,55,0.22);border-color:rgba(244,63,94,0.4);">
-                        <div>
-                            <div style="font-size:14px;font-weight:700;color:#fda4af;">ลูกเล่นพิเศษสำหรับส่งให้แฟน</div>
-                            <div style="font-size:11px;color:#fecdd3;opacity:0.85;margin-top:2px;">เลือกได้ว่าจะใช้แบบเก่า หรือเปิดลูกเล่นมินิเกมแบบใหม่</div>
+                        <div class="row-flex" style="justify-content:space-between;align-items:flex-start;">
+                            <div>
+                                <div style="font-size:14px;font-weight:700;color:#fda4af;">เอฟเฟกต์พิเศษเมื่อแฟนเปิดซอง</div>
+                                <div style="font-size:11px;color:#fecdd3;opacity:0.85;margin-top:2px;">ไอคอนจะพุ่งกระจายตอนเปิดซอง แล้วลอยดุ๊กดิ๊กอยู่ริมขอบจอซ้ายขวา</div>
+                            </div>
+                            <button type="button" onclick="previewLoverEffectNow()" class="btn-base shrink-0" style="background:#e11d48;color:#ffffff;border-color:#fb7185;font-size:11px;padding:7px 11px;">
+                                ลองดูเอฟเฟกต์
+                            </button>
                         </div>
-
-                        <!-- Mode Switcher: แบบเก่า (Default) vs แบบใหม่ -->
                         <div class="grid-2">
-                            <button type="button" onclick="selectLoverMode('classic')" id="lover-mode-classic" class="btn-base" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
-                                แบบเก่า
+                            <button type="button" onclick="selectLoverEffect('roses')" id="eff-roses" class="btn-base eff-btn" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
+                                🌹🌷😘🩷 กุหลาบ & จุ๊บ
                             </button>
-                            <button type="button" onclick="selectLoverMode('new')" id="lover-mode-new" class="btn-base">
-                                แบบใหม่
+                            <button type="button" onclick="selectLoverEffect('hearts')" id="eff-hearts" class="btn-base eff-btn">
+                                💖💘🥰❤️ หัวใจคลั่งรัก
                             </button>
-                        </div>
-
-                        <!-- Classic Mode Panel (Default) -->
-                        <div id="loverClassicPanel" class="stack-md">
-                            <div class="row-flex" style="justify-content:space-between;align-items:flex-start;">
-                                <div>
-                                    <div style="font-size:13px;font-weight:700;color:#fda4af;">เอฟเฟกต์เปิดซอง</div>
-                                    <div style="font-size:11px;color:#fecdd3;opacity:0.85;margin-top:2px;">ไอคอนจะพุ่งกระจายตอนเปิดซอง แล้วลอยดุ๊กดิ๊กอยู่ริมขอบจอซ้ายขวา</div>
-                                </div>
-                                <button type="button" onclick="previewLoverEffectNow()" class="btn-base shrink-0" style="background:#e11d48;color:#ffffff;border-color:#fb7185;font-size:11px;padding:7px 11px;">
-                                    ลองดูเอฟเฟกต์
-                                </button>
-                            </div>
-                            <div class="grid-2">
-                                <button type="button" onclick="selectLoverEffect('roses')" id="eff-roses" class="btn-base eff-btn" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
-                                    🌹🌷😘🩷 กุหลาบ & จุ๊บ
-                                </button>
-                                <button type="button" onclick="selectLoverEffect('hearts')" id="eff-hearts" class="btn-base eff-btn">
-                                    💖💘🥰❤️ หัวใจคลั่งรัก
-                                </button>
-                                <button type="button" onclick="selectLoverEffect('sweet')" id="eff-sweet" class="btn-base eff-btn">
-                                    🧸🎀🌸💌 ตุ๊กตา & โบว์ชมพู
-                                </button>
-                                <button type="button" onclick="selectLoverEffect('butterfly')" id="eff-butterfly" class="btn-base eff-btn">
-                                    🦋💫💜🌙 ผีเสื้อราตรี
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- New Interactive Mode Panel -->
-                        <div id="loverNewPanel" class="stack-md is-hidden">
-                            <div style="font-size:12px;color:#fecdd3;background:rgba(2,6,23,0.45);padding:10px 12px;border-radius:12px;border:1px solid rgba(251,113,133,0.28);">
-                                เปิด-ปิดด่านเล่นสนุกทีละข้อได้ตามใจชอบ แฟนจะต้องเล่นผ่านด่านที่เปิดไว้ก่อนเข้าอ่านการ์ดจริง
-                            </div>
-
-                            <!-- Stage 1: 4-Digit Passcode Lock -->
-                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
-                                <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
-                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 1: ล็อกรหัสผ่าน 4 หลัก</span>
-                                    <input type="checkbox" id="chkTtPin" checked onchange="toggleNewStageBox('ttPinBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
-                                </label>
-                                <div id="ttPinBody" class="stack-sm" style="padding-top:6px;">
-                                    <div class="grid-2">
-                                        <div>
-                                            <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">รหัสผ่านตัวเลข 4 หลัก</div>
-                                            <input type="text" id="ttPinCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" value="1402" placeholder="เช่น 1402" class="text-input" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)">
-                                        </div>
-                                        <div>
-                                            <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">คำใบ้รหัสผ่าน</div>
-                                            <input type="text" id="ttPinHint" value="วันสำคัญของเรา 4 ตัวเลข" placeholder="เช่น วันครบรอบของเรา" class="text-input">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Stage 2: Runaway "No" Button Mini-game -->
-                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
-                                <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
-                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 2: มินิเกมปุ่มหนี (กดปฏิเสธไม่ได้)</span>
-                                    <input type="checkbox" id="chkTtRunaway" checked onchange="toggleNewStageBox('ttRunawayBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
-                                </label>
-                                <div id="ttRunawayBody" class="stack-sm" style="padding-top:6px;">
-                                    <div>
-                                        <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">คำถามแกล้งแฟน</div>
-                                        <input type="text" id="ttRunQuestion" value="รักเค้ามั้ย? 🥺" placeholder="เช่น รักเค้ามั้ย? / หายงอนยัง?" class="text-input">
-                                    </div>
-                                    <div class="grid-2">
-                                        <div>
-                                            <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">ข้อความปุ่มตกลง (ขยายใหญ่ขึ้นเรื่อยๆ)</div>
-                                            <input type="text" id="ttRunYes" value="รักที่สุด ❤️" class="text-input">
-                                        </div>
-                                        <div>
-                                            <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">ข้อความปุ่มหนี</div>
-                                            <input type="text" id="ttRunNo" value="ไม่รัก 😜" class="text-input">
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">คำอ้อนเวลาแฟนพยายามกดปุ่มหนี (คั่นด้วยเครื่องหมาย , )</div>
-                                        <input type="text" id="ttRunPleas" value="แน่ใจเหรอ?, กดผิดป่าว?, อย่าใจร้ายสิ 🥺, กดปุ่มรักเถอะนะ!" class="text-input">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Stage 3: Scratch-Off Secret Card / Coupon -->
-                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
-                                <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
-                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 3: การ์ดขูดความในใจ / คูปองลับ</span>
-                                    <input type="checkbox" id="chkTtScratch" checked onchange="toggleNewStageBox('ttScratchBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
-                                </label>
-                                <div id="ttScratchBody" class="stack-sm" style="padding-top:6px;">
-                                    <div>
-                                        <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">ข้อความลับหรือคูปองที่ซ่อนอยู่ใต้แผ่นขูด</div>
-                                        <input type="text" id="ttScratchText" value="คูปองตามใจ 1 วันเต็ม 🎟️ ห้ามปฏิเสธ!" placeholder="เช่น คูปองเลี้ยงชาบู 1 มื้อ หรือความลับที่อยากบอก" class="text-input">
-                                    </div>
-                                    <div>
-                                        <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">สีฟอยล์แผ่นขูด</div>
-                                        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
-                                            <button type="button" onclick="selectScratchFoil('gold')" id="foil-gold" class="btn-base foil-btn" style="background:linear-gradient(135deg,#d97706,#fde047);color:#18181b;box-shadow:0 0 0 2px #ffffff;">ทองหรู</button>
-                                            <button type="button" onclick="selectScratchFoil('rosegold')" id="foil-rosegold" class="btn-base foil-btn" style="background:linear-gradient(135deg,#e11d48,#fda4af);color:#ffffff;">ชมพูโรสโกลด์</button>
-                                            <button type="button" onclick="selectScratchFoil('silver')" id="foil-silver" class="btn-base foil-btn" style="background:linear-gradient(135deg,#64748b,#e2e8f0);color:#0f172a;">เงินวิบวับ</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Stage 4: Matchstick & Burn Paper Reveal Mini-game -->
-                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
-                                <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
-                                    <span style="font-size:13px;font-weight:700;color:#fda4af;">ด่านที่ 4: จุดไม้ขีดไฟเผากระดาษเผยคำอวยพร</span>
-                                    <input type="checkbox" id="chkTtMatch" checked onchange="toggleNewStageBox('ttMatchBody', this.checked)" style="width:18px;height:18px;accent-color:#e11d48;">
-                                </label>
-                                <div id="ttMatchBody" class="stack-sm" style="padding-top:6px;">
-                                    <div style="font-size:11px;color:#cbd5e1;margin-bottom:2px;">ข้อความหรือคำอวยพรที่ซ่อนอยู่ใต้กระดาษ</div>
-                                    <input type="text" id="ttMatchText" value="รักเธอที่สุดในโลกเลยนะ 💕 ขอบคุณที่อยู่ข้างกันเสมอ" placeholder="พิมพ์คำอวยพรหรือความในใจเมื่อเผากระดาษเสร็จ" class="text-input">
-                                </div>
-                            </div>
-
-                            <!-- Opening Effect in New Mode -->
-                            <div class="sub-box stack-sm" style="border-color:rgba(251,113,133,0.35);">
-                                <div class="row-flex" style="justify-content:space-between;">
-                                    <span style="font-size:12px;font-weight:700;color:#fda4af;">เอฟเฟกต์พุ่งกระจายเมื่อเปิดการ์ดสำเร็จ</span>
-                                    <button type="button" onclick="previewLoverEffectNow()" class="btn-base shrink-0" style="background:#e11d48;color:#ffffff;border-color:#fb7185;font-size:11px;padding:5px 10px;">
-                                        ลองดู
-                                    </button>
-                                </div>
-                                <div class="grid-2">
-                                    <button type="button" onclick="selectLoverEffect('roses')" id="eff-tt-roses" class="btn-base eff-tt-btn" style="background:#e11d48;color:#ffffff;border-color:#fb7185;">
-                                        🌹🌷😘🩷 กุหลาบ & จุ๊บ
-                                    </button>
-                                    <button type="button" onclick="selectLoverEffect('hearts')" id="eff-tt-hearts" class="btn-base eff-tt-btn">
-                                        💖💘🥰❤️ หัวใจคลั่งรัก
-                                    </button>
-                                    <button type="button" onclick="selectLoverEffect('sweet')" id="eff-tt-sweet" class="btn-base eff-tt-btn">
-                                        🧸🎀🌸💌 ตุ๊กตา & โบว์ชมพู
-                                    </button>
-                                    <button type="button" onclick="selectLoverEffect('butterfly')" id="eff-tt-butterfly" class="btn-base eff-tt-btn">
-                                        🦋💫💜🌙 ผีเสื้อราตรี
-                                    </button>
-                                </div>
-                            </div>
+                            <button type="button" onclick="selectLoverEffect('sweet')" id="eff-sweet" class="btn-base eff-btn">
+                                🧸🎀🌸💌 ตุ๊กตา & โบว์ชมพู
+                            </button>
+                            <button type="button" onclick="selectLoverEffect('butterfly')" id="eff-butterfly" class="btn-base eff-btn">
+                                🦋💫💜🌙 ผีเสื้อราตรี
+                            </button>
                         </div>
                     </div>
 
@@ -1156,13 +698,13 @@
                     <div class="sub-box stack-sm">
                         <label class="field-label" for="inputGifUrl" style="font-size:13px;margin-bottom:2px;">วางลิงก์ GIF ตกแต่งการ์ด (ไม่บังคับ — ใช้ได้ทั้งเพื่อนและแฟน)</label>
                         <div class="row-flex">
-                            <input type="url" id="inputGifUrl" oninput="onGifInputChanged()" placeholder="วางลิงก์ไฟล์ .gif, Giphy หรือ Google Drive" class="text-input flex-1">
+                            <input type="url" id="inputGifUrl" oninput="onGifInputChanged()" placeholder="วางลิงก์ .gif, Giphy หรือ Google Drive" class="text-input flex-1">
                             <button type="button" onclick="previewCreatorGif()" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">
                                 ดูตัวอย่าง GIF
                             </button>
                         </div>
                         <div id="creatorGifPreviewBox" class="is-hidden" style="padding-top:8px;">
-                            <img id="creatorGifImg" src="" alt="ตัวอย่าง GIF" class="gif-frame" onload="document.getElementById('creatorGifStatus').textContent='โหลดภาพ GIF สำเร็จ'" onerror="document.getElementById('creatorGifStatus').textContent='โหลดภาพไม่สำเร็จ กรุณาตรวจสอบลิงก์ GIF'">
+                            <img id="creatorGifImg" src="" alt="ตัวอย่าง GIF" class="gif-frame" onload="document.getElementById('creatorGifStatus').style.color='#34d399';document.getElementById('creatorGifStatus').textContent='โหลดภาพ GIF สำเร็จ';" onerror="handleCreatorGifError(this)">
                             <p id="creatorGifStatus" style="margin:6px 0 0;font-size:11px;color:#94a3b8;text-align:center;"></p>
                         </div>
                     </div>
@@ -1180,13 +722,22 @@
 
                     <!-- MP3 Panel -->
                     <div id="panel-mp3" class="sub-box stack-md is-hidden">
-                        <div style="font-size:12px;color:#94a3b8;">1. อัปโหลดไฟล์ MP3 จากเครื่อง (สูงสุด 50MB)</div>
+                        <div style="font-size:12px;color:#94a3b8;">1. เลือกไฟล์ MP3 จากเครื่อง (ไฟล์เล็ก ≤ 32KB ฝังในลิงก์ได้ทันที)</div>
                         <input type="file" id="fileMp3" accept="audio/mp3,audio/mpeg,audio/*" onchange="handleFileSelect(this, 'audio')" class="file-input">
 
-                        <div class="divider-text">— หรือ 2. วางลิงก์ไฟล์ MP3 (GitHub / Dropbox / Google Drive / ลิงก์ตรง) —</div>
+                        <div id="largeAudioHelperBox" class="is-hidden" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);border-radius:12px;padding:12px;">
+                            <div style="font-size:12px;font-weight:700;color:#fbbf24;margin-bottom:4px;">ไฟล์เสียงในเครื่องมีขนาดใหญ่เกินขีดจำกัดลิงก์แชร์</div>
+                            <div id="largeAudioHelperDesc" style="font-size:11px;color:#fde68a;line-height:1.5;margin-bottom:8px;">ลิงก์แชร์ (#v=) รองรับไฟล์ในเครื่องไม่เกิน 32KB หากต้องการใช้เพลงเต็มจากเครื่อง ให้อัปโหลดขึ้น Google Drive (ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์") แล้วนำลิงก์มาวางด้านล่าง</div>
+                            <div class="row-flex">
+                                <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="btn-base flex-1" style="background:#1e293b;color:#f8fafc;border-color:#475569;text-decoration:none;">อัปโหลดขึ้น Google Drive</a>
+                                <button type="button" onclick="focusMediaUrlInput('audio')" class="btn-base flex-1" style="background:#4f46e5;color:#ffffff;border-color:#818cf8;">วางลิงก์ Drive ด้านล่าง</button>
+                            </div>
+                        </div>
+
+                        <div class="divider-text">— หรือ 2. วางลิงก์ไฟล์ MP3 (Google Drive / GitHub / Dropbox / ลิงก์ตรง) —</div>
                         <div class="row-flex">
-                            <input type="url" id="urlMp3" oninput="onUrlInputChanged('audio')" placeholder="https://github.com/.../song.mp3" class="text-input flex-1">
-                            <button type="button" onclick="testMediaUrl('audio')" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">ทดสอบลิงก์</button>
+                            <input type="url" id="urlMp3" oninput="onUrlInputChanged('audio')" placeholder="วางลิงก์ Google Drive หรือลิงก์ .mp3" class="text-input flex-1">
+                            <button type="button" onclick="testMediaUrl('audio')" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">ทดสอบเล่น / ตรวจสอบลิงก์</button>
                         </div>
 
                         <div id="creatorAudioTestBox" class="stack-sm is-hidden" style="padding-top:10px;border-top:1px solid #1e293b;">
@@ -1198,6 +749,10 @@
                     <!-- Voice Recording Panel -->
                     <div id="panel-record" class="sub-box stack-md is-hidden" style="text-align:center;">
                         <div id="recordTimer" style="font-size:26px;font-family:monospace;color:#fb7185;font-weight:700;">00:00</div>
+                        <div id="recordCapacityText" style="font-size:11px;color:#94a3b8;">อัดเสียงบีบอัดพิเศษสำหรับฝังในลิงก์แชร์ (สูงสุด ~18 วินาที)</div>
+                        <div style="width:100%;background:#1e293b;border-radius:9999px;height:6px;overflow:hidden;">
+                            <div id="recordCapacityBar" style="width:0%;background:#fb7185;height:6px;border-radius:9999px;transition:width 0.25s ease;"></div>
+                        </div>
                         <div style="display:flex;justify-content:center;gap:12px;">
                             <button type="button" id="btnStartRec" onclick="startRecording()" class="btn-base" style="background:#e11d48;color:#ffffff;border-color:#fb7185;padding:10px 18px;">เริ่มอัดเสียง</button>
                             <button type="button" id="btnStopRec" onclick="stopRecording()" disabled class="btn-base" style="background:#1e293b;color:#64748b;cursor:not-allowed;padding:10px 18px;">หยุดอัด</button>
@@ -1207,13 +762,22 @@
 
                     <!-- MP4 Panel -->
                     <div id="panel-mp4" class="sub-box stack-md is-hidden">
-                        <div style="font-size:12px;color:#94a3b8;">1. อัปโหลดไฟล์วิดีโอ MP4 จากเครื่อง (สูงสุด 50MB)</div>
+                        <div style="font-size:12px;color:#94a3b8;">1. เลือกไฟล์วิดีโอ MP4 จากเครื่อง (ไฟล์เล็ก ≤ 32KB ฝังในลิงก์ได้ทันที)</div>
                         <input type="file" id="fileMp4" accept="video/mp4,video/*" onchange="handleFileSelect(this, 'video')" class="file-input">
 
-                        <div class="divider-text">— หรือ 2. วางลิงก์ไฟล์ MP4 (GitHub / Dropbox / Google Drive / ลิงก์ตรง) —</div>
+                        <div id="largeVideoHelperBox" class="is-hidden" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);border-radius:12px;padding:12px;">
+                            <div style="font-size:12px;font-weight:700;color:#fbbf24;margin-bottom:4px;">ไฟล์วิดีโอในเครื่องมีขนาดใหญ่เกินขีดจำกัดลิงก์แชร์</div>
+                            <div id="largeVideoHelperDesc" style="font-size:11px;color:#fde68a;line-height:1.5;margin-bottom:8px;">ลิงก์แชร์ (#v=) รองรับไฟล์ในเครื่องไม่เกิน 32KB หากต้องการใช้วิดีโอจากเครื่อง ให้อัปโหลดขึ้น Google Drive (ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์") แล้วนำลิงก์มาวางด้านล่าง</div>
+                            <div class="row-flex">
+                                <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="btn-base flex-1" style="background:#1e293b;color:#f8fafc;border-color:#475569;text-decoration:none;">อัปโหลดขึ้น Google Drive</a>
+                                <button type="button" onclick="focusMediaUrlInput('video')" class="btn-base flex-1" style="background:#4f46e5;color:#ffffff;border-color:#818cf8;">วางลิงก์ Drive ด้านล่าง</button>
+                            </div>
+                        </div>
+
+                        <div class="divider-text">— หรือ 2. วางลิงก์ไฟล์ MP4 (Google Drive / GitHub / Dropbox / ลิงก์ตรง) —</div>
                         <div class="row-flex">
-                            <input type="url" id="urlMp4" oninput="onUrlInputChanged('video')" placeholder="https://github.com/.../video.mp4" class="text-input flex-1">
-                            <button type="button" onclick="testMediaUrl('video')" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">ทดสอบลิงก์</button>
+                            <input type="url" id="urlMp4" oninput="onUrlInputChanged('video')" placeholder="วางลิงก์ Google Drive หรือลิงก์ .mp4" class="text-input flex-1">
+                            <button type="button" onclick="testMediaUrl('video')" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">ทดสอบเล่น / ตรวจสอบลิงก์</button>
                         </div>
 
                         <div id="creatorVideoTestBox" class="stack-sm is-hidden" style="padding-top:10px;border-top:1px solid #1e293b;">
@@ -1312,7 +876,7 @@
                     </div>
 
                     <!-- Generate Share Link Button -->
-                    <button type="button" id="btnGenerate" onclick="generateShareLink()" class="btn-base btn-primary">
+                    <button type="button" id="btnGenerate" onclick="createCardLink()" class="btn-base btn-primary">
                         สร้างลิงก์ส่งให้ผู้รับ
                     </button>
                 </div>
@@ -1328,7 +892,7 @@
                     </div>
                     <div class="row-flex" style="padding-top:4px;">
                         <button type="button" onclick="previewGeneratedCard()" class="btn-base flex-1" style="background:#1e293b;color:#f8fafc;border-color:#334155;">
-                            ดูตัวอย่างหน้าผู้รับ
+                            ทดสอบเปิดการ์ด
                         </button>
                     </div>
                 </div>
@@ -1351,95 +915,6 @@
                     </button>
                 </div>
 
-                <!-- Interactive Stage 1: 4-Digit Passcode Lock -->
-                <div id="ttStagePin" class="card-panel stack-md is-hidden" style="margin:20px 0;padding:28px 20px;text-align:center;background:linear-gradient(160deg,#1e1b4b 0%,#4c0519 100%);border-color:rgba(251,113,133,0.45);">
-                    <div style="font-size:32px;">🔒</div>
-                    <div>
-                        <h3 style="margin:0;font-size:19px;font-weight:700;color:#fff1f2;">ใส่รหัสผ่าน 4 หลักเพื่อปลดล็อก</h3>
-                        <p id="ttViewerPinHint" style="margin:4px 0 0;font-size:13px;color:#fda4af;"></p>
-                    </div>
-                    <div id="ttPinDotsRow" class="pin-dots-row">
-                        <span class="pin-dot"></span>
-                        <span class="pin-dot"></span>
-                        <span class="pin-dot"></span>
-                        <span class="pin-dot"></span>
-                    </div>
-                    <div id="ttPinErrorText" style="min-height:18px;font-size:12px;color:#fbbf24;font-weight:600;"></div>
-                    <div class="keypad-grid">
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('1')">1</button>
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('2')">2</button>
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('3')">3</button>
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('4')">4</button>
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('5')">5</button>
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('6')">6</button>
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('7')">7</button>
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('8')">8</button>
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('9')">9</button>
-                        <button type="button" class="keypad-btn" style="font-size:13px;color:#fda4af;" onclick="clearPinDigits()">ล้าง</button>
-                        <button type="button" class="keypad-btn" onclick="pressPinDigit('0')">0</button>
-                        <button type="button" class="keypad-btn" style="font-size:16px;" onclick="backspacePinDigit()">⌫</button>
-                    </div>
-                </div>
-
-                <!-- Interactive Stage 2: Runaway "No" Button Mini-Game -->
-                <div id="ttStageRunaway" class="card-panel stack-md is-hidden" style="margin:20px 0;padding:28px 20px;text-align:center;background:linear-gradient(160deg,#3b0764 0%,#881337 100%);border-color:rgba(251,113,133,0.45);">
-                    <div style="font-size:36px;">🥺💖</div>
-                    <h3 id="ttViewerRunQuestion" style="margin:0;font-size:21px;font-weight:700;color:#ffffff;">รักเค้ามั้ย?</h3>
-                    <p id="ttViewerRunPlea" style="margin:0;min-height:20px;font-size:13px;color:#fde68a;font-weight:600;"></p>
-                    <div id="ttRunawayArena" class="runaway-arena">
-                        <button type="button" id="ttBtnRunYes" onclick="completeRunawayStage()" class="btn-base" style="background:linear-gradient(135deg,#e11d48,#f43f5e);color:#ffffff;border-color:#fda4af;font-size:16px;padding:13px 26px;border-radius:9999px;box-shadow:0 10px 24px -6px rgba(244,63,94,0.7);z-index:3;transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1);">
-                            รักที่สุด ❤️
-                        </button>
-                        <button type="button" id="ttBtnRunNo" onmouseover="dodgeRunawayNoBtn()" ontouchstart="dodgeRunawayNoBtn(event)" onclick="dodgeRunawayNoBtn(event)" class="btn-base" style="background:rgba(15,23,42,0.88);color:#cbd5e1;border-color:#475569;font-size:13px;padding:9px 18px;border-radius:9999px;z-index:4;">
-                            ไม่รัก 😜
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Interactive Stage 4: Matchstick & Burn Paper Reveal Mini-Game -->
-                <div id="ttStageMatch" class="card-panel stack-md is-hidden" style="margin:20px 0;padding:24px 18px;text-align:center;background:linear-gradient(160deg,#1c1917 0%,#451a03 100%);border-color:rgba(251,146,60,0.45);">
-                    <div>
-                        <h3 id="ttMatchHeading" style="margin:0;font-size:19px;font-weight:700;color:#ffedd5;">ความลับที่ซ่อนอยู่ในกระดาษ</h3>
-                        <p id="ttMatchInstruction" style="margin:4px 0 0;font-size:13px;color:#fdba74;">ลองลากไม้ขีดไฟขีดที่ข้างกล่องดูสิ...</p>
-                    </div>
-
-                    <div id="matchStageArena" class="match-stage-arena">
-                        <div class="burn-paper-box" id="burnPaperBox">
-                            <div id="burnPaperSecretBox" class="burn-paper-secret">
-                                <div id="ttMatchSecretTag" style="font-size:11px;font-weight:700;letter-spacing:0.4px;opacity:0.75;margin-bottom:6px;">ข้อความถึงคุณ</div>
-                                <div id="ttMatchSecretReveal" style="font-size:17px;font-weight:700;line-height:1.5;word-break:break-word;"></div>
-                            </div>
-                            <canvas id="burnPaperCanvas" class="burn-paper-canvas"></canvas>
-                        </div>
-
-                        <div class="matchbox-prop" id="matchboxProp">
-                            <div style="font-size:10px;font-weight:700;color:#fecaca;letter-spacing:0.6px;">MATCHBOX</div>
-                            <div class="matchbox-striker" id="matchboxStriker"></div>
-                            <div style="font-size:10px;color:#fde68a;font-weight:600;">แถบจุดไฟ</div>
-                        </div>
-
-                        <div class="matchstick-draggable" id="matchstickDraggable">
-                            <div class="match-head" id="matchHead">
-                                <div class="match-flame is-hidden" id="matchFlame"></div>
-                            </div>
-                            <div class="match-stick-wood"></div>
-                        </div>
-                    </div>
-
-                    <div id="matchHelperRow" class="row-flex" style="justify-content:center;gap:10px;">
-                        <button type="button" id="btnAutoStrikeMatch" class="btn-base" style="background:rgba(249,115,22,0.22);color:#fed7aa;border-color:rgba(251,146,60,0.5);font-size:12px;padding:9px 15px;border-radius:9999px;">
-                            จุดไฟให้เลย
-                        </button>
-                        <button type="button" id="btnInstantBurnMatch" class="btn-base is-hidden" style="background:rgba(244,63,94,0.24);color:#fecdd3;border-color:rgba(251,113,133,0.5);font-size:12px;padding:9px 15px;border-radius:9999px;">
-                            เผาให้เสร็จเลย
-                        </button>
-                    </div>
-
-                    <button type="button" id="btnFinishMatchStage" onclick="completeMatchStage()" class="btn-base btn-primary is-hidden" style="border-radius:16px;padding:14px 20px;font-size:15px;">
-                        เปิดการ์ดเลย →
-                    </button>
-                </div>
-
                 <!-- Opened Card -->
                 <div id="openedCard" class="stack-lg is-hidden" style="position:relative;overflow:hidden;border-radius:24px;padding:24px;border:1px solid #1e293b;box-shadow:0 24px 42px -16px rgba(0,0,0,0.75);">
                     <!-- Matching Theme Header Banner Strip -->
@@ -1453,21 +928,9 @@
                     <!-- Message Body (Placed right below card header, above GIF/Audio/Video) -->
                     <div id="cardMessageBox" style="position:relative;z-index:10;border-radius:16px;padding:16px;font-size:16px;line-height:1.65;white-space:pre-wrap;"></div>
 
-                    <!-- Interactive Stage 3: Scratch-Off Foil Card -->
-                    <div id="cardScratchSection" class="stack-sm is-hidden" style="position:relative;z-index:10;">
-                        <div style="font-size:12px;font-weight:700;opacity:0.85;text-align:center;">ใช้นิ้วขูดแผ่นฟอยล์ด้านล่างเพื่อเปิดดูความลับ</div>
-                        <div class="scratch-card-wrap">
-                            <div class="scratch-secret-underlay">
-                                <div style="font-size:11px;font-weight:700;color:#e11d48;margin-bottom:4px;">รางวัล / ข้อความลับสำหรับคุณ</div>
-                                <div id="cardScratchSecretText" style="font-size:17px;font-weight:700;line-height:1.45;"></div>
-                            </div>
-                            <canvas id="cardScratchCanvas" class="scratch-canvas"></canvas>
-                        </div>
-                    </div>
-
                     <!-- GIF Display -->
                     <div id="cardGifBox" class="is-hidden" style="position:relative;z-index:10;">
-                        <img id="cardGifImg" src="" alt="Card GIF" class="gif-frame" onerror="document.getElementById('cardGifBox').classList.add('is-hidden')">
+                        <img id="cardGifImg" src="" alt="Card GIF" class="gif-frame" onerror="handleViewerGifError(this)">
                     </div>
 
                     <!-- Custom Sleek Audio Player (Zero Download Option) -->
@@ -1515,8 +978,6 @@
 
     <script>
         let currentCategory = 'friend';
-        let currentLoverMode = 'classic';
-        let currentScratchFoil = 'gold';
         let currentEnvelopeTheme = 'dark';
         let currentEnvelopeIcon = 'mail';
         let currentEnvelopeDeco = 'none';
@@ -1527,21 +988,18 @@
         let currentAudioVisSpin = true;
         let currentTheme = 'dark';
         let selectedFile = null;
-        let recordedBlob = null;
+        let selectedFileDataUrl = '';
+        let selectedFileTooLarge = false;
+        let recordedDataUrl = '';
         let mediaRecorder = null;
         let recordChunks = [];
         let recordInterval = null;
         let recordSeconds = 0;
         let activeCardEffect = 'none';
-        let activeViewerPayload = null;
-        let enteredPinBuffer = '';
-        let runawayDodgeCount = 0;
         let toastTimer = null;
 
-        const CARD_THEMES = {
-            dark: {
-                name: 'Minimal Dark',
-                pageBg: '#020617',
+        const MAX_INLINE_FILE_BYTES = 32 * 1024;
+        const MAX_URL_PAYLOAD_CHARS = 45000;
                 cardBg: '#0f172a',
                 cardText: '#f1f5f9',
                 cardBorder: '#1e293b',
@@ -1791,51 +1249,17 @@
 
         function selectLoverEffect(eff) {
             currentLoverEffect = LOVER_EFFECT_SETS[eff] ? eff : 'roses';
-            document.querySelectorAll('.eff-btn, .eff-tt-btn').forEach(btn => {
+            document.querySelectorAll('.eff-btn').forEach(btn => {
                 btn.style.backgroundColor = '#020617';
                 btn.style.color = '#cbd5e1';
                 btn.style.borderColor = '#1e293b';
             });
-            ['eff-' + currentLoverEffect, 'eff-tt-' + currentLoverEffect].forEach(id => {
-                const active = document.getElementById(id);
-                if (active) {
-                    active.style.backgroundColor = '#e11d48';
-                    active.style.color = '#ffffff';
-                    active.style.borderColor = '#fb7185';
-                }
-            });
-        }
-
-        function selectLoverMode(mode) {
-            currentLoverMode = mode === 'new' ? 'new' : 'classic';
-            const classicBtn = document.getElementById('lover-mode-classic');
-            const newBtn = document.getElementById('lover-mode-new');
-            if (classicBtn) {
-                classicBtn.style.backgroundColor = currentLoverMode === 'classic' ? '#e11d48' : '#020617';
-                classicBtn.style.color = currentLoverMode === 'classic' ? '#ffffff' : '#cbd5e1';
-                classicBtn.style.borderColor = currentLoverMode === 'classic' ? '#fb7185' : '#1e293b';
+            const active = document.getElementById('eff-' + currentLoverEffect);
+            if (active) {
+                active.style.backgroundColor = '#e11d48';
+                active.style.color = '#ffffff';
+                active.style.borderColor = '#fb7185';
             }
-            if (newBtn) {
-                newBtn.style.backgroundColor = currentLoverMode === 'new' ? '#e11d48' : '#020617';
-                newBtn.style.color = currentLoverMode === 'new' ? '#ffffff' : '#cbd5e1';
-                newBtn.style.borderColor = currentLoverMode === 'new' ? '#fb7185' : '#1e293b';
-            }
-            setVisible(document.getElementById('loverClassicPanel'), currentLoverMode === 'classic');
-            setVisible(document.getElementById('loverNewPanel'), currentLoverMode === 'new');
-            selectLoverEffect(currentLoverEffect);
-        }
-
-        function toggleNewStageBox(boxId, isChecked) {
-            setVisible(document.getElementById(boxId), Boolean(isChecked));
-        }
-
-        function selectScratchFoil(foil) {
-            currentScratchFoil = ['gold', 'rosegold', 'silver'].includes(foil) ? foil : 'gold';
-            document.querySelectorAll('.foil-btn').forEach(btn => {
-                btn.style.boxShadow = 'none';
-            });
-            const active = document.getElementById('foil-' + currentScratchFoil);
-            if (active) active.style.boxShadow = '0 0 0 2px #ffffff';
         }
 
         function previewLoverEffectNow() {
@@ -1936,89 +1360,82 @@
             document.querySelectorAll('.env-icon-btn').forEach(btn => {
                 btn.style.backgroundColor = '#020617';
                 btn.style.color = '#cbd5e1';
-                btn.style.borderColor = '#1e293b';
-            });
-            const active = document.getElementById('env-icon-' + currentEnvelopeIcon);
-            if (active) {
-                active.style.backgroundColor = '#4f46e5';
-                active.style.color = '#ffffff';
-                active.style.borderColor = '#818cf8';
-            }
-            updateEnvelopePreview();
+        function extractGoogleDriveFileId(url) {
+            if (!url) return '';
+            const m1 = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (m1 && m1[1]) return m1[1];
+            const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (m2 && m2[1]) return m2[1];
+            return '';
         }
 
-        function selectEnvelopeDeco(deco) {
-            currentEnvelopeDeco = ['none', 'stars', 'hearts', 'petals', 'neon'].includes(deco) ? deco : 'none';
-            document.querySelectorAll('.env-deco-btn').forEach(btn => {
-                btn.style.backgroundColor = '#020617';
-                btn.style.color = '#cbd5e1';
-                btn.style.borderColor = '#1e293b';
-            });
-            const active = document.getElementById('env-deco-' + currentEnvelopeDeco);
-            if (active) {
-                active.style.backgroundColor = '#4f46e5';
-                active.style.color = '#ffffff';
-                active.style.borderColor = '#818cf8';
-            }
-            updateEnvelopePreview();
-        }
-
-        function selectCategory(cat) {
-            currentCategory = cat === 'lover' ? 'lover' : 'friend';
-            const friendBtn = document.getElementById('cat-friend');
-            const loverBtn = document.getElementById('cat-lover');
-
-            if (friendBtn) {
-                friendBtn.style.backgroundColor = currentCategory === 'friend' ? '#4f46e5' : '#020617';
-                friendBtn.style.color = currentCategory === 'friend' ? '#ffffff' : '#cbd5e1';
-                friendBtn.style.borderColor = currentCategory === 'friend' ? '#818cf8' : '#1e293b';
-            }
-            if (loverBtn) {
-                loverBtn.style.backgroundColor = currentCategory === 'lover' ? '#e11d48' : '#020617';
-                loverBtn.style.color = currentCategory === 'lover' ? '#ffffff' : '#cbd5e1';
-                loverBtn.style.borderColor = currentCategory === 'lover' ? '#fb7185' : '#1e293b';
-            }
-
-            const isLover = currentCategory === 'lover';
-            setVisible(document.getElementById('loverEffectSection'), isLover);
-            if (!isLover) {
-                clearFloatingDecorations();
-            } else {
-                selectLoverMode(currentLoverMode);
-                selectLoverEffect(currentLoverEffect);
-            }
-        }
-
-        function normalizeDirectMediaUrl(rawUrl) {
+        function normalizeMediaUrl(rawUrl, kind) {
             if (!rawUrl) return '';
             let url = rawUrl.trim();
-            // GitHub blob -> raw.githubusercontent.com
+            if (!url) return '';
+
+            if (url.startsWith('data:')) {
+                return url;
+            }
+
+            if (kind === 'gif') {
+                const giphyMatch = url.match(/giphy\.com\/gifs\/(?:[^\/]+-)?([a-zA-Z0-9]+)(?:\/|$|\?)/i);
+                if (giphyMatch && giphyMatch[1]) {
+                    return `https://media.giphy.com/media/${giphyMatch[1]}/giphy.gif`;
+                }
+            }
+
+            if (/drive\.google\.com|docs\.google\.com/i.test(url)) {
+                const fileId = extractGoogleDriveFileId(url);
+                if (fileId) {
+                    if (kind === 'gif') {
+                        return `https://lh3.googleusercontent.com/d/${fileId}`;
+                    }
+                    return `https://drive.google.com/uc?export=download&id=${fileId}`;
+                }
+            }
+
             if (/^https?:\/\/github\.com\/[^\/]+\/[^\/]+\/blob\//i.test(url)) {
                 url = url.replace(/^https?:\/\/github\.com\//i, 'https://raw.githubusercontent.com/').replace('/blob/', '/');
             }
-            // tmpfiles.org -> /dl/
-            url = url.replace(/^https?:\/\/(www\.)?tmpfiles\.org\/(?!dl\/)/i, 'https://tmpfiles.org/dl/');
-            // Dropbox -> raw=1
+
             if (/dropbox\.com/i.test(url)) {
-                url = url.replace(/(\?|&)dl=0/g, '$1raw=1');
-                if (!/raw=1/.test(url)) url += (url.includes('?') ? '&' : '?') + 'raw=1';
+                if (/([?&])dl=0/i.test(url)) {
+                    url = url.replace(/([?&])dl=0/gi, '$1dl=1');
+                } else if (!/([?&])dl=1/i.test(url) && !/([?&])raw=1/i.test(url)) {
+                    url += (url.includes('?') ? '&' : '?') + 'dl=1';
+                }
             }
-            // Google Drive -> direct download
-            const gdriveMatch = url.match(/drive\.google\.com\/file\/d\/([^\/]+)/i);
-            if (gdriveMatch && gdriveMatch[1]) {
-                url = `https://drive.google.com/uc?export=download&id=${gdriveMatch[1]}`;
-            }
+
             return url;
         }
 
-        function normalizeGifUrl(rawUrl) {
-            if (!rawUrl) return '';
-            let url = rawUrl.trim();
-            const giphyMatch = url.match(/giphy\.com\/gifs\/(?:[^\/]+-)?([a-zA-Z0-9]+)(?:\/|$|\?)/i);
-            if (giphyMatch && giphyMatch[1]) {
-                return `https://media.giphy.com/media/${giphyMatch[1]}/giphy.gif`;
+        function handleCreatorGifError(imgEl) {
+            if (!imgEl) return;
+            const currentSrc = imgEl.src || '';
+            const driveMatch = currentSrc.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1] && !imgEl.dataset.fallbackTried) {
+                imgEl.dataset.fallbackTried = '1';
+                imgEl.src = `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+                return;
             }
-            return normalizeDirectMediaUrl(url);
+            const statusEl = document.getElementById('creatorGifStatus');
+            if (statusEl) {
+                statusEl.style.color = '#fb7185';
+                statusEl.textContent = 'โหลดภาพไม่สำเร็จ กรุณาตรวจสอบว่าตั้งค่าแชร์ Google Drive เป็น "ทุกคนที่มีลิงก์" แล้ว';
+            }
+        }
+
+        function handleViewerGifError(imgEl) {
+            if (!imgEl) return;
+            const currentSrc = imgEl.src || '';
+            const driveMatch = currentSrc.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1] && !imgEl.dataset.fallbackTried) {
+                imgEl.dataset.fallbackTried = '1';
+                imgEl.src = `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+                return;
+            }
+            setVisible(document.getElementById('cardGifBox'), false);
         }
 
         function onGifInputChanged() {
@@ -2030,15 +1447,17 @@
 
         function previewCreatorGif() {
             const raw = document.getElementById('inputGifUrl').value;
-            const clean = normalizeGifUrl(raw);
+            const clean = normalizeMediaUrl(raw, 'gif');
             if (!clean) {
                 showToast('กรุณาวางลิงก์ GIF ก่อนกดดูตัวอย่าง');
                 return;
             }
-            document.getElementById('inputGifUrl').value = clean;
             const box = document.getElementById('creatorGifPreviewBox');
             const img = document.getElementById('creatorGifImg');
-            document.getElementById('creatorGifStatus').textContent = 'กำลังโหลดภาพ GIF...';
+            const statusEl = document.getElementById('creatorGifStatus');
+            delete img.dataset.fallbackTried;
+            statusEl.style.color = '#fbbf24';
+            statusEl.textContent = 'กำลังโหลดตรวจสอบภาพ GIF...';
             setVisible(box, true);
             img.src = clean;
         }
@@ -2046,6 +1465,10 @@
         function selectMediaType(type) {
             currentMediaType = type;
             selectedFile = null;
+            selectedFileDataUrl = '';
+            selectedFileTooLarge = false;
+            setVisible(document.getElementById('largeAudioHelperBox'), false);
+            setVisible(document.getElementById('largeVideoHelperBox'), false);
             document.querySelectorAll('.media-tab').forEach(btn => {
                 btn.style.backgroundColor = '#020617';
                 btn.style.color = '#94a3b8';
@@ -2198,44 +1621,74 @@
             body.style.color = cfg.cardText;
             if (titleBar) titleBar.textContent = cfg.name;
 
-            sampleMsg.style.backgroundColor = cfg.msgBg;
-            sampleMsg.style.color = cfg.msgText;
-            sampleMsg.style.border = cfg.msgBorder;
-            if (accentDot) accentDot.style.backgroundColor = cfg.accent;
+        function readBlobAsDataUrl(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result || ''));
+                reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์จากเครื่องได้'));
+                reader.readAsDataURL(blob);
+            });
         }
 
-        function handleFileSelect(input, kind) {
-            const file = input.files[0];
-            if (!file) return;
-            const maxBytes = 50 * 1024 * 1024;
-            if (file.size > maxBytes) {
-                showToast('ไฟล์มีขนาดใหญ่เกิน 50MB กรุณาเลือกไฟล์ที่เล็กกว่านี้');
-                input.value = '';
-                selectedFile = null;
-                return;
+        function focusMediaUrlInput(kind) {
+            const input = document.getElementById(kind === 'audio' ? 'urlMp3' : 'urlMp4');
+            if (input) {
+                input.focus();
+                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
+        }
+
+        async function handleFileSelect(input, kind) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
             selectedFile = file;
-            const localUrl = URL.createObjectURL(file);
-            if (kind === 'audio') {
-                document.getElementById('urlMp3').value = '';
-                showCreatorPreview('audio', localUrl, `ไฟล์ในเครื่อง: ${file.name}`);
-            } else if (kind === 'video') {
-                document.getElementById('urlMp4').value = '';
-                showCreatorPreview('video', localUrl, `ไฟล์ในเครื่อง: ${file.name}`);
+            selectedFileDataUrl = '';
+            selectedFileTooLarge = false;
+
+            const helperBox = document.getElementById(kind === 'audio' ? 'largeAudioHelperBox' : 'largeVideoHelperBox');
+            const helperDesc = document.getElementById(kind === 'audio' ? 'largeAudioHelperDesc' : 'largeVideoHelperDesc');
+            const urlField = document.getElementById(kind === 'audio' ? 'urlMp3' : 'urlMp4');
+            if (urlField) urlField.value = '';
+
+            const localObjectUrl = URL.createObjectURL(file);
+            showCreatorPreview(kind, localObjectUrl, `ไฟล์ในเครื่อง: ${file.name}`);
+
+            if (file.size <= MAX_INLINE_FILE_BYTES) {
+                setVisible(helperBox, false);
+                try {
+                    selectedFileDataUrl = await readBlobAsDataUrl(file);
+                    showToast('ไฟล์ขนาดเล็กพร้อมฝังลงในลิงก์แชร์ได้ทันที');
+                } catch (e) {
+                    selectedFileTooLarge = true;
+                    showToast('อ่านไฟล์ไม่สำเร็จ กรุณาลองใหม่หรือใช้ลิงก์ Google Drive');
+                }
+            } else {
+                selectedFileTooLarge = true;
+                const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+                if (helperDesc) {
+                    helperDesc.textContent = `ไฟล์ "${file.name}" มีขนาด ${sizeMb} MB (เกินขีดจำกัด 32KB ของลิงก์แชร์ #v=) คุณสามารถทดลองฟัง/ดูตัวอย่างด้านล่างได้ แต่หากต้องการส่งให้เพื่อน/แฟน ให้อัปโหลดไฟล์นี้ขึ้น Google Drive (เปิดสิทธิ์ "ทุกคนที่มีลิงก์") แล้ววางลิงก์ในช่องด้านล่างครับ`;
+                }
+                setVisible(helperBox, true);
+                showToast('ไฟล์ใหญ่เกินไปสำหรับฝังในลิงก์ กรุณาอัปโหลดขึ้น Google Drive แล้ววางลิงก์');
             }
         }
 
         function onUrlInputChanged(kind) {
             if (kind === 'audio') {
                 document.getElementById('fileMp3').value = '';
-                selectedFile = null;
+                setVisible(document.getElementById('largeAudioHelperBox'), false);
             } else {
                 document.getElementById('fileMp4').value = '';
-                selectedFile = null;
+                setVisible(document.getElementById('largeVideoHelperBox'), false);
             }
+            selectedFile = null;
+            selectedFileDataUrl = '';
+            selectedFileTooLarge = false;
         }
 
         function showCreatorPreview(kind, src, label) {
+            const isDriveLink = /drive\.google\.com/i.test(src);
             if (kind === 'audio') {
                 const box = document.getElementById('creatorAudioTestBox');
                 const status = document.getElementById('creatorAudioStatus');
@@ -2252,7 +1705,9 @@
                 };
                 player.onerror = () => {
                     status.style.color = '#fb7185';
-                    status.textContent = 'โหลดเสียงไม่สำเร็จ ลิงก์นี้เล่นไม่ได้';
+                    status.textContent = isDriveLink
+                        ? 'เล่นเสียงไม่ได้! กรุณาเข้าไปที่ Google Drive แล้วตั้งค่าแชร์ไฟล์เป็น "ทุกคนที่มีลิงก์ (Anyone with the link)"'
+                        : 'โหลดเสียงไม่สำเร็จ ลิงก์อาจถูกบล็อกหรือไม่ใช่ลิงก์ไฟล์เสียงโดยตรง';
                 };
             } else {
                 const box = document.getElementById('creatorVideoTestBox');
@@ -2270,38 +1725,81 @@
                 };
                 player.onerror = () => {
                     status.style.color = '#fb7185';
-                    status.textContent = 'โหลดวิดีโอไม่สำเร็จ ลิงก์นี้เล่นไม่ได้';
+                    status.textContent = isDriveLink
+                        ? 'เล่นวิดีโอไม่ได้! กรุณาเข้าไปที่ Google Drive แล้วตั้งค่าแชร์ไฟล์เป็น "ทุกคนที่มีลิงก์ (Anyone with the link)"'
+                        : 'โหลดวิดีโอไม่สำเร็จ ลิงก์อาจถูกบล็อกหรือไม่ใช่ลิงก์ไฟล์วิดีโอโดยตรง';
                 };
             }
         }
 
         function testMediaUrl(kind) {
             const raw = kind === 'audio' ? document.getElementById('urlMp3').value : document.getElementById('urlMp4').value;
-            const clean = normalizeDirectMediaUrl(raw);
+            const clean = normalizeMediaUrl(raw, kind);
             if (!clean) {
                 showToast('กรุณาวางลิงก์ก่อนกดทดสอบ');
                 return;
             }
-            if (kind === 'audio') document.getElementById('urlMp3').value = clean;
-            else document.getElementById('urlMp4').value = clean;
-            showCreatorPreview(kind, clean, 'ลิงก์ภายนอก');
+            const label = /drive\.google\.com/i.test(clean) ? 'ลิงก์ Google Drive' : 'ลิงก์ภายนอก';
+            showCreatorPreview(kind, clean, label);
         }
 
         async function startRecording() {
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 recordChunks = [];
-                recordedBlob = null;
-                mediaRecorder = new MediaRecorder(stream);
-                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordChunks.push(e.data); };
-                mediaRecorder.onstop = () => {
-                    recordedBlob = new Blob(recordChunks, { type: 'audio/webm' });
-                    const preview = document.getElementById('recordPreview');
-                    preview.src = URL.createObjectURL(recordedBlob);
-                    setVisible(preview, true);
-                    stream.getTracks().forEach(t => t.stop());
+                recordedDataUrl = '';
+                let accumulatedBytes = 0;
+                const maxSafeBytes = 30 * 1024;
+
+                const options = { audioBitsPerSecond: 16000 };
+                try {
+                    mediaRecorder = new MediaRecorder(stream, options);
+                } catch (e) {
+                    mediaRecorder = new MediaRecorder(stream);
+                }
+
+                const capBar = document.getElementById('recordCapacityBar');
+                const capText = document.getElementById('recordCapacityText');
+                if (capBar) capBar.style.width = '0%';
+                if (capText) capText.textContent = 'กำลังอัดเสียงบีบอัด (0% ของความจุลิงก์)...';
+
+                mediaRecorder.ondataavailable = e => {
+                    if (e.data && e.data.size > 0) {
+                        recordChunks.push(e.data);
+                        accumulatedBytes += e.data.size;
+                        const pct = Math.min(100, Math.round((accumulatedBytes / maxSafeBytes) * 100));
+                        if (capBar) capBar.style.width = pct + '%';
+                        if (capText) capText.textContent = `กำลังอัดเสียงบีบอัด (${pct}% ของความจุลิงก์)`;
+                        if (accumulatedBytes >= maxSafeBytes && mediaRecorder.state === 'recording') {
+                            showToast('อัดครบความจุสูงสุดของลิงก์แชร์แล้ว หยุดอัดอัตโนมัติ');
+                            stopRecording();
+                        }
+                    }
                 };
-                mediaRecorder.start();
+
+                mediaRecorder.onstop = async () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    const blob = new Blob(recordChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    try {
+                        const dataUrl = await readBlobAsDataUrl(blob);
+                        if (dataUrl.length > MAX_URL_PAYLOAD_CHARS) {
+                            recordedDataUrl = '';
+                            if (capText) capText.textContent = 'ไฟล์เสียงยาวเกินความจุลิงก์ กรุณาอัดให้สั้นลง';
+                            showToast('เสียงยาวเกินขนาดลิงก์แชร์ กรุณาอัดให้สั้นลงอีกนิดครับ');
+                            return;
+                        }
+                        recordedDataUrl = dataUrl;
+                        const preview = document.getElementById('recordPreview');
+                        preview.src = recordedDataUrl;
+                        setVisible(preview, true);
+                        if (capText) capText.textContent = 'พร้อมฝังเสียงลงในลิงก์แชร์แล้ว';
+                    } catch (err) {
+                        recordedDataUrl = '';
+                        showToast('ไม่สามารถแปลงไฟล์เสียงได้ กรุณาลองอัดใหม่อีกครั้ง');
+                    }
+                };
+
+                mediaRecorder.start(400);
                 recordSeconds = 0;
                 document.getElementById('recordTimer').textContent = '00:00';
                 recordInterval = setInterval(() => {
@@ -2327,11 +1825,15 @@
         function stopRecording() {
             if (mediaRecorder && mediaRecorder.state !== 'inactive') {
                 mediaRecorder.stop();
-                clearInterval(recordInterval);
-                const startBtn = document.getElementById('btnStartRec');
-                const stopBtn = document.getElementById('btnStopRec');
+            }
+            clearInterval(recordInterval);
+            const startBtn = document.getElementById('btnStartRec');
+            const stopBtn = document.getElementById('btnStopRec');
+            if (startBtn) {
                 startBtn.disabled = false;
                 startBtn.style.opacity = '1';
+            }
+            if (stopBtn) {
                 stopBtn.disabled = true;
                 stopBtn.style.backgroundColor = '#1e293b';
                 stopBtn.style.color = '#64748b';
@@ -2340,98 +1842,15 @@
             }
         }
 
-        function verifyPlayableMedia(url, kind) {
-            return new Promise((resolve) => {
-                const el = document.createElement(kind === 'video' ? 'video' : 'audio');
-                el.preload = 'metadata';
-                let done = false;
-                const finish = (ok) => {
-                    if (done) return;
-                    done = true;
-                    el.src = '';
-                    resolve(ok);
-                };
-                el.onloadedmetadata = () => finish(true);
-                el.onerror = () => finish(false);
-                setTimeout(() => finish(false), 12000);
-                el.src = url;
-            });
-        }
-
-        async function uploadFileToCloud(fileOrBlob, filename, kind) {
-            const statusBox = document.getElementById('uploadStatusBox');
-            const statusText = document.getElementById('uploadStatusText');
-            const progressBar = document.getElementById('uploadProgressBar');
-            const percentText = document.getElementById('uploadPercent');
-            setVisible(statusBox, true);
-
-            // 1. Primary: Catbox.moe
-            statusText.textContent = 'กำลังอัปโหลดไฟล์ขึ้นคลาวด์หลัก (Catbox)...';
-            progressBar.style.width = '30%';
-            percentText.textContent = '30%';
-            try {
-                const fd1 = new FormData();
-                fd1.append('reqtype', 'fileupload');
-                fd1.append('fileToUpload', fileOrBlob, filename);
-                const res1 = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: fd1 });
-                const url1 = (await res1.text()).trim();
-                if (url1.startsWith('http')) {
-                    statusText.textContent = 'กำลังตรวจสอบความพร้อมของไฟล์...';
-                    progressBar.style.width = '85%';
-                    percentText.textContent = '85%';
-                    if (await verifyPlayableMedia(url1, kind)) {
-                        progressBar.style.width = '100%';
-                        percentText.textContent = '100%';
-                        return url1;
-                    }
-                }
-            } catch (e) { console.warn('Catbox failed:', e); }
-
-            // 2. Fallback 1: Litterbox (72h)
-            statusText.textContent = 'กำลังอัปโหลดผ่านเซิร์ฟเวอร์สำรอง 1...';
-            progressBar.style.width = '55%';
-            percentText.textContent = '55%';
-            try {
-                const fd2 = new FormData();
-                fd2.append('reqtype', 'fileupload');
-                fd2.append('time', '72h');
-                fd2.append('fileToUpload', fileOrBlob, filename);
-                const res2 = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: fd2 });
-                const url2 = (await res2.text()).trim();
-                if (url2.startsWith('http') && await verifyPlayableMedia(url2, kind)) {
-                    progressBar.style.width = '100%';
-                    percentText.textContent = '100%';
-                    return url2;
-                }
-            } catch (e2) { console.warn('Litterbox failed:', e2); }
-
-            // 3. Fallback 2: Tmpfiles.org
-            statusText.textContent = 'กำลังอัปโหลดผ่านเซิร์ฟเวอร์สำรอง 2...';
-            progressBar.style.width = '75%';
-            percentText.textContent = '75%';
-            try {
-                const fd3 = new FormData();
-                fd3.append('file', fileOrBlob, filename);
-                const res3 = await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd3 });
-                const data3 = await res3.json();
-                if (data3 && data3.status === 'success' && data3.data && data3.data.url) {
-                    const url3 = normalizeDirectMediaUrl(data3.data.url);
-                    if (await verifyPlayableMedia(url3, kind)) {
-                        progressBar.style.width = '100%';
-                        percentText.textContent = '100%';
-                        return url3;
-                    }
-                }
-            } catch (e3) { console.warn('Tmpfiles failed:', e3); }
-
-            throw new Error('อัปโหลดขึ้นคลาวด์ไม่สำเร็จ แนะนำให้อัปโหลดไฟล์ขึ้น GitHub หรือ Google Drive แล้วนำลิงก์มาวางในช่องลิงก์ครับ');
-        }
-
         function encodePayload(obj) {
             const json = JSON.stringify(obj);
             const bytes = new TextEncoder().encode(json);
             let bin = '';
-            bytes.forEach(b => bin += String.fromCharCode(b));
+            const chunkSize = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                const sub = bytes.subarray(i, i + chunkSize);
+                bin += String.fromCharCode.apply(null, sub);
+            }
             return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
@@ -2450,12 +1869,12 @@
             }
         }
 
-        async function generateShareLink() {
+        async function createCardLink() {
             const btn = document.getElementById('btnGenerate');
             const title = document.getElementById('inputTitle').value.trim() || 'ข้อความถึงคุณ';
             const sender = document.getElementById('inputSender').value.trim();
             const message = document.getElementById('inputMessage').value.trim();
-            const gifUrl = normalizeGifUrl(document.getElementById('inputGifUrl').value);
+            const gifUrl = normalizeMediaUrl(document.getElementById('inputGifUrl').value, 'gif');
 
             if (!message && currentMediaType === 'none' && !gifUrl) {
                 showToast('กรุณาพิมพ์ข้อความ วางลิงก์ GIF หรือเลือกแนบไฟล์เสียง/วิดีโอก่อนสร้างลิงก์');
@@ -2463,72 +1882,44 @@
             }
 
             btn.disabled = true;
-            btn.textContent = 'กำลังตรวจสอบและสร้างลิงก์...';
+            btn.textContent = 'กำลังสร้างลิงก์...';
 
             try {
                 let finalType = currentMediaType;
                 let mediaUrl = '';
 
                 if (finalType === 'mp3') {
-                    const urlInput = normalizeDirectMediaUrl(document.getElementById('urlMp3').value);
-                    if (selectedFile) {
-                        mediaUrl = await uploadFileToCloud(selectedFile, selectedFile.name || 'audio.mp3', 'audio');
-                    } else if (urlInput) {
-                        const ok = await verifyPlayableMedia(urlInput, 'audio');
-                        if (!ok) throw new Error('ไม่สามารถเล่นไฟล์เสียงจากลิงก์นี้ได้ กรุณาตรวจสอบลิงก์ MP3 อีกครั้ง');
+                    const urlInput = normalizeMediaUrl(document.getElementById('urlMp3').value, 'audio');
+                    if (urlInput) {
                         mediaUrl = urlInput;
+                    } else if (selectedFileDataUrl) {
+                        mediaUrl = selectedFileDataUrl;
+                    } else if (selectedFileTooLarge) {
+                        throw new Error('ไฟล์เสียงในเครื่องมีขนาดใหญ่เกิน 32KB กรุณาอัปโหลดขึ้น Google Drive (ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์") แล้ววางลิงก์ในช่องด้านบนครับ');
                     } else {
-                        throw new Error('กรุณาเลือกไฟล์ MP3 หรือวางลิงก์ไฟล์เสียงก่อนสร้างลิงก์');
+                        throw new Error('กรุณาเลือกไฟล์ MP3 ขนาดเล็ก หรือวางลิงก์ Google Drive / ลิงก์ไฟล์เสียงก่อนสร้างลิงก์');
                     }
                 } else if (finalType === 'record') {
-                    if (!recordedBlob) {
-                        throw new Error('กรุณาอัดเสียงก่อนสร้างลิงก์');
+                    if (!recordedDataUrl) {
+                        throw new Error('กรุณากดเริ่มอัดเสียงและหยุดอัดให้เรียบร้อยก่อนสร้างลิงก์');
                     }
-                    mediaUrl = await uploadFileToCloud(recordedBlob, 'voice-message.webm', 'audio');
+                    mediaUrl = recordedDataUrl;
                     finalType = 'mp3';
                 } else if (finalType === 'mp4') {
-                    const urlInput = normalizeDirectMediaUrl(document.getElementById('urlMp4').value);
-                    if (selectedFile) {
-                        mediaUrl = await uploadFileToCloud(selectedFile, selectedFile.name || 'video.mp4', 'video');
-                    } else if (urlInput) {
-                        const ok = await verifyPlayableMedia(urlInput, 'video');
-                        if (!ok) throw new Error('ไม่สามารถเล่นวิดีโอจากลิงก์นี้ได้ กรุณาตรวจสอบลิงก์ MP4 อีกครั้ง');
+                    const urlInput = normalizeMediaUrl(document.getElementById('urlMp4').value, 'video');
+                    if (urlInput) {
                         mediaUrl = urlInput;
+                    } else if (selectedFileDataUrl) {
+                        mediaUrl = selectedFileDataUrl;
+                    } else if (selectedFileTooLarge) {
+                        throw new Error('ไฟล์วิดีโอในเครื่องมีขนาดใหญ่เกิน 32KB กรุณาอัปโหลดขึ้น Google Drive (ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์") แล้ววางลิงก์ในช่องด้านบนครับ');
                     } else {
-                        throw new Error('กรุณาเลือกไฟล์วิดีโอ MP4 หรือวางลิงก์วิดีโอก่อนสร้างลิงก์');
+                        throw new Error('กรุณาเลือกไฟล์วิดีโอ MP4 ขนาดเล็ก หรือวางลิงก์ Google Drive / ลิงก์วิดีโอก่อนสร้างลิงก์');
                     }
-                }
-
-                let ttConfig = null;
-                if (currentCategory === 'lover' && currentLoverMode === 'new') {
-                    const usePin = document.getElementById('chkTtPin').checked;
-                    const pinCode = (document.getElementById('ttPinCode').value || '').replace(/[^0-9]/g, '');
-                    if (usePin && pinCode.length !== 4) {
-                        throw new Error('กรุณากรอกรหัสผ่านตัวเลขให้ครบ 4 หลักสำหรับด่านล็อกรหัสผ่าน');
-                    }
-                    const useRunaway = document.getElementById('chkTtRunaway').checked;
-                    const useScratch = document.getElementById('chkTtScratch').checked;
-                    const useMatch = document.getElementById('chkTtMatch').checked;
-                    ttConfig = {
-                        p: usePin ? pinCode : '',
-                        ph: usePin ? (document.getElementById('ttPinHint').value.trim() || 'รหัสลับ 4 หลักของเรา') : '',
-                        r: useRunaway ? 1 : 0,
-                        rq: document.getElementById('ttRunQuestion').value.trim() || 'รักเค้ามั้ย? 🥺',
-                        ry: document.getElementById('ttRunYes').value.trim() || 'รักที่สุด ❤️',
-                        rn: document.getElementById('ttRunNo').value.trim() || 'ไม่รัก 😜',
-                        rp: document.getElementById('ttRunPleas').value.trim() || 'แน่ใจเหรอ?, กดผิดป่าว?, กดปุ่มรักเถอะนะ!',
-                        s: useScratch ? 1 : 0,
-                        st: document.getElementById('ttScratchText').value.trim() || 'คูปองตามใจ 1 วันเต็ม 🎟️',
-                        sf: currentScratchFoil,
-                        m: useMatch ? 1 : 0,
-                        mt: document.getElementById('ttMatchText').value.trim() || 'รักเธอที่สุดในโลกเลยนะ 💕 ขอบคุณที่อยู่ข้างกันเสมอ'
-                    };
                 }
 
                 const payload = {
                     c: currentCategory,
-                    lm: currentCategory === 'lover' ? currentLoverMode : 'classic',
-                    tt: ttConfig,
                     et: currentEnvelopeTheme,
                     ei: currentEnvelopeIcon,
                     ed: currentEnvelopeDeco,
@@ -2547,6 +1938,10 @@
                 };
 
                 const hash = encodePayload(payload);
+                if (!hash || hash.length > MAX_URL_PAYLOAD_CHARS) {
+                    throw new Error('ข้อมูลในการ์ดมีขนาดใหญ่เกินขีดจำกัดของลิงก์แชร์ แนะนำให้ใช้ลิงก์จาก Google Drive แทนการอัปโหลดไฟล์จากเครื่องครับ');
+                }
+
                 const baseUrl = window.location.origin + window.location.pathname;
                 const fullLink = `${baseUrl}#v=${hash}`;
 
@@ -2555,7 +1950,7 @@
                 setVisible(document.getElementById('uploadStatusBox'), false);
                 showToast('สร้างลิงก์สำเร็จแล้ว! กดคัดลอกเพื่อส่งให้ผู้รับได้เลย');
             } catch (err) {
-                showToast(err.message || 'เกิดข้อผิดพลาดในการสร้างลิงก์');
+                showToast(err && err.message ? err.message : 'เกิดข้อผิดพลาดในการสร้างลิงก์');
                 setVisible(document.getElementById('uploadStatusBox'), false);
             } finally {
                 btn.disabled = false;
@@ -2704,18 +2099,12 @@
                 showCreatorScreen();
                 return;
             }
-            activeViewerPayload = data;
-            enteredPinBuffer = '';
-            runawayDodgeCount = 0;
             clearFloatingDecorations();
             setVisible(document.getElementById('creatorView'), false);
             setVisible(document.getElementById('viewerView'), true);
             setVisible(document.getElementById('modeBadge'), false);
 
             setVisible(document.getElementById('envelopeCover'), true);
-            setVisible(document.getElementById('ttStagePin'), false);
-            setVisible(document.getElementById('ttStageRunaway'), false);
-            setVisible(document.getElementById('ttStageMatch'), false);
             setVisible(document.getElementById('openedCard'), false);
 
             activeCardEffect = (data.c === 'lover' && data.ef && LOVER_EFFECT_SETS[data.ef]) ? data.ef : 'none';
@@ -2755,8 +2144,9 @@
 
             const gifBox = document.getElementById('cardGifBox');
             const gifImg = document.getElementById('cardGifImg');
-            const cleanGif = normalizeGifUrl(data.g);
+            const cleanGif = normalizeMediaUrl(data.g, 'gif');
             if (cleanGif) {
+                delete gifImg.dataset.fallbackTried;
                 gifImg.src = cleanGif;
                 setVisible(gifBox, true);
             } else {
@@ -2765,32 +2155,7 @@
             }
 
             const msgBox = document.getElementById('cardMessageBox');
-            if (data.m) {
-                msgBox.textContent = data.m;
-                setVisible(msgBox, true);
-            } else {
-                setVisible(msgBox, false);
-            }
-
-            // Scratch-off Foil Card inside Opened Card (New Mode)
-            const scratchSec = document.getElementById('cardScratchSection');
-            if (data.c === 'lover' && data.lm === 'new' && data.tt && data.tt.s) {
-                document.getElementById('cardScratchSecretText').textContent = data.tt.st || 'คูปองตามใจ 1 วันเต็ม 🎟️';
-                setVisible(scratchSec, true);
-            } else {
-                setVisible(scratchSec, false);
-            }
-
-            const audioBox = document.getElementById('cardAudioBox');
-            const videoBox = document.getElementById('cardVideoBox');
-            const audioEl = document.getElementById('cardAudioPlayer');
-            const videoEl = document.getElementById('cardVideoPlayer');
-            setVisible(audioBox, false);
-            setVisible(videoBox, false);
-            setVisible(document.getElementById('audioErrorMsg'), false);
-            setVisible(document.getElementById('videoErrorMsg'), false);
-
-            const cleanUrl = normalizeDirectMediaUrl(data.mu);
+            const cleanUrl = normalizeMediaUrl(data.mu, data.mt === 'mp4' ? 'video' : 'audio');
             const visMount = document.getElementById('cardAudioVisualizerMount');
             if (data.mt === 'mp3' && cleanUrl) {
                 setVisible(audioBox, true);
@@ -2823,12 +2188,28 @@
                 audioEl.onplay = () => { setVisPlaying(true); updateCustomAudioUI(); };
                 audioEl.onpause = () => { setVisPlaying(false); updateCustomAudioUI(); };
                 audioEl.onended = () => { setVisPlaying(false); updateCustomAudioUI(); };
-                audioEl.onerror = () => setVisible(document.getElementById('audioErrorMsg'), true);
+                audioEl.onerror = () => {
+                    const errEl = document.getElementById('audioErrorMsg');
+                    if (errEl) {
+                        errEl.textContent = /drive\.google\.com/i.test(cleanUrl)
+                            ? 'ไม่สามารถเล่นเสียงได้ กรุณาตรวจสอบว่าเจ้าของไฟล์ตั้งค่าแชร์ Google Drive เป็น "ทุกคนที่มีลิงก์"'
+                            : 'ไม่สามารถโหลดไฟล์เสียงได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ';
+                        setVisible(errEl, true);
+                    }
+                };
             } else if (data.mt === 'mp4' && cleanUrl) {
                 setVisible(videoBox, true);
                 videoEl.src = cleanUrl;
                 videoEl.load();
-                videoEl.onerror = () => setVisible(document.getElementById('videoErrorMsg'), true);
+                videoEl.onerror = () => {
+                    const errEl = document.getElementById('videoErrorMsg');
+                    if (errEl) {
+                        errEl.textContent = /drive\.google\.com/i.test(cleanUrl)
+                            ? 'ไม่สามารถเล่นวิดีโอได้ กรุณาตรวจสอบว่าเจ้าของไฟล์ตั้งค่าแชร์ Google Drive เป็น "ทุกคนที่มีลิงก์"'
+                            : 'ไม่สามารถโหลดวิดีโอได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ';
+                        setVisible(errEl, true);
+                    }
+                };
             }
         }
 
@@ -2854,539 +2235,10 @@
             const coverDeco = document.getElementById('coverDecoLayer');
             if (coverDeco) coverDeco.innerHTML = '';
 
-            const data = activeViewerPayload;
-            if (data && data.c === 'lover' && data.lm === 'new' && data.tt) {
-                if (data.tt.p && data.tt.p.length === 4) {
-                    startPinStage(data.tt);
-                    return;
-                }
-                if (data.tt.r) {
-                    startRunawayStage(data.tt);
-                    return;
-                }
-                if (data.tt.m) {
-                    startMatchStage(data.tt);
-                    return;
-                }
-            }
-            revealFinalOpenedCard();
-        }
-
-        function startPinStage(tt) {
-            enteredPinBuffer = '';
-            updatePinDotsUI();
-            document.getElementById('ttPinErrorText').textContent = '';
-            document.getElementById('ttViewerPinHint').textContent = tt.ph ? `คำใบ้: ${tt.ph}` : '';
-            setVisible(document.getElementById('ttStagePin'), true);
-        }
-
-        function updatePinDotsUI() {
-            const dots = document.querySelectorAll('#ttPinDotsRow .pin-dot');
-            dots.forEach((dot, idx) => {
-                if (idx < enteredPinBuffer.length) dot.classList.add('filled');
-                else dot.classList.remove('filled');
-            });
-        }
-
-        function pressPinDigit(digit) {
-            const tt = activeViewerPayload && activeViewerPayload.tt;
-            if (!tt || !tt.p) return;
-            if (enteredPinBuffer.length >= 4) return;
-            enteredPinBuffer += String(digit);
-            updatePinDotsUI();
-            document.getElementById('ttPinErrorText').textContent = '';
-
-            if (enteredPinBuffer.length === 4) {
-                if (enteredPinBuffer === tt.p) {
-                    setTimeout(() => {
-                        setVisible(document.getElementById('ttStagePin'), false);
-                        if (tt.r) {
-                            startRunawayStage(tt);
-                        } else if (tt.m) {
-                            startMatchStage(tt);
-                        } else {
-                            revealFinalOpenedCard();
-                        }
-                    }, 220);
-                } else {
-                    const row = document.getElementById('ttPinDotsRow');
-                    row.classList.remove('shake-anim');
-                    void row.offsetWidth;
-                    row.classList.add('shake-anim');
-                    document.getElementById('ttPinErrorText').textContent = 'รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้งนะ 🥺';
-                    setTimeout(() => {
-                        enteredPinBuffer = '';
-                        updatePinDotsUI();
-                    }, 420);
-                }
-            }
-        }
-
-        function clearPinDigits() {
-            enteredPinBuffer = '';
-            updatePinDotsUI();
-            document.getElementById('ttPinErrorText').textContent = '';
-        }
-
-        function backspacePinDigit() {
-            enteredPinBuffer = enteredPinBuffer.slice(0, -1);
-            updatePinDotsUI();
-        }
-
-        function startRunawayStage(tt) {
-            runawayDodgeCount = 0;
-            document.getElementById('ttViewerRunQuestion').textContent = tt.rq || 'รักเค้ามั้ย? 🥺';
-            document.getElementById('ttViewerRunPlea').textContent = '';
-            const yesBtn = document.getElementById('ttBtnRunYes');
-            const noBtn = document.getElementById('ttBtnRunNo');
-            yesBtn.textContent = tt.ry || 'รักที่สุด ❤️';
-            yesBtn.style.transform = 'scale(1)';
-            noBtn.textContent = tt.rn || 'ไม่รัก 😜';
-            noBtn.style.position = 'relative';
-            noBtn.style.left = 'auto';
-            noBtn.style.top = 'auto';
-            setVisible(document.getElementById('ttStageRunaway'), true);
-        }
-
-        function dodgeRunawayNoBtn(ev) {
-            if (ev) ev.preventDefault();
-            const tt = activeViewerPayload && activeViewerPayload.tt;
-            const arena = document.getElementById('ttRunawayArena');
-            const noBtn = document.getElementById('ttBtnRunNo');
-            const yesBtn = document.getElementById('ttBtnRunYes');
-            const pleaEl = document.getElementById('ttViewerRunPlea');
-            if (!arena || !noBtn || !yesBtn) return;
-
-            runawayDodgeCount++;
-            const pleas = (tt && tt.rp ? tt.rp : 'แน่ใจเหรอ?, กดผิดป่าว?, กดปุ่มรักเถอะนะ!').split(',').map(s => s.trim()).filter(Boolean);
-            if (pleas.length && pleaEl) {
-                pleaEl.textContent = pleas[(runawayDodgeCount - 1) % pleas.length];
-            }
-
-            const arenaRect = arena.getBoundingClientRect();
-            const btnW = noBtn.offsetWidth || 90;
-            const btnH = noBtn.offsetHeight || 38;
-            const maxX = Math.max(12, arenaRect.width - btnW - 14);
-            const maxY = Math.max(12, arenaRect.height - btnH - 14);
-            const randX = Math.floor(10 + Math.random() * (maxX - 10));
-            const randY = Math.floor(10 + Math.random() * (maxY - 10));
-
-            noBtn.style.position = 'absolute';
-            noBtn.style.left = randX + 'px';
-            noBtn.style.top = randY + 'px';
-
-            const growScale = Math.min(2.15, 1 + runawayDodgeCount * 0.16);
-            yesBtn.style.transform = `scale(${growScale.toFixed(2)})`;
-        }
-
-        function completeRunawayStage() {
-            setVisible(document.getElementById('ttStageRunaway'), false);
-            const tt = activeViewerPayload && activeViewerPayload.tt;
-            if (tt && tt.m) {
-                startMatchStage(tt);
-                return;
-            }
-            revealFinalOpenedCard();
-        }
-
-        function spawnStrikeSparks(clientX, clientY) {
-            for (let i = 0; i < 8; i++) {
-                const sp = document.createElement('div');
-                sp.className = 'strike-spark';
-                sp.style.left = clientX + 'px';
-                sp.style.top = clientY + 'px';
-                sp.style.setProperty('--sx', Math.round((Math.random() - 0.5) * 90) + 'px');
-                sp.style.setProperty('--sy', Math.round(-22 - Math.random() * 68) + 'px');
-                document.body.appendChild(sp);
-                setTimeout(() => { if (sp.parentNode) sp.remove(); }, 460);
-            }
-        }
-
-        function playMatchSound(type) {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                if (!window._matchAudioCtx) {
-                    window._matchAudioCtx = new AudioCtx();
-                }
-                const ctx = window._matchAudioCtx;
-                if (ctx.state === 'suspended') ctx.resume();
-
-                const dur = type === 'ignite' ? 0.16 : 0.06;
-                const bufferSize = Math.floor(ctx.sampleRate * dur);
-                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
-                }
-
-                const noise = ctx.createBufferSource();
-                noise.buffer = buffer;
-
-                const filter = ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.value = type === 'ignite' ? 1800 : 2800;
-
-                const gain = ctx.createGain();
-                gain.gain.value = type === 'ignite' ? 0.14 : 0.05;
-
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(ctx.destination);
-                noise.start();
-            } catch (e) {}
-        }
-
-        function startMatchStage(tt) {
-            const stage = document.getElementById('ttStageMatch');
-            const arena = document.getElementById('matchStageArena');
-            const matchstick = document.getElementById('matchstickDraggable');
-            const flame = document.getElementById('matchFlame');
-            const heading = document.getElementById('ttMatchHeading');
-            const instruction = document.getElementById('ttMatchInstruction');
-            const autoBtn = document.getElementById('btnAutoStrikeMatch');
-            const instantBurnBtn = document.getElementById('btnInstantBurnMatch');
-            const helperRow = document.getElementById('matchHelperRow');
-            const finishBtn = document.getElementById('btnFinishMatchStage');
-            const canvas = document.getElementById('burnPaperCanvas');
-            const striker = document.getElementById('matchboxStriker');
-            const matchbox = document.getElementById('matchboxProp');
-            const secretBox = document.getElementById('burnPaperSecretBox');
-            const secretTag = document.getElementById('ttMatchSecretTag');
-
-            const themeKey = (activeViewerPayload && CARD_THEMES[activeViewerPayload.th]) ? activeViewerPayload.th : 'dark';
-            const themeCfg = CARD_THEMES[themeKey] || CARD_THEMES.dark;
-
-            stage.style.background = `linear-gradient(160deg, ${themeCfg.pageBg} 0%, ${themeCfg.cardBg} 100%)`;
-            stage.style.borderColor = themeCfg.cardBorder;
-            heading.style.color = themeCfg.cardText;
-            heading.textContent = 'ความลับที่ซ่อนอยู่ในกระดาษ';
-            instruction.style.color = themeCfg.accent;
-            instruction.textContent = 'ลองลากไม้ขีดไฟขีดที่ข้างกล่องดูสิ...';
-
-            if (secretBox) {
-                secretBox.style.background = themeCfg.msgBg;
-                secretBox.style.color = themeCfg.msgText;
-            }
-            if (secretTag) {
-                secretTag.style.color = themeCfg.accent;
-            }
-
-            finishBtn.style.background = themeCfg.accent;
-            finishBtn.style.color = themeCfg.accentText;
-            finishBtn.style.borderColor = themeCfg.accent;
-            finishBtn.style.boxShadow = `0 12px 26px -6px ${themeCfg.accent}88`;
-            finishBtn.textContent = 'เปิดการ์ดเลย →';
-
-            document.getElementById('ttMatchSecretReveal').textContent = tt.mt || 'รักเธอที่สุดในโลกเลยนะ ขอบคุณที่อยู่ข้างกันเสมอ';
-
-            arena.classList.remove('is-completed');
-            setVisible(matchbox, true);
-            setVisible(matchstick, true);
-            setVisible(flame, false);
-            setVisible(helperRow, true);
-            setVisible(autoBtn, true);
-            setVisible(instantBurnBtn, false);
-            setVisible(finishBtn, false);
-            setVisible(stage, true);
-
-            matchstick.classList.remove('is-floating');
-            matchstick.style.left = '';
-            matchstick.style.top = '';
-            matchstick.style.right = '28px';
-            matchstick.style.bottom = '22px';
-
-            let isLit = false;
-            let isDragging = false;
-            let strikeDistance = 0;
-            let lastPos = null;
-            let burnCompleted = false;
-            let burnCheckTick = 0;
-
-            const finishBurningReveal = () => {
-                if (burnCompleted) return;
-                burnCompleted = true;
-                canvas.style.opacity = '0';
-                canvas.style.pointerEvents = 'none';
-                heading.textContent = 'เผยข้อความลับเรียบร้อยแล้ว';
-                instruction.textContent = 'กดปุ่มด้านล่างเพื่อเปิดอ่านการ์ดหลักได้เลย';
-                setVisible(matchbox, false);
-                setVisible(matchstick, false);
-                setVisible(helperRow, false);
-                arena.classList.add('is-completed');
-                setVisible(finishBtn, true);
-            };
-
-            const igniteMatchstick = (sparkX, sparkY) => {
-                if (isLit) return;
-                isLit = true;
-                setVisible(flame, true);
-                setVisible(autoBtn, false);
-                setVisible(instantBurnBtn, true);
-                playMatchSound('ignite');
-                if (typeof sparkX === 'number' && typeof sparkY === 'number') {
-                    spawnStrikeSparks(sparkX, sparkY);
-                }
-                instruction.textContent = 'เอาเปลวไฟไปจ่อที่กระดาษเบาๆ...';
-            };
-
-            autoBtn.onclick = () => {
-                const sRect = striker.getBoundingClientRect();
-                const cx = sRect.left + sRect.width / 2;
-                const cy = sRect.top + sRect.height / 2;
-                matchstick.classList.add('is-floating');
-                matchstick.style.left = (cx - 24) + 'px';
-                matchstick.style.top = (cy - 12) + 'px';
-                igniteMatchstick(cx, cy);
-            };
-
-            instantBurnBtn.onclick = () => {
-                const pRect = canvas.getBoundingClientRect();
-                spawnStrikeSparks(pRect.left + pRect.width / 2, pRect.top + pRect.height / 2);
-                playMatchSound('ignite');
-                finishBurningReveal();
-            };
-
-            requestAnimationFrame(() => {
-                canvas.style.opacity = '1';
-                canvas.style.pointerEvents = 'auto';
-                const pRect = canvas.parentElement.getBoundingClientRect();
-                const pw = Math.max(240, Math.floor(pRect.width || 300));
-                const ph = Math.max(140, Math.floor(pRect.height || 168));
-                canvas.width = pw;
-                canvas.height = ph;
-
-                const ctx = canvas.getContext('2d');
-                const pGrad = ctx.createLinearGradient(0, 0, pw, ph);
-                pGrad.addColorStop(0, '#fef3c7');
-                pGrad.addColorStop(0.5, '#fde68a');
-                pGrad.addColorStop(1, '#fcd34d');
-                ctx.fillStyle = pGrad;
-                ctx.fillRect(0, 0, pw, ph);
-
-                ctx.strokeStyle = 'rgba(180, 83, 9, 0.32)';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(10, 10, pw - 20, ph - 20);
-
-                ctx.fillStyle = '#78350f';
-                ctx.font = 'bold 14px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('กระดาษซ่อนความลับ', pw / 2, ph / 2);
-
-                const burnAtHead = (headClientX, headClientY) => {
-                    if (burnCompleted) return;
-                    const cRect = canvas.getBoundingClientRect();
-                    if (
-                        headClientX >= cRect.left - 32 &&
-                        headClientX <= cRect.right + 32 &&
-                        headClientY >= cRect.top - 32 &&
-                        headClientY <= cRect.bottom + 32
-                    ) {
-                        const bx = ((headClientX - cRect.left) / cRect.width) * pw;
-                        const by = ((headClientY - cRect.top) / cRect.height) * ph;
-
-                        ctx.save();
-                        ctx.globalCompositeOperation = 'source-atop';
-                        const emberGrad = ctx.createRadialGradient(bx, by, 26, bx, by, 54);
-                        emberGrad.addColorStop(0, '#451a03');
-                        emberGrad.addColorStop(0.55, '#ea580c');
-                        emberGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
-                        ctx.fillStyle = emberGrad;
-                        ctx.beginPath();
-                        ctx.arc(bx, by, 54, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.restore();
-
-                        ctx.save();
-                        ctx.globalCompositeOperation = 'destination-out';
-                        ctx.beginPath();
-                        ctx.arc(bx, by, 42, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.restore();
-
-                        burnCheckTick++;
-                        if (burnCheckTick % 3 === 0) {
-                            playMatchSound('crackle');
-                            spawnStrikeSparks(headClientX, headClientY);
-                            const imgData = ctx.getImageData(0, 0, pw, ph).data;
-                            let burned = 0;
-                            const step = 16;
-                            for (let i = 3; i < imgData.length; i += 4 * step) {
-                                if (imgData[i] === 0) burned++;
-                            }
-                            const ratio = burned / (imgData.length / (4 * step));
-                            if (ratio > 0.34) {
-                                finishBurningReveal();
-                            }
-                        }
-                    }
-                };
-
-                const onPointerMove = (clientX, clientY) => {
-                    if (!isDragging || burnCompleted) return;
-                    const stickW = matchstick.offsetWidth || 48;
-                    const stickH = matchstick.offsetHeight || 116;
-
-                    matchstick.classList.add('is-floating');
-                    let nx = clientX - stickW / 2;
-                    let ny = clientY - stickH * 0.45;
-                    nx = Math.max(4, Math.min(window.innerWidth - stickW - 4, nx));
-                    ny = Math.max(4, Math.min(window.innerHeight - stickH - 4, ny));
-
-                    matchstick.style.right = 'auto';
-                    matchstick.style.bottom = 'auto';
-                    matchstick.style.left = nx + 'px';
-                    matchstick.style.top = ny + 'px';
-
-                    const headRect = document.getElementById('matchHead').getBoundingClientRect();
-                    const headCx = headRect.left + headRect.width / 2;
-                    const headCy = headRect.top + headRect.height / 2;
-
-                    if (!isLit) {
-                        const sRect = matchbox.getBoundingClientRect();
-                        const hitBox =
-                            headCx >= sRect.left - 28 &&
-                            headCx <= sRect.right + 28 &&
-                            headCy >= sRect.top - 28 &&
-                            headCy <= sRect.bottom + 28;
-
-                        if (hitBox && lastPos) {
-                            const dist = Math.hypot(clientX - lastPos.x, clientY - lastPos.y);
-                            strikeDistance += dist;
-                            spawnStrikeSparks(headCx, headCy);
-                            if (strikeDistance > 14) {
-                                igniteMatchstick(headCx, headCy);
-                            }
-                        }
-                    } else {
-                        burnAtHead(headCx, headCy);
-                    }
-                    lastPos = { x: clientX, y: clientY };
-                };
-
-                const stopDrag = () => {
-                    isDragging = false;
-                    lastPos = null;
-                };
-
-                matchstick.onpointerdown = (e) => {
-                    e.preventDefault();
-                    isDragging = true;
-                    lastPos = { x: e.clientX, y: e.clientY };
-                    if (matchstick.setPointerCapture) {
-                        try { matchstick.setPointerCapture(e.pointerId); } catch (err) {}
-                    }
-                    onPointerMove(e.clientX, e.clientY);
-                };
-                matchstick.onpointermove = (e) => {
-                    if (isDragging) {
-                        e.preventDefault();
-                        onPointerMove(e.clientX, e.clientY);
-                    }
-                };
-                matchstick.onpointerup = stopDrag;
-                matchstick.onpointercancel = stopDrag;
-            });
-        }
-
-        function completeMatchStage() {
-            const matchstick = document.getElementById('matchstickDraggable');
-            if (matchstick) matchstick.classList.remove('is-floating');
-            setVisible(document.getElementById('ttStageMatch'), false);
-            revealFinalOpenedCard();
-        }
-
-        function initScratchCanvas(foilType) {
-            const canvas = document.getElementById('cardScratchCanvas');
-            if (!canvas) return;
-            canvas.style.opacity = '1';
-            canvas.style.pointerEvents = 'auto';
-
-            const rect = canvas.parentElement.getBoundingClientRect();
-            const w = Math.max(240, Math.floor(rect.width || 300));
-            const h = Math.max(130, Math.floor(rect.height || 150));
-            canvas.width = w;
-            canvas.height = h;
-
-            const ctx = canvas.getContext('2d');
-            const grad = ctx.createLinearGradient(0, 0, w, h);
-            if (foilType === 'rosegold') {
-                grad.addColorStop(0, '#be123c');
-                grad.addColorStop(0.5, '#fb7185');
-                grad.addColorStop(1, '#fda4af');
-            } else if (foilType === 'silver') {
-                grad.addColorStop(0, '#475569');
-                grad.addColorStop(0.5, '#cbd5e1');
-                grad.addColorStop(1, '#94a3b8');
-            } else {
-                grad.addColorStop(0, '#b45309');
-                grad.addColorStop(0.5, '#fbbf24');
-                grad.addColorStop(1, '#fef08a');
-            }
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.fillStyle = foilType === 'rosegold' ? '#ffffff' : '#1e293b';
-            ctx.font = 'bold 15px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('ขูดตรงนี้เพื่อดูความลับ', w / 2, h / 2);
-
-            let isDrawing = false;
-            let strokeCount = 0;
-
-            const scratchAt = (clientX, clientY) => {
-                const bounds = canvas.getBoundingClientRect();
-                const x = ((clientX - bounds.left) / bounds.width) * w;
-                const y = ((clientY - bounds.top) / bounds.height) * h;
-                ctx.globalCompositeOperation = 'destination-out';
-                ctx.beginPath();
-                ctx.arc(x, y, 22, 0, Math.PI * 2);
-                ctx.fill();
-                strokeCount++;
-
-                if (strokeCount % 12 === 0) {
-                    const imgData = ctx.getImageData(0, 0, w, h).data;
-                    let cleared = 0;
-                    const step = 16;
-                    for (let i = 3; i < imgData.length; i += 4 * step) {
-                        if (imgData[i] === 0) cleared++;
-                    }
-                    const ratio = cleared / (imgData.length / (4 * step));
-                    if (ratio > 0.45) {
-                        canvas.style.opacity = '0';
-                        canvas.style.pointerEvents = 'none';
-                    }
-                }
-            };
-
-            canvas.onmousedown = (e) => { isDrawing = true; scratchAt(e.clientX, e.clientY); };
-            canvas.onmousemove = (e) => { if (isDrawing) scratchAt(e.clientX, e.clientY); };
-            window.addEventListener('mouseup', () => { isDrawing = false; });
-
-            canvas.ontouchstart = (e) => {
-                e.preventDefault();
-                isDrawing = true;
-                if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
-            };
-            canvas.ontouchmove = (e) => {
-                e.preventDefault();
-                if (isDrawing && e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
-            };
-            canvas.ontouchend = () => { isDrawing = false; };
-        }
-
-        function revealFinalOpenedCard() {
             setVisible(document.getElementById('openedCard'), true);
             document.body.style.backgroundColor = '#020617';
             const shell = document.getElementById('appShell');
             if (shell) shell.style.background = '#020617';
-
-            const data = activeViewerPayload;
-            if (data && data.c === 'lover' && data.lm === 'new' && data.tt && data.tt.s) {
-                requestAnimationFrame(() => initScratchCanvas(data.tt.sf || 'gold'));
-            }
 
             if (activeCardEffect && activeCardEffect !== 'none') {
                 triggerLoverEffect(activeCardEffect);
