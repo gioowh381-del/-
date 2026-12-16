@@ -513,20 +513,20 @@
         .match-stage-arena {
             position: relative;
             width: 100%;
-            height: 310px;
+            height: 330px;
             border-radius: 18px;
             background: radial-gradient(circle at 50% 35%, #291d18 0%, #0f0a08 100%);
             border: 1px solid rgba(251, 146, 60, 0.35);
-            overflow: hidden;
+            overflow: visible;
             user-select: none;
             touch-action: none;
         }
         .burn-paper-box {
             position: relative;
-            width: 86%;
+            width: 88%;
             max-width: 340px;
-            height: 148px;
-            margin: 18px auto 0;
+            height: 152px;
+            margin: 16px auto 0;
             border-radius: 14px;
             overflow: hidden;
             box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
@@ -554,74 +554,83 @@
         }
         .matchbox-prop {
             position: absolute;
-            left: 22px;
-            bottom: 24px;
-            width: 112px;
-            height: 66px;
-            border-radius: 10px;
+            left: 18px;
+            bottom: 18px;
+            width: 136px;
+            height: 82px;
+            border-radius: 12px;
             background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
             border: 1px solid #fca5a5;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 8px;
+            padding: 9px;
             pointer-events: none;
         }
         .matchbox-striker {
             width: 100%;
-            height: 16px;
-            border-radius: 4px;
+            height: 26px;
+            border-radius: 6px;
             background: repeating-linear-gradient(45deg, #451a03, #451a03 4px, #78350f 4px, #78350f 8px);
-            border: 1px solid #d97706;
+            border: 1px solid #fbbf24;
+            box-shadow: inset 0 0 8px rgba(251, 191, 36, 0.3);
         }
         .matchstick-draggable {
             position: absolute;
-            right: 36px;
-            bottom: 26px;
-            width: 34px;
-            height: 108px;
+            right: 28px;
+            bottom: 22px;
+            width: 48px;
+            height: 116px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: flex-start;
             cursor: grab;
             touch-action: none;
-            z-index: 15;
-            transform: rotate(-18deg);
+            z-index: 95;
+            transform: rotate(-16deg);
+            user-select: none;
+        }
+        .matchstick-draggable.is-floating {
+            position: fixed;
+            right: auto;
+            bottom: auto;
+            transform: rotate(-12deg) scale(1.06);
         }
         .matchstick-draggable:active {
             cursor: grabbing;
         }
         .match-head {
-            width: 15px;
-            height: 22px;
+            width: 18px;
+            height: 25px;
             border-radius: 50% 50% 42% 42%;
             background: radial-gradient(circle at 35% 35%, #f43f5e, #881337);
             position: relative;
             z-index: 2;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
         }
         .match-stick-wood {
-            width: 6px;
-            height: 82px;
+            width: 7px;
+            height: 86px;
             background: linear-gradient(90deg, #d97706, #fde68a, #b45309);
             border-radius: 0 0 4px 4px;
             margin-top: -3px;
         }
         @keyframes flame-flicker {
             0%, 100% { transform: translateX(-50%) scale(1) rotate(-3deg); }
-            33% { transform: translateX(-50%) scale(1.12, 0.94) rotate(4deg); }
-            66% { transform: translateX(-50%) scale(0.95, 1.1) rotate(-2deg); }
+            33% { transform: translateX(-50%) scale(1.14, 0.94) rotate(4deg); }
+            66% { transform: translateX(-50%) scale(0.95, 1.12) rotate(-2deg); }
         }
         .match-flame {
             position: absolute;
-            bottom: 10px;
+            bottom: 12px;
             left: 50%;
-            width: 26px;
-            height: 38px;
+            width: 30px;
+            height: 44px;
             border-radius: 50% 50% 35% 35%;
             background: radial-gradient(circle at 50% 70%, #ffffff 0%, #fef08a 35%, #f97316 72%, rgba(239, 68, 68, 0) 100%);
-            box-shadow: 0 0 22px 6px rgba(249, 115, 22, 0.75);
+            box-shadow: 0 0 24px 8px rgba(249, 115, 22, 0.8);
             animation: flame-flicker 0.24s ease-in-out infinite;
             pointer-events: none;
         }
@@ -630,14 +639,14 @@
             100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.2); }
         }
         .strike-spark {
-            position: absolute;
-            width: 5px;
-            height: 5px;
+            position: fixed;
+            width: 6px;
+            height: 6px;
             border-radius: 9999px;
             background: #fde047;
-            box-shadow: 0 0 8px #f97316;
+            box-shadow: 0 0 10px #f97316;
             pointer-events: none;
-            z-index: 20;
+            z-index: 105;
             animation: spark-fly 0.45s ease-out forwards;
         }
 
@@ -1326,7 +1335,7 @@
                         <div class="matchbox-prop" id="matchboxProp">
                             <div style="font-size:10px;font-weight:700;color:#fecaca;letter-spacing:0.5px;">MATCHBOX</div>
                             <div class="matchbox-striker" id="matchboxStriker"></div>
-                            <div style="font-size:9px;color:#fda4af;">ขีดตรงนี้</div>
+                            <div style="font-size:10px;color:#fde68a;font-weight:600;">ขีดไฟตรงนี้</div>
                         </div>
 
                         <div class="matchstick-draggable" id="matchstickDraggable">
@@ -1335,6 +1344,12 @@
                             </div>
                             <div class="match-stick-wood"></div>
                         </div>
+                    </div>
+
+                    <div class="row-flex" style="justify-content:center;">
+                        <button type="button" id="btnAutoStrikeMatch" class="btn-base" style="background:rgba(249,115,22,0.2);color:#fed7aa;border-color:rgba(251,146,60,0.5);font-size:12px;padding:8px 14px;">
+                            🔥 ขีดไฟอัตโนมัติ
+                        </button>
                     </div>
 
                     <button type="button" id="btnFinishMatchStage" onclick="completeMatchStage()" class="btn-base btn-primary is-hidden" style="background:linear-gradient(135deg,#e11d48,#f97316);border-color:#fdba74;">
@@ -2891,65 +2906,42 @@
             revealFinalOpenedCard();
         }
 
-        function playMatchSound(type) {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
-                const bufferSize = ctx.sampleRate * (type === 'ignite' ? 0.28 : 0.12);
-                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
-                }
-                const noise = ctx.createBufferSource();
-                noise.buffer = buffer;
-                const filter = ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.value = type === 'ignite' ? 1400 : 2600;
-                const gain = ctx.createGain();
-                gain.gain.value = type === 'ignite' ? 0.25 : 0.12;
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(ctx.destination);
-                noise.start();
-            } catch (e) {}
-        }
-
-        function spawnStrikeSparks(arena, x, y) {
-            for (let i = 0; i < 8; i++) {
+        function spawnStrikeSparks(clientX, clientY) {
+            for (let i = 0; i < 9; i++) {
                 const sp = document.createElement('div');
                 sp.className = 'strike-spark';
-                sp.style.left = x + 'px';
-                sp.style.top = y + 'px';
-                sp.style.setProperty('--sx', Math.round((Math.random() - 0.5) * 70) + 'px');
-                sp.style.setProperty('--sy', Math.round(-15 - Math.random() * 55) + 'px');
-                arena.appendChild(sp);
+                sp.style.left = clientX + 'px';
+                sp.style.top = clientY + 'px';
+                sp.style.setProperty('--sx', Math.round((Math.random() - 0.5) * 84) + 'px');
+                sp.style.setProperty('--sy', Math.round(-18 - Math.random() * 64) + 'px');
+                document.body.appendChild(sp);
                 setTimeout(() => { if (sp.parentNode) sp.remove(); }, 460);
             }
         }
 
         function startMatchStage(tt) {
             const stage = document.getElementById('ttStageMatch');
-            const arena = document.getElementById('matchStageArena');
             const matchstick = document.getElementById('matchstickDraggable');
             const flame = document.getElementById('matchFlame');
             const instruction = document.getElementById('ttMatchInstruction');
+            const autoBtn = document.getElementById('btnAutoStrikeMatch');
             const finishBtn = document.getElementById('btnFinishMatchStage');
             const canvas = document.getElementById('burnPaperCanvas');
             const striker = document.getElementById('matchboxStriker');
+            const matchbox = document.getElementById('matchboxProp');
 
             document.getElementById('ttMatchSecretReveal').textContent = tt.mt || 'รักเธอที่สุดในโลกเลยนะ 💕 ขอบคุณที่อยู่ข้างกันเสมอ';
             instruction.textContent = '1. ลากก้านไม้ขีดไฟไปขีดที่แถบข้างกล่องให้ไฟติด';
             setVisible(flame, false);
+            setVisible(autoBtn, true);
             setVisible(finishBtn, false);
             setVisible(stage, true);
 
-            // Reset matchstick default position
+            matchstick.classList.remove('is-floating');
             matchstick.style.left = '';
             matchstick.style.top = '';
-            matchstick.style.right = '36px';
-            matchstick.style.bottom = '26px';
+            matchstick.style.right = '28px';
+            matchstick.style.bottom = '22px';
 
             let isLit = false;
             let isDragging = false;
@@ -2958,12 +2950,33 @@
             let burnCompleted = false;
             let burnCheckTick = 0;
 
-            // Setup parchment paper canvas
+            const igniteMatchstick = (sparkX, sparkY) => {
+                if (isLit) return;
+                isLit = true;
+                setVisible(flame, true);
+                setVisible(autoBtn, false);
+                playMatchSound('ignite');
+                if (typeof sparkX === 'number' && typeof sparkY === 'number') {
+                    spawnStrikeSparks(sparkX, sparkY);
+                }
+                instruction.textContent = '2. ไฟติดแล้ว! ลากปลายไม้ขีดไฟขึ้นไปเผากระดาษด้านบนได้เลย';
+            };
+
+            autoBtn.onclick = () => {
+                const sRect = striker.getBoundingClientRect();
+                const cx = sRect.left + sRect.width / 2;
+                const cy = sRect.top + sRect.height / 2;
+                matchstick.classList.add('is-floating');
+                matchstick.style.left = (cx - 24) + 'px';
+                matchstick.style.top = (cy - 12) + 'px';
+                igniteMatchstick(cx, cy);
+            };
+
             requestAnimationFrame(() => {
                 canvas.style.opacity = '1';
                 const pRect = canvas.parentElement.getBoundingClientRect();
                 const pw = Math.max(240, Math.floor(pRect.width || 300));
-                const ph = Math.max(130, Math.floor(pRect.height || 148));
+                const ph = Math.max(130, Math.floor(pRect.height || 152));
                 canvas.width = pw;
                 canvas.height = ph;
 
@@ -2989,38 +3002,37 @@
                     if (burnCompleted) return;
                     const cRect = canvas.getBoundingClientRect();
                     if (
-                        headClientX >= cRect.left - 12 &&
-                        headClientX <= cRect.right + 12 &&
-                        headClientY >= cRect.top - 12 &&
-                        headClientY <= cRect.bottom + 12
+                        headClientX >= cRect.left - 24 &&
+                        headClientX <= cRect.right + 24 &&
+                        headClientY >= cRect.top - 24 &&
+                        headClientY <= cRect.bottom + 24
                     ) {
                         const bx = ((headClientX - cRect.left) / cRect.width) * pw;
                         const by = ((headClientY - cRect.top) / cRect.height) * ph;
 
-                        // Glowing ember ring around burned hole
                         ctx.save();
                         ctx.globalCompositeOperation = 'source-atop';
-                        const emberGrad = ctx.createRadialGradient(bx, by, 14, bx, by, 30);
+                        const emberGrad = ctx.createRadialGradient(bx, by, 18, bx, by, 38);
                         emberGrad.addColorStop(0, '#451a03');
                         emberGrad.addColorStop(0.55, '#ea580c');
                         emberGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
                         ctx.fillStyle = emberGrad;
                         ctx.beginPath();
-                        ctx.arc(bx, by, 30, 0, Math.PI * 2);
+                        ctx.arc(bx, by, 38, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.restore();
 
-                        // Burn away paper hole
                         ctx.save();
                         ctx.globalCompositeOperation = 'destination-out';
                         ctx.beginPath();
-                        ctx.arc(bx, by, 21, 0, Math.PI * 2);
+                        ctx.arc(bx, by, 28, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.restore();
 
                         burnCheckTick++;
-                        if (burnCheckTick % 6 === 0) {
+                        if (burnCheckTick % 4 === 0) {
                             playMatchSound('crackle');
+                            spawnStrikeSparks(headClientX, headClientY);
                             const imgData = ctx.getImageData(0, 0, pw, ph).data;
                             let burned = 0;
                             const step = 16;
@@ -3028,7 +3040,7 @@
                                 if (imgData[i] === 0) burned++;
                             }
                             const ratio = burned / (imgData.length / (4 * step));
-                            if (ratio > 0.52) {
+                            if (ratio > 0.42) {
                                 burnCompleted = true;
                                 canvas.style.opacity = '0';
                                 instruction.textContent = 'เผากระดาษสำเร็จแล้ว! อ่านข้อความลับด้านบนได้เลย';
@@ -3040,14 +3052,14 @@
 
                 const onPointerMove = (clientX, clientY) => {
                     if (!isDragging) return;
-                    const aRect = arena.getBoundingClientRect();
-                    const stickW = matchstick.offsetWidth || 34;
-                    const stickH = matchstick.offsetHeight || 108;
+                    const stickW = matchstick.offsetWidth || 48;
+                    const stickH = matchstick.offsetHeight || 116;
 
-                    let nx = clientX - aRect.left - stickW / 2;
-                    let ny = clientY - aRect.top - 16;
-                    nx = Math.max(4, Math.min(aRect.width - stickW - 4, nx));
-                    ny = Math.max(4, Math.min(aRect.height - stickH - 4, ny));
+                    matchstick.classList.add('is-floating');
+                    let nx = clientX - stickW / 2;
+                    let ny = clientY - stickH * 0.45;
+                    nx = Math.max(4, Math.min(window.innerWidth - stickW - 4, nx));
+                    ny = Math.max(4, Math.min(window.innerHeight - stickH - 4, ny));
 
                     matchstick.style.right = 'auto';
                     matchstick.style.bottom = 'auto';
@@ -3059,22 +3071,19 @@
                     const headCy = headRect.top + headRect.height / 2;
 
                     if (!isLit) {
-                        const sRect = striker.getBoundingClientRect();
-                        const hitStriker =
-                            headCx >= sRect.left - 14 &&
-                            headCx <= sRect.right + 14 &&
-                            headCy >= sRect.top - 16 &&
-                            headCy <= sRect.bottom + 16;
+                        const sRect = matchbox.getBoundingClientRect();
+                        const hitBox =
+                            headCx >= sRect.left - 24 &&
+                            headCx <= sRect.right + 24 &&
+                            headCy >= sRect.top - 24 &&
+                            headCy <= sRect.bottom + 24;
 
-                        if (hitStriker && lastPos) {
+                        if (hitBox && lastPos) {
                             const dist = Math.hypot(clientX - lastPos.x, clientY - lastPos.y);
                             strikeDistance += dist;
-                            spawnStrikeSparks(arena, headCx - aRect.left, headCy - aRect.top);
-                            if (strikeDistance > 26) {
-                                isLit = true;
-                                setVisible(flame, true);
-                                playMatchSound('ignite');
-                                instruction.textContent = '2. ไฟติดแล้ว! ลากปลายไม้ขีดไฟไปเผากระดาษด้านบนได้เลย';
+                            spawnStrikeSparks(headCx, headCy);
+                            if (strikeDistance > 16) {
+                                igniteMatchstick(headCx, headCy);
                             }
                         }
                     } else {
@@ -3083,28 +3092,34 @@
                     lastPos = { x: clientX, y: clientY };
                 };
 
-                matchstick.onmousedown = (e) => {
+                const stopDrag = () => {
+                    isDragging = false;
+                    lastPos = null;
+                };
+
+                matchstick.onpointerdown = (e) => {
                     e.preventDefault();
                     isDragging = true;
                     lastPos = { x: e.clientX, y: e.clientY };
+                    if (matchstick.setPointerCapture) {
+                        try { matchstick.setPointerCapture(e.pointerId); } catch (err) {}
+                    }
+                    onPointerMove(e.clientX, e.clientY);
                 };
-                window.onmousemove = (e) => onPointerMove(e.clientX, e.clientY);
-                window.onmouseup = () => { isDragging = false; lastPos = null; };
-
-                matchstick.ontouchstart = (e) => {
-                    e.preventDefault();
-                    isDragging = true;
-                    if (e.touches[0]) lastPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                matchstick.onpointermove = (e) => {
+                    if (isDragging) {
+                        e.preventDefault();
+                        onPointerMove(e.clientX, e.clientY);
+                    }
                 };
-                matchstick.ontouchmove = (e) => {
-                    e.preventDefault();
-                    if (e.touches[0]) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
-                };
-                matchstick.ontouchend = () => { isDragging = false; lastPos = null; };
+                matchstick.onpointerup = stopDrag;
+                matchstick.onpointercancel = stopDrag;
             });
         }
 
         function completeMatchStage() {
+            const matchstick = document.getElementById('matchstickDraggable');
+            if (matchstick) matchstick.classList.remove('is-floating');
             setVisible(document.getElementById('ttStageMatch'), false);
             revealFinalOpenedCard();
         }
@@ -3222,4 +3237,4 @@
         });
     </script>
 </body>
-                                    </html>
+</html>
