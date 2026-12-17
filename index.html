@@ -1,2211 +1,1061 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>พัฒนาโดยภีม</title>
-    <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-        html, body {
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            background-color: #020617;
-            color: #f1f5f9;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Thai", sans-serif;
-            font-size: 16px;
-            line-height: 1.5;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .is-hidden {
-            display: none !important;
-        }
-        .app-shell {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            transition: background 0.35s ease;
-        }
-        .main-container {
-            flex: 1;
-            width: 100%;
-            max-width: 580px;
-            margin: 0 auto;
-            padding: 18px 14px 48px;
-            display: flex;
-            flex-direction: column;
-        }
-        .card-panel {
-            background-color: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 22px;
-            padding: 20px 18px;
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.72);
-            transition: all 0.25s ease;
-        }
-        .sub-box {
-            background-color: rgba(2, 6, 23, 0.72);
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 14px;
-        }
-        .stack-lg { display: flex; flex-direction: column; gap: 18px; }
-        .stack-md { display: flex; flex-direction: column; gap: 12px; }
-        .stack-sm { display: flex; flex-direction: column; gap: 8px; }
-        .row-flex { display: flex; align-items: center; gap: 8px; }
-        .flex-1 { flex: 1; min-width: 0; }
-        .shrink-0 { flex-shrink: 0; }
-        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-        .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-        @media (min-width: 460px) {
-            .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การ์ดข้อความ</title>
+<style>
+  :root {
+    --bg: #090c16;
+    --surface: #12182b;
+    --surface-2: #182038;
+    --text: #f3f5fc;
+    --muted: #9aa5c4;
+    --border: rgba(255,255,255,0.12);
+    --accent: #6c63ff;
+    --accent-2: #ff5fa2;
+    --radius: 20px;
+  }
 
-        .mode-pill {
-            display: inline-flex;
-            align-items: center;
-            padding: 4px 12px;
-            border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 700;
-            background-color: rgba(99, 102, 241, 0.18);
-            color: #a5b4fc;
-            border: 1px solid rgba(129, 140, 248, 0.35);
-            white-space: nowrap;
-        }
-        .field-label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-        }
-        .text-input, .text-area {
-            width: 100%;
-            background-color: #020617;
-            color: #f8fafc;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 11px 14px;
-            font-size: 14px;
-            font-family: inherit;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .text-input::placeholder, .text-area::placeholder {
-            color: #64748b;
-        }
-        .text-input:focus, .text-area:focus {
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
-        }
-        .text-area {
-            resize: vertical;
-            min-height: 96px;
-            line-height: 1.55;
-        }
-        .file-input {
-            width: 100%;
-            background-color: #020617;
-            color: #cbd5e1;
-            border: 1px dashed #334155;
-            border-radius: 12px;
-            padding: 9px 12px;
-            font-size: 12px;
-            font-family: inherit;
-            cursor: pointer;
-        }
-        .file-input::file-selector-button {
-            background-color: #4f46e5;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            padding: 7px 12px;
-            margin-right: 10px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-        .btn-base {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            min-height: 40px;
-            background-color: #020617;
-            color: #cbd5e1;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            padding: 9px 12px;
-            font-size: 12px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            touch-action: manipulation;
-            user-select: none;
-            transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
-            text-align: center;
-            line-height: 1.3;
-        }
-        .btn-base:active {
-            transform: scale(0.97);
-        }
-        .btn-base.is-active {
-            background-color: #4f46e5 !important;
-            color: #ffffff !important;
-            border-color: #818cf8 !important;
-        }
-        .btn-base.is-active-rose {
-            background-color: #e11d48 !important;
-            color: #ffffff !important;
-            border-color: #fb7185 !important;
-        }
-        .btn-swatch.is-selected {
-            box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4.5px #6366f1 !important;
-        }
-        .btn-primary {
-            width: 100%;
-            min-height: 48px;
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-            color: #ffffff;
-            border: 1px solid #818cf8;
-            border-radius: 14px;
-            padding: 13px 18px;
-            font-size: 15px;
-            font-weight: 700;
-            box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.55);
-        }
-        .btn-primary:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
 
-        /* Envelope Cover Preview & Viewer Cover */
-        .envelope-preview-stage {
-            position: relative;
-            overflow: hidden;
-            border-radius: 18px;
-            padding: 20px 14px;
-            border: 1px solid #334155;
-            transition: all 0.3s ease;
-        }
-        .envelope-preview-card {
-            position: relative;
-            z-index: 2;
-            border-radius: 20px;
-            padding: 24px 18px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        .envelope-emblem-circle {
-            width: 74px;
-            height: 74px;
-            margin: 0 auto;
-            border-radius: 9999px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 34px;
-            transition: all 0.3s ease;
-        }
-        .deco-layer-passive {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 1;
-        }
-        @keyframes cover-float-up {
-            0% { opacity: 0; transform: translateY(16px) scale(0.85) rotate(-6deg); }
-            20% { opacity: 0.9; }
-            80% { opacity: 0.9; }
-            100% { opacity: 0; transform: translateY(-95px) scale(1.1) rotate(8deg); }
-        }
-        @keyframes cover-twinkle {
-            0%, 100% { opacity: 0.25; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.25); }
-        }
-        @keyframes neon-pulse-border {
-            0%, 100% { box-shadow: 0 0 16px rgba(34, 211, 238, 0.35), inset 0 0 12px rgba(232, 121, 249, 0.2); }
-            50% { box-shadow: 0 0 28px rgba(232, 121, 249, 0.55), inset 0 0 18px rgba(34, 211, 238, 0.35); }
-        }
-        .cover-neon-glow {
-            animation: neon-pulse-border 2.6s ease-in-out infinite;
-        }
-        .cover-deco-particle {
-            position: absolute;
-            pointer-events: none;
-            user-select: none;
-        }
-        .cover-deco-float {
-            animation: cover-float-up var(--cdur, 4.2s) ease-in-out infinite;
-            animation-delay: var(--cdelay, 0s);
-        }
-        .cover-deco-twinkle {
-            animation: cover-twinkle var(--cdur, 2.4s) ease-in-out infinite;
-            animation-delay: var(--cdelay, 0s);
-        }
+  .is-hidden {
+    display: none !important;
+  }
 
-        /* Theme Preview Banner */
-        .theme-preview-banner {
-            margin-top: 10px;
-            border-radius: 16px;
-            border: 1px solid #334155;
-            overflow: hidden;
-            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
-        }
-        .card-top-banner {
-            margin: -24px -24px 18px -24px;
-            height: 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-        }
+  .page-wrap {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+    position: relative;
+    z-index: 2;
+  }
 
-        /* GIF Frame */
-        .gif-frame {
-            width: 100%;
-            max-height: 270px;
-            object-fit: contain;
-            border-radius: 16px;
-            background-color: rgba(2, 6, 23, 0.45);
-            display: block;
-            margin: 0 auto;
-        }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+  }
 
-        /* Vinyl & Equalizer Visualizers */
-        @keyframes spin-slow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .animate-vinyl {
-            animation: spin-slow 8s linear infinite;
-            animation-play-state: paused;
-        }
-        .animate-vinyl.playing {
-            animation-play-state: running;
-        }
-        .animate-vinyl.no-spin {
-            animation: none !important;
-        }
-        .vinyl-disc {
-            border-radius: 9999px;
-            background:
-                repeating-radial-gradient(circle at center, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 6px),
-                radial-gradient(circle at center, #27272a 0%, #18181b 55%, #09090b 100%);
-            border: 4px solid #3f3f46;
-            box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.75);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        .vinyl-center {
-            border-radius: 9999px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22);
-        }
-        .vinyl-hole {
-            border-radius: 9999px;
-            background-color: #09090b;
-        }
-        @keyframes eq-bounce {
-            0%, 100% { transform: scaleY(0.24); }
-            50% { transform: scaleY(1); }
-        }
-        .eq-stage {
-            height: 110px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 7px;
-            padding: 16px 24px;
-            border-radius: 20px;
-            background: rgba(15, 23, 42, 0.55);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-        }
-        .eq-bar {
-            width: 8px;
-            height: 70px;
-            border-radius: 9999px;
-            transform-origin: bottom;
-            transform: scaleY(0.32);
-            animation: eq-bounce var(--eq-dur, 0.85s) ease-in-out infinite;
-            animation-delay: var(--eq-delay, 0s);
-            animation-play-state: paused;
-        }
-        .eq-stage.playing .eq-bar {
-            animation-play-state: running;
-        }
-        .eq-stage.no-spin .eq-bar {
-            animation: none !important;
-            transform: scaleY(0.65);
-        }
+  .sub-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
 
-        /* Checkbox Toggle Row */
-        .check-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid #334155;
-            cursor: pointer;
-            user-select: none;
-        }
-        .check-row input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            accent-color: #6366f1;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
+  .stack-lg > * + * { margin-top: 18px; }
+  .stack-md > * + * { margin-top: 12px; }
+  .stack-sm > * + * { margin-top: 8px; }
 
-        /* Custom Audio Player (Zero download menu) */
-        .custom-audio-player {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            border-radius: 9999px;
-            background-color: rgba(15, 23, 42, 0.92);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            color: #f8fafc;
-            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5);
-            user-select: none;
-        }
-        .audio-ctrl-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 9999px;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            touch-action: manipulation;
-        }
-        .audio-play-btn {
-            background-color: #6366f1;
-            color: #ffffff;
-        }
-        .audio-mute-btn {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #e2e8f0;
-        }
-        .audio-time-label {
-            font-size: 12px;
-            font-variant-numeric: tabular-nums;
-            color: #cbd5e1;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .audio-seek-bar {
-            flex: 1;
-            min-width: 0;
-            height: 6px;
-            border-radius: 9999px;
-            background: rgba(148, 163, 184, 0.32);
-            outline: none;
-            cursor: pointer;
-            accent-color: #6366f1;
-        }
+  .row-flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
 
-        /* Burst & Floating Overlay (Strictly pointer-events: none) */
-        .burst-layer {
-            pointer-events: none !important;
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            overflow: hidden;
-        }
-        @keyframes burst-out {
-            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
-            22% { opacity: 1; transform: translate(calc(-50% + var(--bx) * 0.65), calc(-50% + var(--by) * 0.65)) scale(1.25) rotate(var(--rot)); }
-            75% { opacity: 1; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1) rotate(calc(var(--rot) * -0.5)); }
-            100% { opacity: 0; transform: translate(calc(-50% + var(--bx) * 1.15), calc(-50% + var(--by) * 1.15 - 30px)) scale(0.85); }
-        }
-        .burst-particle {
-            position: fixed;
-            left: 50%;
-            top: 46%;
-            pointer-events: none !important;
-            user-select: none;
-            animation: burst-out 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes edge-sway {
-            0%, 100% { transform: translateY(0px) translateX(0px) rotate(-7deg) scale(1); }
-            50% { transform: translateY(-14px) translateX(var(--sway-x, 6px)) rotate(9deg) scale(1.08); }
-        }
-        .edge-floater {
-            position: fixed;
-            pointer-events: none !important;
-            user-select: none;
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.38));
-            animation: edge-sway var(--dur, 3.6s) ease-in-out infinite;
-            animation-delay: var(--delay, 0s);
-        }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
 
-        /* Non-blocking Toast Banner */
-        .toast-banner {
-            position: fixed;
-            bottom: 18px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 90;
-            max-width: 92vw;
-            width: 420px;
-            background-color: #1e293b;
-            color: #f8fafc;
-            border: 1px solid #475569;
-            border-radius: 14px;
-            padding: 12px 16px;
-            font-size: 13px;
-            box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.78);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            pointer-events: auto;
-        }
-        .toast-banner.is-hidden {
-            pointer-events: none !important;
-        }
-    </style>
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .mode-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(108, 99, 255, 0.16);
+    color: #c5c1ff;
+    border: 1px solid rgba(108, 99, 255, 0.35);
+  }
+
+  .btn-base {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .btn-base.is-active {
+    background: rgba(108, 99, 255, 0.24);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-primary {
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-small {
+    width: auto;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .text-input, .text-area {
+    width: 100%;
+    background: rgba(9, 12, 22, 0.72);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .text-area {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  .file-input {
+    width: 100%;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .envelope-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+
+  .envelope-icon-circle {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 14px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .envelope-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    position: relative;
+    z-index: 2;
+  }
+
+  .envelope-from {
+    margin: 6px 0 18px;
+    font-size: 14px;
+    opacity: 0.85;
+    position: relative;
+    z-index: 2;
+  }
+
+  .envelope-open-btn {
+    position: relative;
+    z-index: 2;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 20px;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .deco-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .deco-item {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.65;
+    animation: floatDeco 4.5s ease-in-out infinite;
+  }
+
+  @keyframes floatDeco {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(8deg); }
+  }
+
+  .envelope-card.has-glow {
+    box-shadow: 0 0 28px rgba(255, 95, 162, 0.35), 0 12px 30px rgba(0,0,0,0.35);
+  }
+
+  .card-view {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 24px 18px;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+
+  .card-banner {
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .card-heading {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .card-sender {
+    margin: 4px 0 14px;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+
+  .card-message-box {
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 16px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 16px;
+  }
+
+  .media-gif-img, .media-video {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+
+  .audio-stage {
+    border-radius: 16px;
+    padding: 16px;
+    background: rgba(0,0,0,0.22);
+    border: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 14px;
+  }
+
+  .vinyl-disc {
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, var(--disc-label, #ff7a45) 0 22%, #141418 23% 25%, #23232b 26% 68%, #141418 69% 100%);
+    position: relative;
+  }
+
+  .vinyl-disc::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #090c16;
+    transform: translate(-50%, -50%);
+  }
+
+  .spin-anim {
+    animation: spinDisc 4s linear infinite;
+  }
+
+  .paused-anim {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes spinDisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .eq-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    height: 68px;
+    margin: 0 auto 14px;
+  }
+
+  .eq-bar {
+    width: 10px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--disc-label, #ff7a45);
+  }
+
+  .eq-bars.is-playing .eq-bar {
+    animation: eqBounce 0.7s ease-in-out infinite alternate;
+  }
+
+  .eq-bars.is-playing .eq-bar:nth-child(2) { animation-delay: 0.12s; }
+  .eq-bars.is-playing .eq-bar:nth-child(3) { animation-delay: 0.24s; }
+  .eq-bars.is-playing .eq-bar:nth-child(4) { animation-delay: 0.08s; }
+  .eq-bars.is-playing .eq-bar:nth-child(5) { animation-delay: 0.18s; }
+  .eq-bars.is-playing .eq-bar:nth-child(6) { animation-delay: 0.28s; }
+
+  @keyframes eqBounce {
+    0% { height: 14px; }
+    100% { height: 64px; }
+  }
+
+  .audio-controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .audio-play-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--disc-label, #ff7a45);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .audio-progress-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .audio-time {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+
+  .audio-seek {
+    width: 100%;
+    accent-color: var(--disc-label, #ff7a45);
+  }
+
+  .card-date {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 8px;
+  }
+
+  .burst-layer, .float-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+  }
+
+  .burst-item {
+    position: absolute;
+    font-size: 26px;
+    animation: burstFly 1.3s ease-out forwards;
+  }
+
+  @keyframes burstFly {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
+    100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -140px)) scale(1.25); }
+  }
+
+  .float-heart {
+    position: fixed;
+    bottom: -24px;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 40;
+    animation: riseHeart 4.5s linear forwards;
+  }
+
+  @keyframes riseHeart {
+    0% { transform: translateY(0) scale(0.9); opacity: 0.9; }
+    100% { transform: translateY(-105vh) scale(1.15); opacity: 0; }
+  }
+
+  .toast-banner {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    background: #1b2238;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 14px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 90;
+    pointer-events: none;
+  }
+</style>
 </head>
 <body>
-    <div id="appShell" class="app-shell">
-        <main class="main-container">
-            <!-- CREATOR MODE -->
-            <section id="creatorView" class="stack-lg">
-                <div class="card-panel stack-lg">
-                    <div class="row-flex" style="justify-content:space-between;">
-                        <span style="font-size:17px;font-weight:700;color:#f8fafc;">สร้างการ์ดข้อความ</span>
-                        <span id="modeBadge" class="mode-pill">โหมดผู้สร้าง</span>
-                    </div>
-
-                    <!-- 1. Recipient Category -->
-                    <div>
-                        <label class="field-label">หมวดหมู่ผู้รับ</label>
-                        <div class="grid-2">
-                            <button type="button" id="btnCatFriend" class="btn-base is-active" data-cat="friend">🤝 ส่งให้เพื่อน</button>
-                            <button type="button" id="btnCatLover" class="btn-base" data-cat="lover">💖 ส่งให้แฟน</button>
-                        </div>
-                    </div>
-
-                    <!-- Lover-only Envelope Burst Effect -->
-                    <div id="loverEffectSection" class="sub-box stack-md is-hidden" style="background:rgba(136,19,55,0.22);border-color:rgba(244,63,94,0.42);">
-                        <div class="row-flex" style="justify-content:space-between;align-items:flex-start;">
-                            <div>
-                                <div style="font-size:14px;font-weight:700;color:#fda4af;">เอฟเฟกต์พิเศษเมื่อแฟนเปิดซอง</div>
-                                <div style="font-size:11px;color:#fecdd3;opacity:0.88;margin-top:2px;">เลือกไอคอนพุ่งกระจายตอนเปิดอ่าน และลอยดุ๊กดิ๊กอยู่ริมขอบจอ</div>
-                            </div>
-                            <button type="button" id="btnPreviewEffect" class="btn-base shrink-0" style="background:#e11d48;color:#ffffff;border-color:#fb7185;font-size:11px;padding:7px 11px;">
-                                ลองดูเอฟเฟกต์
-                            </button>
-                        </div>
-                        <div class="grid-3">
-                            <button type="button" class="btn-base eff-btn is-active-rose" data-eff="rose">🌹 ดอกกุหลาบ</button>
-                            <button type="button" class="btn-base eff-btn" data-eff="tulip">🌷 ดอกทิวลิป</button>
-                            <button type="button" class="btn-base eff-btn" data-eff="kiss">😘 จุ๊บ</button>
-                            <button type="button" class="btn-base eff-btn" data-eff="pinkheart">🩷 หัวใจชมพู</button>
-                            <button type="button" class="btn-base eff-btn" data-eff="stars">✨ ละอองดาว</button>
-                            <button type="button" class="btn-base eff-btn" data-eff="none">🚫 ปิดเอฟเฟกต์</button>
-                        </div>
-                    </div>
-
-                    <!-- 2. Card Title & Sender -->
-                    <div class="stack-md">
-                        <div>
-                            <label class="field-label" for="inputTitle">หัวข้อการ์ด</label>
-                            <input type="text" id="inputTitle" placeholder="เช่น มีอะไรจะบอก..., คิดถึงนะ" class="text-input">
-                        </div>
-                        <div>
-                            <label class="field-label" for="inputSender">จากใคร (ไม่บังคับ)</label>
-                            <input type="text" id="inputSender" placeholder="เช่น ภีม, คนของคุณ" class="text-input">
-                        </div>
-                    </div>
-
-                    <!-- 3. Envelope Cover Customization -->
-                    <div class="sub-box stack-md" style="border-color:#334155;">
-                        <div>
-                            <div style="font-size:14px;font-weight:700;color:#e2e8f0;">ตกแต่งหน้าซองจดหมาย (หน้าก่อนกดเปิดอ่าน)</div>
-                            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">เลือกสีธีมหน้าซอง ไอคอนกลางซอง และของตกแต่งรอบหน้าซอง</div>
-                        </div>
-
-                        <div>
-                            <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">1. ธีมสีหน้าซอง (8 สไตล์)</div>
-                            <div class="grid-4" id="envThemeGrid">
-                                <button type="button" class="btn-base btn-swatch env-theme-btn is-selected" data-env-theme="dark" style="background:#0f172a;color:#f1f5f9;">Minimal Dark</button>
-                                <button type="button" class="btn-base btn-swatch env-theme-btn" data-env-theme="cyber" style="background:#050816;color:#22d3ee;">Cyberpunk</button>
-                                <button type="button" class="btn-base btn-swatch env-theme-btn" data-env-theme="pastel" style="background:#ffe4e6;color:#881337;">Pastel Sweet</button>
-                                <button type="button" class="btn-base btn-swatch env-theme-btn" data-env-theme="retro" style="background:#fef3c7;color:#451a03;">Retro Tape</button>
-                                <button type="button" class="btn-base btn-swatch env-theme-btn" data-env-theme="sunset" style="background:linear-gradient(135deg,#7c2d12,#be123c);color:#ffedd5;">Sunset Glow</button>
-                                <button type="button" class="btn-base btn-swatch env-theme-btn" data-env-theme="ocean" style="background:linear-gradient(135deg,#082f49,#0f766e);color:#e0f2fe;">Ocean Breeze</button>
-                                <button type="button" class="btn-base btn-swatch env-theme-btn" data-env-theme="matcha" style="background:#ecfdf5;color:#14532d;">Matcha Leaf</button>
-                                <button type="button" class="btn-base btn-swatch env-theme-btn" data-env-theme="royal" style="background:linear-gradient(135deg,#2e1065,#4c0519);color:#fde68a;">Royal Gold</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">2. ไอคอนตรงกลางซอง</div>
-                            <div class="grid-3">
-                                <button type="button" class="btn-base env-icon-btn is-active" data-env-icon="mail">✉️ ซองจดหมาย</button>
-                                <button type="button" class="btn-base env-icon-btn" data-env-icon="love">💌 จดหมายรัก</button>
-                                <button type="button" class="btn-base env-icon-btn" data-env-icon="gift">🎁 กล่องของขวัญ</button>
-                                <button type="button" class="btn-base env-icon-btn" data-env-icon="bear">🧸 ตุ๊กตาหมี</button>
-                                <button type="button" class="btn-base env-icon-btn" data-env-icon="rose">🌹 ดอกกุหลาบ</button>
-                                <button type="button" class="btn-base env-icon-btn" data-env-icon="disc">💿 แผ่นเพลงลับ</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">3. ของตกแต่งรอบหน้าซอง</div>
-                            <div class="grid-2">
-                                <button type="button" class="btn-base env-deco-btn is-active" data-env-deco="none">ไม่ใส่</button>
-                                <button type="button" class="btn-base env-deco-btn" data-env-deco="stars">ละอองดาว</button>
-                                <button type="button" class="btn-base env-deco-btn" data-env-deco="hearts">หัวใจลอย</button>
-                                <button type="button" class="btn-base env-deco-btn" data-env-deco="neon">ไฟเรืองแสง</button>
-                            </div>
-                        </div>
-
-                        <!-- Live Envelope Preview -->
-                        <div id="envPreviewStage" class="envelope-preview-stage">
-                            <div id="envPreviewDecoLayer" class="deco-layer-passive"></div>
-                            <div id="envPreviewCard" class="envelope-preview-card stack-md">
-                                <div id="envPreviewCircle" class="envelope-emblem-circle">✉️</div>
-                                <div>
-                                    <div id="envPreviewTitle" style="font-size:18px;font-weight:700;">มีข้อความส่งถึงคุณ</div>
-                                    <div id="envPreviewSender" style="font-size:12px;opacity:0.82;margin-top:3px;">ตัวอย่างหน้าซองจดหมาย</div>
-                                </div>
-                                <div id="envPreviewBtn" style="border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;">
-                                    กดเพื่อเปิดอ่าน
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 4. Message Body -->
-                    <div>
-                        <label class="field-label" for="inputMessage">ข้อความที่ต้องการบอก (จะแสดงด้านบนสุดของการ์ด)</label>
-                        <textarea id="inputMessage" rows="4" placeholder="พิมพ์ข้อความความรู้สึกของคุณที่นี่..." class="text-area"></textarea>
-                    </div>
-
-                    <!-- 5. Optional GIF URL -->
-                    <div class="sub-box stack-sm">
-                        <label class="field-label" for="inputGifUrl" style="margin-bottom:2px;">ลิงก์รูปภาพ GIF ตกแต่งการ์ด (ไม่บังคับ)</label>
-                        <div class="row-flex">
-                            <input type="url" id="inputGifUrl" placeholder="วางลิงก์ .gif, Giphy หรือ Google Drive" class="text-input flex-1">
-                            <button type="button" id="btnPreviewGif" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">
-                                ดูตัวอย่าง GIF
-                            </button>
-                        </div>
-                        <div id="creatorGifPreviewBox" class="is-hidden" style="padding-top:8px;">
-                            <img id="creatorGifImg" src="" alt="ตัวอย่าง GIF" class="gif-frame">
-                            <p id="creatorGifStatus" style="margin:6px 0 0;font-size:11px;color:#94a3b8;text-align:center;"></p>
-                        </div>
-                    </div>
-
-                    <!-- 6. Media Attachment Tabs -->
-                    <div>
-                        <label class="field-label">แนบเสียงเพลงหรือวิดีโอ</label>
-                        <div class="grid-3">
-                            <button type="button" class="btn-base media-tab is-active" data-media="none">ไม่ใส่เสียง/วิดีโอ</button>
-                            <button type="button" class="btn-base media-tab" data-media="mp3url">ลิงก์ MP3 / Drive</button>
-                            <button type="button" class="btn-base media-tab" data-media="mp3file">ไฟล์เสียงจากเครื่อง</button>
-                            <button type="button" class="btn-base media-tab" data-media="record">อัดเสียงสด</button>
-                            <button type="button" class="btn-base media-tab" data-media="mp4url" style="grid-column:span 2;">ลิงก์ MP4 / Drive</button>
-                        </div>
-                    </div>
-
-                    <!-- Panel: MP3 / Drive Link -->
-                    <div id="panel-mp3url" class="sub-box stack-md is-hidden">
-                        <div style="font-size:12px;color:#94a3b8;">วางลิงก์ Google Drive (ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์") หรือลิงก์ไฟล์ .mp3 โดยตรง</div>
-                        <div class="row-flex">
-                            <input type="url" id="urlMp3" placeholder="https://drive.google.com/file/d/.../view" class="text-input flex-1">
-                            <button type="button" id="btnTestMp3Url" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">
-                                ทดสอบเล่นสื่อ
-                            </button>
-                        </div>
-                        <div id="creatorAudioTestBox" class="stack-sm is-hidden" style="padding-top:10px;border-top:1px solid #1e293b;">
-                            <span id="creatorAudioStatus" style="font-size:12px;color:#34d399;display:block;"></span>
-                            <audio id="creatorAudioPreview" controls playsinline style="width:100%;height:40px;"></audio>
-                        </div>
-                    </div>
-
-                    <!-- Panel: Local Audio File -->
-                    <div id="panel-mp3file" class="sub-box stack-md is-hidden">
-                        <div style="font-size:12px;color:#94a3b8;">เลือกไฟล์เสียงจากเครื่อง (ไฟล์ขนาดไม่เกิน 32KB จะฝังลงในลิงก์แชร์ได้ทันที)</div>
-                        <input type="file" id="fileMp3" accept="audio/*" class="file-input">
-                        <div id="localFileSuccessBox" class="is-hidden" style="font-size:12px;color:#34d399;"></div>
-                        <div id="largeFileHelperBox" class="is-hidden stack-sm" style="background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);border-radius:12px;padding:12px;">
-                            <div style="font-size:12px;font-weight:700;color:#fbbf24;">ไฟล์ในเครื่องมีขนาดใหญ่เกิน 32KB (เกินความจุลิงก์ URL)</div>
-                            <div id="largeFileHelperDesc" style="font-size:11px;color:#fde68a;line-height:1.5;">
-                                ลิงก์แชร์ (#v=) ไม่สามารถเก็บไฟล์เพลงขนาดใหญ่จากเครื่องได้โดยตรง แนะนำให้อัปโหลดไฟล์ขึ้น Google Drive (เปิดแชร์เป็น "ทุกคนที่มีลิงก์") แล้วนำลิงก์มาวางแทนครับ
-                            </div>
-                            <button type="button" id="btnSwitchToDriveMp3" class="btn-base" style="background:#4f46e5;color:#ffffff;border-color:#818cf8;">
-                                สลับไปช่องวางลิงก์ MP3 / Drive ทันที
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Panel: Live Voice Recorder -->
-                    <div id="panel-record" class="sub-box stack-md is-hidden" style="text-align:center;">
-                        <div id="recordTimer" style="font-size:26px;font-family:monospace;color:#fb7185;font-weight:700;">00:00</div>
-                        <div id="recordCapacityText" style="font-size:11px;color:#94a3b8;">อัดเสียงบีบอัดพิเศษสำหรับฝังในลิงก์แชร์ (สูงสุด ~16 วินาที)</div>
-                        <div style="width:100%;background:#1e293b;border-radius:9999px;height:6px;overflow:hidden;">
-                            <div id="recordCapacityBar" style="width:0%;background:#fb7185;height:6px;border-radius:9999px;transition:width 0.25s ease;"></div>
-                        </div>
-                        <div style="display:flex;justify-content:center;gap:12px;">
-                            <button type="button" id="btnStartRec" class="btn-base" style="background:#e11d48;color:#ffffff;border-color:#fb7185;padding:10px 18px;">เริ่มอัดเสียง</button>
-                            <button type="button" id="btnStopRec" disabled class="btn-base" style="background:#1e293b;color:#64748b;cursor:not-allowed;padding:10px 18px;">หยุดอัด</button>
-                        </div>
-                        <audio id="recordPreview" controls style="width:100%;height:40px;margin-top:8px;" class="is-hidden"></audio>
-                    </div>
-
-                    <!-- Panel: MP4 / Drive Link -->
-                    <div id="panel-mp4url" class="sub-box stack-md is-hidden">
-                        <div style="font-size:12px;color:#94a3b8;">วางลิงก์วิดีโอ Google Drive (ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์") หรือลิงก์ไฟล์ .mp4 โดยตรง</div>
-                        <div class="row-flex">
-                            <input type="url" id="urlMp4" placeholder="https://drive.google.com/file/d/.../view" class="text-input flex-1">
-                            <button type="button" id="btnTestMp4Url" class="btn-base shrink-0" style="background:#1e293b;color:#a5b4fc;border-color:#334155;">
-                                ทดสอบเล่นสื่อ
-                            </button>
-                        </div>
-                        <div id="creatorVideoTestBox" class="stack-sm is-hidden" style="padding-top:10px;border-top:1px solid #1e293b;">
-                            <span id="creatorVideoStatus" style="font-size:12px;color:#34d399;display:block;"></span>
-                            <video id="creatorVideoPreview" controls playsinline style="width:100%;border-radius:12px;background:#000;max-height:224px;"></video>
-                        </div>
-                    </div>
-
-                    <!-- 7. Audio Visualizer Customization -->
-                    <div id="audioVisualizerPanel" class="sub-box stack-md is-hidden" style="border-color:#334155;">
-                        <div>
-                            <div style="font-size:14px;font-weight:700;color:#e2e8f0;">ตกแต่งตัวเล่นเสียง & การหมุน</div>
-                            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">เลือกรูปแบบแผ่นเสียง เปลี่ยนเป็นคลื่นเสียง ปิดการแสดงผล หรือติ๊กเลือกหมุน/ไม่หมุน</div>
-                        </div>
-
-                        <div>
-                            <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">1. รูปแบบการแสดงผล</div>
-                            <div class="grid-3">
-                                <button type="button" class="btn-base avis-style-btn is-active" data-avis="vinyl">💿 แผ่นเสียงไวนิล</button>
-                                <button type="button" class="btn-base avis-style-btn" data-avis="bars">📊 คลื่นเสียง Equalizer</button>
-                                <button type="button" class="btn-base avis-style-btn" data-avis="none">🚫 ปิด / ไม่แสดง</button>
-                            </div>
-                        </div>
-
-                        <div id="audioVisOptionsWrap" class="stack-md">
-                            <div>
-                                <div style="font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">2. โทนสีตัวเล่นเสียง (5 สี)</div>
-                                <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;">
-                                    <button type="button" class="btn-base btn-swatch acolor-btn is-selected" data-acolor="sunset" style="background:linear-gradient(135deg,#f43f5e,#fbbf24);color:#ffffff;padding:8px 4px;font-size:11px;">ส้มชมพู</button>
-                                    <button type="button" class="btn-base btn-swatch acolor-btn" data-acolor="rose" style="background:linear-gradient(135deg,#ec4899,#f472b6);color:#ffffff;padding:8px 4px;font-size:11px;">โรสพิงก์</button>
-                                    <button type="button" class="btn-base btn-swatch acolor-btn" data-acolor="cyan" style="background:linear-gradient(135deg,#06b6d4,#6366f1);color:#ffffff;padding:8px 4px;font-size:11px;">ฟ้านีออน</button>
-                                    <button type="button" class="btn-base btn-swatch acolor-btn" data-acolor="gold" style="background:linear-gradient(135deg,#d97706,#fde047);color:#18181b;padding:8px 4px;font-size:11px;">ทองหรู</button>
-                                    <button type="button" class="btn-base btn-swatch acolor-btn" data-acolor="mint" style="background:linear-gradient(135deg,#10b981,#34d399);color:#022c22;padding:8px 4px;font-size:11px;">เขียวมิ้นต์</button>
-                                </div>
-                            </div>
-
-                            <label class="check-row" for="chkAudioSpin">
-                                <div>
-                                    <div style="font-size:13px;font-weight:600;color:#f1f5f9;">เปิดการหมุน / เคลื่อนไหวขณะเล่น</div>
-                                    <div id="audioSpinSubtext" style="font-size:11px;color:#94a3b8;">ติ๊กถูก: หมุนและเคลื่อนไหวตามจังหวะขณะเล่นเพลง</div>
-                                </div>
-                                <input type="checkbox" id="chkAudioSpin" checked>
-                            </label>
-                        </div>
-
-                        <div style="padding:14px;border-radius:16px;background:#020617;border:1px solid #1e293b;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;">
-                            <div id="creatorAudioVisRender"></div>
-                            <div id="creatorAudioVisCaption" style="font-size:11px;color:#94a3b8;margin-top:8px;">ตัวอย่างตัวเล่นเสียง</div>
-                        </div>
-                    </div>
-
-                    <!-- 8. Inner Card Themes (8 Styles) -->
-                    <div>
-                        <label class="field-label">เลือกธีมการ์ดด้านใน (8 สไตล์)</label>
-                        <div class="grid-4">
-                            <button type="button" class="btn-base btn-swatch card-theme-btn is-selected" data-theme="dark" style="background:#0f172a;color:#f1f5f9;">Minimal Dark</button>
-                            <button type="button" class="btn-base btn-swatch card-theme-btn" data-theme="cyber" style="background:#050816;color:#22d3ee;">Cyberpunk</button>
-                            <button type="button" class="btn-base btn-swatch card-theme-btn" data-theme="pastel" style="background:#ffe4e6;color:#881337;">Pastel Sweet</button>
-                            <button type="button" class="btn-base btn-swatch card-theme-btn" data-theme="retro" style="background:#fef3c7;color:#451a03;">Retro Tape</button>
-                            <button type="button" class="btn-base btn-swatch card-theme-btn" data-theme="sunset" style="background:linear-gradient(135deg,#7c2d12,#be123c);color:#ffedd5;">Sunset Glow</button>
-                            <button type="button" class="btn-base btn-swatch card-theme-btn" data-theme="ocean" style="background:linear-gradient(135deg,#082f49,#0f766e);color:#e0f2fe;">Ocean Breeze</button>
-                            <button type="button" class="btn-base btn-swatch card-theme-btn" data-theme="matcha" style="background:#ecfdf5;color:#14532d;">Matcha Leaf</button>
-                            <button type="button" class="btn-base btn-swatch card-theme-btn" data-theme="royal" style="background:linear-gradient(135deg,#2e1065,#4c0519);color:#fde68a;">Royal Gold</button>
-                        </div>
-
-                        <div id="themePreviewBanner" class="theme-preview-banner">
-                            <div id="bannerTopStrip" style="height:12px;"></div>
-                            <div id="bannerBodyBox" style="padding:14px 16px;">
-                                <div id="bannerTitleBar" style="font-size:15px;font-weight:700;">Minimal Dark</div>
-                                <div id="bannerSampleMsg" style="margin-top:8px;padding:10px 12px;border-radius:12px;font-size:13px;">
-                                    ตัวอย่างข้อความในการ์ดธีมนี้
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 9. Generate Link Button -->
-                    <button type="button" id="btnGenerate" class="btn-base btn-primary">
-                        สร้างลิงก์ส่งให้ผู้รับ
-                    </button>
-                </div>
-
-                <!-- Share Link Result Box -->
-                <div id="resultBox" class="card-panel stack-md is-hidden" style="background:rgba(6,78,59,0.38);border-color:rgba(16,185,129,0.45);">
-                    <div style="font-size:14px;font-weight:700;color:#6ee7b7;">สร้างลิงก์สำเร็จแล้ว! คัดลอกไปส่งให้ผู้รับได้เลย</div>
-                    <div class="row-flex">
-                        <input type="text" id="generatedUrlInput" readonly class="text-input flex-1">
-                        <button type="button" id="btnCopyLink" class="btn-base shrink-0" style="background:#059669;color:#ffffff;border-color:#10b981;padding:11px 16px;">
-                            คัดลอกลิงก์
-                        </button>
-                    </div>
-                    <button type="button" id="btnPreviewViewer" class="btn-base" style="width:100%;background:#1e293b;color:#f8fafc;border-color:#334155;">
-                        เปิดดูตัวอย่างหน้าผู้รับ
-                    </button>
-                </div>
-            </section>
-
-            <!-- RECIPIENT VIEW (#v=...) -->
-            <section id="viewerView" class="is-hidden" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
-                <!-- Envelope Cover -->
-                <div id="envelopeCover" class="card-panel stack-lg" style="position:relative;overflow:hidden;margin:20px 0;padding:36px 24px;text-align:center;">
-                    <div id="coverDecoLayer" class="deco-layer-passive"></div>
-                    <div id="coverEmblemCircle" class="envelope-emblem-circle" style="position:relative;z-index:2;">
-                        ✉️
-                    </div>
-                    <div class="stack-sm" style="position:relative;z-index:2;">
-                        <h2 id="coverTitle" style="margin:0;font-size:21px;font-weight:700;">มีข้อความส่งถึงคุณ</h2>
-                        <p id="coverSender" style="margin:4px 0 0;font-size:13px;"></p>
-                    </div>
-                    <button type="button" id="coverOpenBtn" class="btn-base btn-primary" style="position:relative;z-index:2;">
-                        กดเพื่อเปิดอ่าน
-                    </button>
-                </div>
-
-                <!-- Opened Card -->
-                <div id="openedCard" class="stack-lg is-hidden" style="position:relative;overflow:hidden;border-radius:24px;padding:24px;border:1px solid #1e293b;box-shadow:0 24px 42px -16px rgba(0,0,0,0.75);">
-                    <div id="cardTopBanner" class="card-top-banner"></div>
-
-                    <div id="cardHeaderBorder" style="position:relative;z-index:10;padding-bottom:14px;border-bottom:1px solid #1e293b;">
-                        <h1 id="cardTitle" style="margin:0;font-size:24px;font-weight:700;"></h1>
-                        <p id="cardSender" style="margin:4px 0 0;font-size:14px;opacity:0.82;"></p>
-                    </div>
-
-                    <!-- Message Body (Rendered ABOVE media, right below From) -->
-                    <div id="cardMessageBox" style="position:relative;z-index:10;border-radius:16px;padding:16px;font-size:16px;line-height:1.65;white-space:pre-wrap;"></div>
-
-                    <!-- GIF Display -->
-                    <div id="cardGifBox" class="is-hidden" style="position:relative;z-index:10;">
-                        <img id="cardGifImg" src="" alt="Card GIF" class="gif-frame">
-                    </div>
-
-                    <!-- Custom Audio Player (Zero Download UI) -->
-                    <div id="cardAudioBox" class="is-hidden" style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0;">
-                        <div id="cardAudioVisualizerMount" style="display:flex;align-items:center;justify-content:center;width:100%;"></div>
-                        <audio id="cardAudioPlayer" playsinline preload="auto" controlsList="nodownload" class="is-hidden"></audio>
-                        <div class="custom-audio-player" role="region" aria-label="ตัวเล่นเสียง">
-                            <button type="button" id="customAudioPlayBtn" class="audio-ctrl-btn audio-play-btn" aria-label="เล่นหรือหยุดเสียง">
-                                <svg id="iconAudioPlay" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                <svg id="iconAudioPause" class="is-hidden" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                            </button>
-                            <span id="customAudioTime" class="audio-time-label">0:00 / 0:00</span>
-                            <input type="range" id="customAudioSeek" class="audio-seek-bar" min="0" max="100" value="0" step="0.1" aria-label="แถบเลื่อนเวลาเสียง">
-                            <button type="button" id="customAudioMuteBtn" class="audio-ctrl-btn audio-mute-btn" aria-label="เปิดหรือปิดเสียง">
-                                <svg id="iconVolOn" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                                <svg id="iconVolOff" class="is-hidden" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
-                            </button>
-                        </div>
-                        <p id="audioErrorMsg" class="is-hidden" style="margin:0;font-size:12px;color:#f43f5e;text-align:center;"></p>
-                    </div>
-
-                    <!-- Video Player (Zero Download UI) -->
-                    <div id="cardVideoBox" class="stack-sm is-hidden" style="position:relative;z-index:10;">
-                        <video id="cardVideoPlayer" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="auto" style="width:100%;border-radius:16px;background:#000;max-height:380px;"></video>
-                        <p id="videoErrorMsg" class="is-hidden" style="margin:0;font-size:12px;color:#f43f5e;text-align:center;"></p>
-                    </div>
-
-                    <!-- Timestamp -->
-                    <div style="position:relative;z-index:10;padding-top:4px;text-align:center;">
-                        <p id="cardTimestamp" style="margin:0;font-size:12px;opacity:0.62;"></p>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- Passive Floating Decoration Overlay (pointer-events: none) -->
-    <div id="floatingDecorationLayer" class="burst-layer"></div>
-
-    <!-- Non-blocking Toast Message Box -->
-    <div id="toastBanner" class="toast-banner is-hidden" role="status">
-        <span id="toastText"></span>
-        <button type="button" id="btnCloseToast" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;padding:0 4px;">✕</button>
-    </div>
-
-    <script>
-        (function () {
-            'use strict';
-
-            const MAX_INLINE_FILE_BYTES = 32 * 1024;
-            const MAX_URL_PAYLOAD_CHARS = 46000;
-
-            const THEMES = {
-                dark: {
-                    name: 'Minimal Dark',
-                    pageBg: '#020617',
-                    cardBg: '#0f172a',
-                    cardText: '#f1f5f9',
-                    cardBorder: '#1e293b',
-                    bannerBg: 'linear-gradient(90deg, #312e81 0%, #4f46e5 50%, #1e1b4b 100%)',
-                    msgBg: 'rgba(2, 6, 23, 0.85)',
-                    msgText: '#e2e8f0',
-                    msgBorder: '1px solid #1e293b',
-                    divider: '#1e293b',
-                    accent: '#6366f1',
-                    accentText: '#ffffff'
-                },
-                cyber: {
-                    name: 'Cyberpunk',
-                    pageBg: '#030712',
-                    cardBg: '#050816',
-                    cardText: '#ecfeff',
-                    cardBorder: 'rgba(34, 211, 238, 0.55)',
-                    bannerBg: 'linear-gradient(90deg, #06b6d4 0%, #3b82f6 50%, #e879f9 100%)',
-                    msgBg: 'rgba(15, 23, 42, 0.92)',
-                    msgText: '#cffafe',
-                    msgBorder: '1px solid rgba(34, 211, 238, 0.35)',
-                    divider: 'rgba(34, 211, 238, 0.3)',
-                    accent: '#22d3ee',
-                    accentText: '#020617'
-                },
-                pastel: {
-                    name: 'Pastel Sweet',
-                    pageBg: '#fff1f2',
-                    cardBg: '#ffe4e6',
-                    cardText: '#881337',
-                    cardBorder: '#fecdd3',
-                    bannerBg: 'linear-gradient(90deg, #f43f5e 0%, #fb7185 50%, #fda4af 100%)',
-                    msgBg: 'rgba(255, 255, 255, 0.88)',
-                    msgText: '#881337',
-                    msgBorder: '1px solid #fecdd3',
-                    divider: '#fecdd3',
-                    accent: '#e11d48',
-                    accentText: '#ffffff'
-                },
-                retro: {
-                    name: 'Retro Tape',
-                    pageBg: '#fef9c3',
-                    cardBg: '#fef3c7',
-                    cardText: '#451a03',
-                    cardBorder: '#fcd34d',
-                    bannerBg: 'linear-gradient(90deg, #92400e 0%, #d97706 50%, #b45309 100%)',
-                    msgBg: 'rgba(255, 251, 235, 0.92)',
-                    msgText: '#451a03',
-                    msgBorder: '1px solid #fde68a',
-                    divider: '#fde68a',
-                    accent: '#b45309',
-                    accentText: '#ffffff'
-                },
-                sunset: {
-                    name: 'Sunset Glow',
-                    pageBg: '#450a0a',
-                    cardBg: '#7c2d12',
-                    cardText: '#ffedd5',
-                    cardBorder: 'rgba(251, 146, 60, 0.5)',
-                    bannerBg: 'linear-gradient(90deg, #ea580c 0%, #e11d48 50%, #9333ea 100%)',
-                    msgBg: 'rgba(67, 20, 7, 0.72)',
-                    msgText: '#ffedd5',
-                    msgBorder: '1px solid rgba(251, 146, 60, 0.35)',
-                    divider: 'rgba(251, 146, 60, 0.3)',
-                    accent: '#fb923c',
-                    accentText: '#431407'
-                },
-                ocean: {
-                    name: 'Ocean Breeze',
-                    pageBg: '#042f2e',
-                    cardBg: '#082f49',
-                    cardText: '#e0f2fe',
-                    cardBorder: 'rgba(56, 189, 248, 0.45)',
-                    bannerBg: 'linear-gradient(90deg, #0284c7 0%, #0d9488 50%, #0369a1 100%)',
-                    msgBg: 'rgba(12, 74, 110, 0.72)',
-                    msgText: '#e0f2fe',
-                    msgBorder: '1px solid rgba(56, 189, 248, 0.3)',
-                    divider: 'rgba(56, 189, 248, 0.25)',
-                    accent: '#38bdf8',
-                    accentText: '#082f49'
-                },
-                matcha: {
-                    name: 'Matcha Leaf',
-                    pageBg: '#f0fdf4',
-                    cardBg: '#ecfdf5',
-                    cardText: '#14532d',
-                    cardBorder: '#a7f3d0',
-                    bannerBg: 'linear-gradient(90deg, #15803d 0%, #10b981 50%, #059669 100%)',
-                    msgBg: 'rgba(255, 255, 255, 0.88)',
-                    msgText: '#14532d',
-                    msgBorder: '1px solid #a7f3d0',
-                    divider: '#a7f3d0',
-                    accent: '#16a34a',
-                    accentText: '#ffffff'
-                },
-                royal: {
-                    name: 'Royal Gold',
-                    pageBg: '#1e1b4b',
-                    cardBg: '#2e1065',
-                    cardText: '#fef3c7',
-                    cardBorder: 'rgba(251, 191, 36, 0.55)',
-                    bannerBg: 'linear-gradient(90deg, #78350f 0%, #f59e0b 50%, #881337 100%)',
-                    msgBg: 'rgba(46, 16, 101, 0.72)',
-                    msgText: '#fef3c7',
-                    msgBorder: '1px solid rgba(251, 191, 36, 0.38)',
-                    divider: 'rgba(251, 191, 36, 0.3)',
-                    accent: '#fbbf24',
-                    accentText: '#2e1065'
-                }
-            };
-
-            const ENVELOPE_ICONS = {
-                mail: '✉️',
-                love: '💌',
-                gift: '🎁',
-                bear: '🧸',
-                rose: '🌹',
-                disc: '💿'
-            };
-
-            const ENVELOPE_DECO_ICONS = {
-                stars: ['✦', '✧', '⋆', '✨'],
-                hearts: ['🩷', '💖', '🤍', '💕']
-            };
-
-            const LOVER_EFFECT_SETS = {
-                rose: ['🌹', '🌹', '🥀', '🌸'],
-                tulip: ['🌷', '🌷', '🌸', '🌿'],
-                kiss: ['😘', '💋', '🥰', '💕'],
-                pinkheart: ['🩷', '💖', '💗', '💓'],
-                stars: ['✨', '🌟', '💫', '⭐'],
-                none: []
-            };
-
-            const AUDIO_VIS_COLORS = {
-                sunset: {
-                    grad: 'linear-gradient(135deg, #f43f5e, #fbbf24)',
-                    barGrad: 'linear-gradient(180deg, #fbbf24 0%, #f43f5e 100%)'
-                },
-                rose: {
-                    grad: 'linear-gradient(135deg, #ec4899, #f472b6)',
-                    barGrad: 'linear-gradient(180deg, #fbcfe8 0%, #ec4899 100%)'
-                },
-                cyan: {
-                    grad: 'linear-gradient(135deg, #06b6d4, #6366f1)',
-                    barGrad: 'linear-gradient(180deg, #67e8f9 0%, #6366f1 100%)'
-                },
-                gold: {
-                    grad: 'linear-gradient(135deg, #d97706, #fde047)',
-                    barGrad: 'linear-gradient(180deg, #fef08a 0%, #d97706 100%)'
-                },
-                mint: {
-                    grad: 'linear-gradient(135deg, #10b981, #34d399)',
-                    barGrad: 'linear-gradient(180deg, #a7f3d0 0%, #10b981 100%)'
-                }
-            };
-
-            const state = {
-                category: 'friend',
-                loverEffect: 'rose',
-                envTheme: 'dark',
-                envIcon: 'mail',
-                envDeco: 'none',
-                mediaType: 'none',
-                localAudioDataUrl: '',
-                localAudioTooLarge: false,
-                recordedDataUrl: '',
-                audioVisStyle: 'vinyl',
-                audioVisColor: 'sunset',
-                audioVisSpin: true,
-                cardTheme: 'dark',
-                activeViewerEffect: 'none',
-                toastTimer: null,
-                mediaRecorder: null,
-                recordChunks: [],
-                recordInterval: null,
-                recordSeconds: 0
-            };
-
-            function $(id) {
-                return document.getElementById(id);
-            }
-
-            function setVisible(el, visible) {
-                if (!el) return;
-                if (visible) el.classList.remove('is-hidden');
-                else el.classList.add('is-hidden');
-            }
-
-            function showToast(msg) {
-                try {
-                    const box = $('toastBanner');
-                    const text = $('toastText');
-                    if (!box || !text) return;
-                    text.textContent = msg;
-                    setVisible(box, true);
-                    if (state.toastTimer) clearTimeout(state.toastTimer);
-                    state.toastTimer = setTimeout(function () {
-                        setVisible(box, false);
-                    }, 4200);
-                } catch (e) {
-                    console.error(e);
-                }
-            }
-
-            function hideToast() {
-                setVisible($('toastBanner'), false);
-            }
-
-            /* Smart URL Normalizer (Google Drive, Giphy, GitHub, Dropbox) */
-            function extractGoogleDriveFileId(url) {
-                if (!url) return '';
-                const m1 = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-                if (m1 && m1[1]) return m1[1];
-                const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-                if (m2 && m2[1]) return m2[1];
-                return '';
-            }
-
-            function normalizeMediaUrl(rawUrl, kind) {
-                if (!rawUrl) return '';
-                let url = String(rawUrl).trim();
-                if (!url) return '';
-                if (url.startsWith('data:')) return url;
-
-                if (kind === 'gif') {
-                    const giphyMatch = url.match(/giphy\.com\/gifs\/(?:[^\/]+-)?([a-zA-Z0-9]+)(?:\/|$|\?)/i);
-                    if (giphyMatch && giphyMatch[1]) {
-                        return 'https://media.giphy.com/media/' + giphyMatch[1] + '/giphy.gif';
-                    }
-                }
-
-                if (/drive\.google\.com|docs\.google\.com/i.test(url)) {
-                    const fileId = extractGoogleDriveFileId(url);
-                    if (fileId) {
-                        if (kind === 'gif') {
-                            return 'https://lh3.googleusercontent.com/d/' + fileId;
-                        }
-                        return 'https://drive.google.com/uc?export=download&id=' + fileId;
-                    }
-                }
-
-                if (/^https?:\/\/github\.com\/[^\/]+\/[^\/]+\/blob\//i.test(url)) {
-                    url = url.replace(/^https?:\/\/github\.com\//i, 'https://raw.githubusercontent.com/').replace('/blob/', '/');
-                }
-
-                if (/dropbox\.com/i.test(url)) {
-                    if (/([?&])dl=0/i.test(url)) {
-                        url = url.replace(/([?&])dl=0/gi, '$1dl=1');
-                    } else if (!/([?&])dl=1/i.test(url) && !/([?&])raw=1/i.test(url)) {
-                        url += (url.includes('?') ? '&' : '?') + 'dl=1';
-                    }
-                }
-
-                return url;
-            }
-
-            /* Floating Burst & Edge Decorations (pointer-events: none) */
-            function clearFloatingDecorations() {
-                const layer = $('floatingDecorationLayer');
-                if (layer) layer.innerHTML = '';
-            }
-
-            function triggerLoverEffect(effectKey) {
-                clearFloatingDecorations();
-                const icons = LOVER_EFFECT_SETS[effectKey] || [];
-                if (!icons.length) return;
-                const layer = $('floatingDecorationLayer');
-                if (!layer) return;
-
-                const burstCount = 20;
-                for (let i = 0; i < burstCount; i++) {
-                    const p = document.createElement('div');
-                    p.className = 'burst-particle';
-                    p.textContent = icons[i % icons.length];
-                    const angle = (Math.PI * 2 * i) / burstCount + (Math.random() * 0.3 - 0.15);
-                    const dist = 110 + Math.random() * 160;
-                    p.style.setProperty('--bx', Math.round(Math.cos(angle) * dist) + 'px');
-                    p.style.setProperty('--by', Math.round(Math.sin(angle) * dist - 40) + 'px');
-                    p.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 90) + 'deg');
-                    p.style.fontSize = (22 + Math.round(Math.random() * 12)) + 'px';
-                    p.style.animationDelay = (Math.random() * 0.16).toFixed(2) + 's';
-                    layer.appendChild(p);
-                    setTimeout(function () {
-                        if (p.parentNode) p.remove();
-                    }, 2400);
-                }
-
-                const edgeSlots = [
-                    { side: 'left', top: 15 },
-                    { side: 'right', top: 19 },
-                    { side: 'left', top: 36 },
-                    { side: 'right', top: 40 },
-                    { side: 'left', top: 58 },
-                    { side: 'right', top: 62 },
-                    { side: 'left', top: 78 },
-                    { side: 'right', top: 80 }
-                ];
-                edgeSlots.forEach(function (slot, idx) {
-                    const f = document.createElement('div');
-                    f.className = 'edge-floater';
-                    f.textContent = icons[idx % icons.length];
-                    if (slot.side === 'left') {
-                        f.style.left = (6 + (idx % 2) * 5) + 'px';
-                        f.style.setProperty('--sway-x', '6px');
-                    } else {
-                        f.style.right = (6 + (idx % 2) * 5) + 'px';
-                        f.style.setProperty('--sway-x', '-6px');
-                    }
-                    f.style.top = slot.top + '%';
-                    f.style.fontSize = (22 + (idx % 3) * 4) + 'px';
-                    f.style.setProperty('--dur', (3.1 + (idx % 4) * 0.45).toFixed(2) + 's');
-                    f.style.setProperty('--delay', (idx * 0.25).toFixed(2) + 's');
-                    layer.appendChild(f);
-                });
-            }
-
-            /* Envelope Cover Styling & Preview */
-            function renderEnvelopeDecoParticles(container, decoType, accentColor) {
-                if (!container) return;
-                container.innerHTML = '';
-                if (!decoType || decoType === 'none' || decoType === 'neon') return;
-                const symbols = ENVELOPE_DECO_ICONS[decoType] || [];
-                if (!symbols.length) return;
-
-                for (let i = 0; i < 12; i++) {
-                    const span = document.createElement('span');
-                    span.className = 'cover-deco-particle ' + (decoType === 'stars' ? 'cover-deco-twinkle' : 'cover-deco-float');
-                    span.textContent = symbols[i % symbols.length];
-                    span.style.left = (8 + ((i * 19) % 84)) + '%';
-                    span.style.top = (decoType === 'stars' ? (8 + ((i * 23) % 82)) : (66 + ((i * 11) % 28))) + '%';
-                    span.style.fontSize = (decoType === 'stars' ? (13 + (i % 3) * 4) : (16 + (i % 3) * 4)) + 'px';
-                    if (decoType === 'stars') span.style.color = accentColor || '#fde68a';
-                    span.style.setProperty('--cdur', (2.6 + (i % 4) * 0.65).toFixed(2) + 's');
-                    span.style.setProperty('--cdelay', ((i % 5) * 0.45).toFixed(2) + 's');
-                    container.appendChild(span);
-                }
-            }
-
-            function applyEnvelopeStyle(stageEl, cardEl, circleEl, btnEl, decoLayerEl, themeKey, iconKey, decoKey) {
-                const cfg = THEMES[themeKey] || THEMES.dark;
-                const iconChar = ENVELOPE_ICONS[iconKey] || ENVELOPE_ICONS.mail;
-
-                if (stageEl) {
-                    stageEl.style.background = cfg.pageBg;
-                    stageEl.style.borderColor = cfg.cardBorder;
-                }
-                if (cardEl) {
-                    cardEl.style.backgroundColor = cfg.cardBg;
-                    cardEl.style.color = cfg.cardText;
-                    cardEl.style.border = '1px solid ' + cfg.cardBorder;
-                    if (decoKey === 'neon') {
-                        cardEl.classList.add('cover-neon-glow');
-                        cardEl.style.borderColor = cfg.accent;
-                    } else {
-                        cardEl.classList.remove('cover-neon-glow');
-                    }
-                }
-                if (circleEl) {
-                    circleEl.textContent = iconChar;
-                    circleEl.style.background = cfg.bannerBg;
-                    circleEl.style.border = '1px solid ' + cfg.cardBorder;
-                }
-                if (btnEl) {
-                    btnEl.style.background = cfg.accent;
-                    btnEl.style.color = cfg.accentText;
-                    btnEl.style.borderColor = cfg.accent;
-                }
-                renderEnvelopeDecoParticles(decoLayerEl, decoKey, cfg.accent);
-            }
-
-            function updateEnvelopePreview() {
-                const titleVal = ($('inputTitle') && $('inputTitle').value.trim()) || 'มีข้อความส่งถึงคุณ';
-                const senderVal = ($('inputSender') && $('inputSender').value.trim()) || '';
-                if ($('envPreviewTitle')) $('envPreviewTitle').textContent = titleVal;
-                if ($('envPreviewSender')) {
-                    $('envPreviewSender').textContent = senderVal ? ('จาก: ' + senderVal) : 'ตัวอย่างหน้าซองจดหมาย';
-                }
-                applyEnvelopeStyle(
-                    $('envPreviewStage'),
-                    $('envPreviewCard'),
-                    $('envPreviewCircle'),
-                    $('envPreviewBtn'),
-                    $('envPreviewDecoLayer'),
-                    state.envTheme,
-                    state.envIcon,
-                    state.envDeco
-                );
-            }
-
-            /* Theme Preview Banner */
-            function updateThemeBannerPreview() {
-                const cfg = THEMES[state.cardTheme] || THEMES.dark;
-                const banner = $('themePreviewBanner');
-                const topStrip = $('bannerTopStrip');
-                const body = $('bannerBodyBox');
-                const titleBar = $('bannerTitleBar');
-                const sampleMsg = $('bannerSampleMsg');
-                if (!banner || !body) return;
-
-                banner.style.borderColor = cfg.cardBorder;
-                if (topStrip) topStrip.style.background = cfg.bannerBg;
-                body.style.backgroundColor = cfg.cardBg;
-                body.style.color = cfg.cardText;
-                if (titleBar) titleBar.textContent = cfg.name;
-                if (sampleMsg) {
-                    sampleMsg.style.backgroundColor = cfg.msgBg;
-                    sampleMsg.style.color = cfg.msgText;
-                    sampleMsg.style.border = cfg.msgBorder;
-                    const typed = ($('inputMessage') && $('inputMessage').value.trim()) || '';
-                    sampleMsg.textContent = typed || 'ตัวอย่างข้อความในการ์ดธีมนี้';
-                }
-            }
-
-            /* Audio Visualizer Builder */
-            function buildAudioVisualizerHTML(styleKey, colorKey, spinEnabled, isPreview) {
-                const style = ['vinyl', 'bars', 'none'].includes(styleKey) ? styleKey : 'vinyl';
-                if (style === 'none') return '';
-
-                const c = AUDIO_VIS_COLORS[colorKey] || AUDIO_VIS_COLORS.sunset;
-                const stateClasses = (isPreview ? 'playing ' : '') + (spinEnabled ? '' : 'no-spin');
-
-                if (style === 'bars') {
-                    const durations = [0.72, 0.95, 0.64, 1.05, 0.78, 0.88, 0.68, 0.98, 0.75];
-                    const delays = [0.0, 0.15, 0.3, 0.1, 0.25, 0.4, 0.05, 0.2, 0.35];
-                    let barsHtml = '';
-                    for (let i = 0; i < durations.length; i++) {
-                        barsHtml += '<div class="eq-bar" style="background:' + c.barGrad + ';--eq-dur:' + durations[i] + 's;--eq-delay:' + delays[i] + 's;"></div>';
-                    }
-                    return '<div class="audio-vis-root eq-stage ' + stateClasses + '">' + barsHtml + '</div>';
-                }
-
-                const discSize = isPreview ? '114px' : '166px';
-                const centerSize = isPreview ? '42px' : '60px';
-                const holeSize = isPreview ? '10px' : '14px';
-                return (
-                    '<div class="audio-vis-root vinyl-disc animate-vinyl ' + stateClasses + '" style="width:' + discSize + ';height:' + discSize + ';">' +
-                    '<div class="vinyl-center" style="width:' + centerSize + ';height:' + centerSize + ';background:' + c.grad + ';">' +
-                    '<div class="vinyl-hole" style="width:' + holeSize + ';height:' + holeSize + ';"></div>' +
-                    '</div></div>'
-                );
-            }
-
-            function renderCreatorAudioVisPreview() {
-                const container = $('creatorAudioVisRender');
-                const caption = $('creatorAudioVisCaption');
-                const optionsWrap = $('audioVisOptionsWrap');
-                if (!container) return;
-
-                const isNone = state.audioVisStyle === 'none';
-                setVisible(optionsWrap, !isNone);
-
-                if (isNone) {
-                    container.innerHTML = '<div style="font-size:12px;color:#64748b;padding:12px 0;">ปิดแผ่นเสียงและแอนิเมชันแล้ว (แสดงเฉพาะแถบกดเล่นเสียง)</div>';
-                    if (caption) caption.textContent = 'โหมดเรียบง่าย';
-                    return;
-                }
-
-                container.innerHTML = buildAudioVisualizerHTML(
-                    state.audioVisStyle,
-                    state.audioVisColor,
-                    state.audioVisSpin,
-                    true
-                );
-                if (caption) {
-                    caption.textContent = state.audioVisSpin
-                        ? 'สถานะ: หมุน / เคลื่อนไหวขณะเล่น'
-                        : 'สถานะ: หยุดนิ่ง (ไม่หมุน)';
-                }
-            }
-
-            /* Selection Handlers */
-            function selectCategory(cat) {
-                state.category = cat === 'lover' ? 'lover' : 'friend';
-                $('btnCatFriend').classList.toggle('is-active', state.category === 'friend');
-                $('btnCatLover').classList.toggle('is-active-rose', state.category === 'lover');
-                setVisible($('loverEffectSection'), state.category === 'lover');
-            }
-
-            function selectLoverEffect(eff) {
-                state.loverEffect = LOVER_EFFECT_SETS[eff] ? eff : 'rose';
-                document.querySelectorAll('.eff-btn').forEach(function (btn) {
-                    btn.classList.toggle('is-active-rose', btn.dataset.eff === state.loverEffect);
-                });
-            }
-
-            function selectEnvTheme(theme) {
-                state.envTheme = THEMES[theme] ? theme : 'dark';
-                document.querySelectorAll('.env-theme-btn').forEach(function (btn) {
-                    btn.classList.toggle('is-selected', btn.dataset.envTheme === state.envTheme);
-                });
-                updateEnvelopePreview();
-            }
-
-            function selectEnvIcon(icon) {
-                state.envIcon = ENVELOPE_ICONS[icon] ? icon : 'mail';
-                document.querySelectorAll('.env-icon-btn').forEach(function (btn) {
-                    btn.classList.toggle('is-active', btn.dataset.envIcon === state.envIcon);
-                });
-                updateEnvelopePreview();
-            }
-
-            function selectEnvDeco(deco) {
-                state.envDeco = ['none', 'stars', 'hearts', 'neon'].includes(deco) ? deco : 'none';
-                document.querySelectorAll('.env-deco-btn').forEach(function (btn) {
-                    btn.classList.toggle('is-active', btn.dataset.envDeco === state.envDeco);
-                });
-                updateEnvelopePreview();
-            }
-
-            function selectMediaType(type) {
-                state.mediaType = ['none', 'mp3url', 'mp3file', 'record', 'mp4url'].includes(type) ? type : 'none';
-                document.querySelectorAll('.media-tab').forEach(function (btn) {
-                    btn.classList.toggle('is-active', btn.dataset.media === state.mediaType);
-                });
-                setVisible($('panel-mp3url'), state.mediaType === 'mp3url');
-                setVisible($('panel-mp3file'), state.mediaType === 'mp3file');
-                setVisible($('panel-record'), state.mediaType === 'record');
-                setVisible($('panel-mp4url'), state.mediaType === 'mp4url');
-
-                const showAudioVis = ['mp3url', 'mp3file', 'record'].includes(state.mediaType);
-                setVisible($('audioVisualizerPanel'), showAudioVis);
-                if (showAudioVis) renderCreatorAudioVisPreview();
-            }
-
-            function selectAudioVisStyle(style) {
-                state.audioVisStyle = ['vinyl', 'bars', 'none'].includes(style) ? style : 'vinyl';
-                document.querySelectorAll('.avis-style-btn').forEach(function (btn) {
-                    btn.classList.toggle('is-active', btn.dataset.avis === state.audioVisStyle);
-                });
-                renderCreatorAudioVisPreview();
-            }
-
-            function selectAudioVisColor(color) {
-                state.audioVisColor = AUDIO_VIS_COLORS[color] ? color : 'sunset';
-                document.querySelectorAll('.acolor-btn').forEach(function (btn) {
-                    btn.classList.toggle('is-selected', btn.dataset.acolor === state.audioVisColor);
-                });
-                renderCreatorAudioVisPreview();
-            }
-
-            function selectCardTheme(theme) {
-                state.cardTheme = THEMES[theme] ? theme : 'dark';
-                document.querySelectorAll('.card-theme-btn').forEach(function (btn) {
-                    btn.classList.toggle('is-selected', btn.dataset.theme === state.cardTheme);
-                });
-                updateThemeBannerPreview();
-            }
-
-            /* Media Testing & File Handling */
-            function readBlobAsDataUrl(blob) {
-                return new Promise(function (resolve, reject) {
-                    const reader = new FileReader();
-                    reader.onload = function () { resolve(String(reader.result || '')); };
-                    reader.onerror = function () { reject(new Error('ไม่สามารถอ่านไฟล์ได้')); };
-                    reader.readAsDataURL(blob);
-                });
-            }
-
-            function previewCreatorGif() {
-                const raw = $('inputGifUrl').value;
-                const clean = normalizeMediaUrl(raw, 'gif');
-                if (!clean) {
-                    showToast('กรุณาวางลิงก์ GIF ก่อนกดดูตัวอย่าง');
-                    return;
-                }
-                const box = $('creatorGifPreviewBox');
-                const img = $('creatorGifImg');
-                const statusEl = $('creatorGifStatus');
-                delete img.dataset.fallbackTried;
-                statusEl.style.color = '#fbbf24';
-                statusEl.textContent = 'กำลังโหลดตรวจสอบภาพ GIF...';
-                setVisible(box, true);
-                img.src = clean;
-            }
-
-            function testCreatorMedia(kind) {
-                if (kind === 'audio') {
-                    const clean = normalizeMediaUrl($('urlMp3').value, 'audio');
-                    if (!clean) {
-                        showToast('กรุณาวางลิงก์ MP3 หรือ Google Drive ก่อนกดทดสอบ');
-                        return;
-                    }
-                    const box = $('creatorAudioTestBox');
-                    const status = $('creatorAudioStatus');
-                    const player = $('creatorAudioPreview');
-                    setVisible(box, true);
-                    status.style.color = '#fbbf24';
-                    status.textContent = 'กำลังโหลดตรวจสอบเสียง...';
-                    player.src = clean;
-                    player.load();
-                    player.onloadedmetadata = function () {
-                        const dur = isFinite(player.duration)
-                            ? Math.floor(player.duration / 60) + ':' + String(Math.floor(player.duration % 60)).padStart(2, '0')
-                            : 'พร้อมเล่น';
-                        status.style.color = '#34d399';
-                        status.textContent = 'เล่นได้จริง (' + dur + ')';
-                    };
-                    player.onerror = function () {
-                        status.style.color = '#fb7185';
-                        status.textContent = /drive\.google\.com/i.test(clean)
-                            ? 'เล่นเสียงไม่ได้! กรุณาตั้งค่าแชร์ Google Drive เป็น "ทุกคนที่มีลิงก์"'
-                            : 'โหลดเสียงไม่สำเร็จ ลิงก์อาจถูกบล็อกหรือไม่ใช่ลิงก์ไฟล์เสียงโดยตรง';
-                    };
-                } else {
-                    const clean = normalizeMediaUrl($('urlMp4').value, 'video');
-                    if (!clean) {
-                        showToast('กรุณาวางลิงก์ MP4 หรือ Google Drive ก่อนกดทดสอบ');
-                        return;
-                    }
-                    const box = $('creatorVideoTestBox');
-                    const status = $('creatorVideoStatus');
-                    const player = $('creatorVideoPreview');
-                    setVisible(box, true);
-                    status.style.color = '#fbbf24';
-                    status.textContent = 'กำลังโหลดตรวจสอบวิดีโอ...';
-                    player.src = clean;
-                    player.load();
-                    player.onloadedmetadata = function () {
-                        const dur = isFinite(player.duration)
-                            ? Math.floor(player.duration / 60) + ':' + String(Math.floor(player.duration % 60)).padStart(2, '0')
-                            : 'พร้อมเล่น';
-                        status.style.color = '#34d399';
-                        status.textContent = 'เล่นได้จริง (' + dur + ')';
-                    };
-                    player.onerror = function () {
-                        status.style.color = '#fb7185';
-                        status.textContent = /drive\.google\.com/i.test(clean)
-                            ? 'เล่นวิดีโอไม่ได้! กรุณาตั้งค่าแชร์ Google Drive เป็น "ทุกคนที่มีลิงก์"'
-                            : 'โหลดวิดีโอไม่สำเร็จ ลิงก์อาจถูกบล็อกหรือไม่ใช่ลิงก์ไฟล์วิดีโอโดยตรง';
-                    };
-                }
-            }
-
-            async function handleLocalAudioFile(input) {
-                const file = input.files && input.files[0];
-                state.localAudioDataUrl = '';
-                state.localAudioTooLarge = false;
-                setVisible($('localFileSuccessBox'), false);
-                setVisible($('largeFileHelperBox'), false);
-                if (!file) return;
-
-                if (file.size <= MAX_INLINE_FILE_BYTES) {
-                    try {
-                        state.localAudioDataUrl = await readBlobAsDataUrl(file);
-                        const okBox = $('localFileSuccessBox');
-                        okBox.textContent = 'ไฟล์ "' + file.name + '" (' + (file.size / 1024).toFixed(1) + ' KB) พร้อมฝังในลิงก์แล้ว';
-                        setVisible(okBox, true);
-                        showToast('ไฟล์ขนาดเล็กพร้อมฝังลงในลิงก์แชร์ได้ทันที');
-                    } catch (e) {
-                        state.localAudioTooLarge = true;
-                        showToast('ไม่สามารถอ่านไฟล์ได้ กรุณาลองใหม่');
-                    }
-                } else {
-                    state.localAudioTooLarge = true;
-                    const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-                    $('largeFileHelperDesc').textContent =
-                        'ไฟล์ "' + file.name + '" มีขนาด ' + sizeMb + ' MB ซึ่งใหญ่เกิน 32KB ลิงก์แชร์ (#v=) ไม่สามารถเก็บไฟล์เพลงเต็มจากเครื่องได้ แนะนำให้อัปโหลดขึ้น Google Drive (ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์") แล้วนำลิงก์มาวางแทนครับ';
-                    setVisible($('largeFileHelperBox'), true);
-                    showToast('ไฟล์ใหญ่เกิน 32KB กรุณาใช้ลิงก์ Google Drive แทน');
-                }
-            }
-
-            /* Voice Recording */
-            async function startRecording() {
-                try {
-                    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                        showToast('เบราว์เซอร์นี้ไม่รองรับการอัดเสียง');
-                        return;
-                    }
-                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    state.recordChunks = [];
-                    state.recordedDataUrl = '';
-                    let accumulatedBytes = 0;
-                    const maxSafeBytes = 30 * 1024;
-
-                    let options = { audioBitsPerSecond: 16000 };
-                    if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
-                        options = { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 16000 };
-                    }
-                    try {
-                        state.mediaRecorder = new MediaRecorder(stream, options);
-                    } catch (e) {
-                        state.mediaRecorder = new MediaRecorder(stream);
-                    }
-
-                    const capBar = $('recordCapacityBar');
-                    const capText = $('recordCapacityText');
-                    if (capBar) capBar.style.width = '0%';
-                    if (capText) capText.textContent = 'กำลังอัดเสียงบีบอัด (0% ของความจุลิงก์)...';
-
-                    state.mediaRecorder.ondataavailable = function (e) {
-                        if (e.data && e.data.size > 0) {
-                            state.recordChunks.push(e.data);
-                            accumulatedBytes += e.data.size;
-                            const pct = Math.min(100, Math.round((accumulatedBytes / maxSafeBytes) * 100));
-                            if (capBar) capBar.style.width = pct + '%';
-                            if (capText) capText.textContent = 'กำลังอัดเสียงบีบอัด (' + pct + '% ของความจุลิงก์)';
-                            if (accumulatedBytes >= maxSafeBytes && state.mediaRecorder.state === 'recording') {
-                                showToast('อัดครบความจุสูงสุดของลิงก์แชร์แล้ว หยุดอัดอัตโนมัติ');
-                                stopRecording();
-                            }
-                        }
-                    };
-
-                    state.mediaRecorder.onstop = async function () {
-                        stream.getTracks().forEach(function (t) { t.stop(); });
-                        const blob = new Blob(state.recordChunks, { type: state.mediaRecorder.mimeType || 'audio/webm' });
-                        try {
-                            const dataUrl = await readBlobAsDataUrl(blob);
-                            if (dataUrl.length > MAX_URL_PAYLOAD_CHARS) {
-                                state.recordedDataUrl = '';
-                                if (capText) capText.textContent = 'เสียงยาวเกินความจุลิงก์ กรุณาอัดให้สั้นลง';
-                                showToast('เสียงยาวเกินขนาดลิงก์แชร์ กรุณาอัดให้สั้นลงอีกนิด');
-                                return;
-                            }
-                            state.recordedDataUrl = dataUrl;
-                            const preview = $('recordPreview');
-                            preview.src = state.recordedDataUrl;
-                            setVisible(preview, true);
-                            if (capText) capText.textContent = 'พร้อมฝังเสียงลงในลิงก์แชร์แล้ว';
-                        } catch (err) {
-                            state.recordedDataUrl = '';
-                            showToast('แปลงไฟล์เสียงไม่สำเร็จ กรุณาลองใหม่');
-                        }
-                    };
-
-                    state.mediaRecorder.start(400);
-                    state.recordSeconds = 0;
-                    $('recordTimer').textContent = '00:00';
-                    state.recordInterval = setInterval(function () {
-                        state.recordSeconds++;
-                        const m = String(Math.floor(state.recordSeconds / 60)).padStart(2, '0');
-                        const s = String(state.recordSeconds % 60).padStart(2, '0');
-                        $('recordTimer').textContent = m + ':' + s;
-                    }, 1000);
-
-                    const startBtn = $('btnStartRec');
-                    const stopBtn = $('btnStopRec');
-                    startBtn.disabled = true;
-                    startBtn.style.opacity = '0.5';
-                    stopBtn.disabled = false;
-                    stopBtn.style.backgroundColor = '#059669';
-                    stopBtn.style.color = '#ffffff';
-                    stopBtn.style.borderColor = '#10b981';
-                    stopBtn.style.cursor = 'pointer';
-                } catch (err) {
-                    showToast('ไม่สามารถเข้าถึงไมโครโฟนได้ กรุณาอนุญาตการใช้ไมโครโฟน');
-                }
-            }
-
-            function stopRecording() {
-                if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
-                    state.mediaRecorder.stop();
-                }
-                clearInterval(state.recordInterval);
-                const startBtn = $('btnStartRec');
-                const stopBtn = $('btnStopRec');
-                if (startBtn) {
-                    startBtn.disabled = false;
-                    startBtn.style.opacity = '1';
-                }
-                if (stopBtn) {
-                    stopBtn.disabled = true;
-                    stopBtn.style.backgroundColor = '#1e293b';
-                    stopBtn.style.color = '#64748b';
-                    stopBtn.style.borderColor = '#1e293b';
-                    stopBtn.style.cursor = 'not-allowed';
-                }
-            }
-
-            /* URL-Safe Encoding & Decoding */
-            function encodePayload(obj) {
-                const json = JSON.stringify(obj);
-                const utf8Bytes = encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, function (_, hex) {
-                    return String.fromCharCode(parseInt(hex, 16));
-                });
-                return btoa(utf8Bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-            }
-
-            function decodePayload(str) {
-                try {
-                    if (!str) return null;
-                    let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-                    while (b64.length % 4) b64 += '=';
-                    const bin = atob(b64);
-                    let pctEncoded = '';
-                    for (let i = 0; i < bin.length; i++) {
-                        pctEncoded += '%' + ('00' + bin.charCodeAt(i).toString(16)).slice(-2);
-                    }
-                    const parsed = JSON.parse(decodeURIComponent(pctEncoded));
-                    return (parsed && typeof parsed === 'object') ? parsed : null;
-                } catch (e) {
-                    return null;
-                }
-            }
-
-            function createCardLink() {
-                const btn = $('btnGenerate');
-                const title = $('inputTitle').value.trim() || 'ข้อความถึงคุณ';
-                const sender = $('inputSender').value.trim();
-                const message = $('inputMessage').value.trim();
-                const gifUrl = normalizeMediaUrl($('inputGifUrl').value, 'gif');
-
-                if (!message && state.mediaType === 'none' && !gifUrl) {
-                    showToast('กรุณาพิมพ์ข้อความ วางลิงก์ GIF หรือเลือกแนบเสียง/วิดีโอก่อนสร้างลิงก์');
-                    return;
-                }
-
-                btn.disabled = true;
-                btn.textContent = 'กำลังสร้างลิงก์...';
-
-                try {
-                    let finalMediaType = 'none';
-                    let finalMediaUrl = '';
-
-                    if (state.mediaType === 'mp3url') {
-                        const urlInput = normalizeMediaUrl($('urlMp3').value, 'audio');
-                        if (!urlInput) {
-                            throw new Error('กรุณาวางลิงก์ MP3 หรือ Google Drive ก่อนสร้างลิงก์');
-                        }
-                        finalMediaType = 'mp3';
-                        finalMediaUrl = urlInput;
-                    } else if (state.mediaType === 'mp3file') {
-                        if (state.localAudioDataUrl) {
-                            finalMediaType = 'mp3';
-                            finalMediaUrl = state.localAudioDataUrl;
-                        } else if (state.localAudioTooLarge) {
-                            throw new Error('ไฟล์เสียงในเครื่องมีขนาดใหญ่เกิน 32KB กรุณากดสลับไปวางลิงก์ Google Drive แทนครับ');
-                        } else {
-                            throw new Error('กรุณาเลือกไฟล์เสียงจากเครื่องก่อนสร้างลิงก์');
-                        }
-                    } else if (state.mediaType === 'record') {
-                        if (!state.recordedDataUrl) {
-                            throw new Error('กรุณากดเริ่มอัดเสียงและหยุดอัดให้เรียบร้อยก่อนสร้างลิงก์');
-                        }
-                        finalMediaType = 'mp3';
-                        finalMediaUrl = state.recordedDataUrl;
-                    } else if (state.mediaType === 'mp4url') {
-                        const urlInput = normalizeMediaUrl($('urlMp4').value, 'video');
-                        if (!urlInput) {
-                            throw new Error('กรุณาวางลิงก์ MP4 หรือ Google Drive ก่อนสร้างลิงก์');
-                        }
-                        finalMediaType = 'mp4';
-                        finalMediaUrl = urlInput;
-                    }
-
-                    const payload = {
-                        c: state.category,
-                        ef: state.category === 'lover' ? state.loverEffect : 'none',
-                        et: state.envTheme,
-                        ei: state.envIcon,
-                        ed: state.envDeco,
-                        t: title,
-                        s: sender,
-                        m: message,
-                        g: gifUrl,
-                        mt: finalMediaType,
-                        mu: finalMediaUrl,
-                        as: state.audioVisStyle,
-                        ac: state.audioVisColor,
-                        ar: state.audioVisSpin ? 1 : 0,
-                        th: state.cardTheme,
-                        d: new Date().toLocaleDateString('th-TH', {
-                            year: 'numeric',
-                            month: 'short',
-                            day: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit'
-                        })
-                    };
-
-                    const encoded = encodePayload(payload);
-                    if (!encoded || encoded.length > MAX_URL_PAYLOAD_CHARS) {
-                        throw new Error('ข้อมูลในการ์ดมีขนาดใหญ่เกินขีดจำกัดของลิงก์แชร์ แนะนำให้ใช้ลิงก์ Google Drive แทนครับ');
-                    }
-
-                    const baseUrl = window.location.origin + window.location.pathname;
-                    const fullLink = baseUrl + '#v=' + encoded;
-
-                    $('generatedUrlInput').value = fullLink;
-                    setVisible($('resultBox'), true);
-                    showToast('สร้างลิงก์สำเร็จแล้ว! กดคัดลอกเพื่อส่งให้ผู้รับได้เลย');
-                } catch (err) {
-                    showToast(err && err.message ? err.message : 'เกิดข้อผิดพลาดในการสร้างลิงก์');
-                } finally {
-                    btn.disabled = false;
-                    btn.textContent = 'สร้างลิงก์ส่งให้ผู้รับ';
-                }
-            }
-
-            function copyShareLink() {
-                const input = $('generatedUrlInput');
-                if (!input || !input.value) return;
-                input.select();
-                input.setSelectionRange(0, 99999);
-                try {
-                    if (document.execCommand('copy')) {
-                        showToast('คัดลอกลิงก์เรียบร้อยแล้ว!');
-                        return;
-                    }
-                } catch (e) {}
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(input.value).then(function () {
-                        showToast('คัดลอกลิงก์เรียบร้อยแล้ว!');
-                    }).catch(function () {
-                        showToast('กรุณากดค้างที่ช่องลิงก์เพื่อคัดลอกด้วยตนเอง');
-                    });
-                }
-            }
-
-            /* Recipient View Rendering & Custom Audio Player */
-            function formatSeconds(sec) {
-                if (!isFinite(sec) || sec < 0) return '0:00';
-                const m = Math.floor(sec / 60);
-                const s = Math.floor(sec % 60);
-                return m + ':' + String(s).padStart(2, '0');
-            }
-
-            function updateCustomAudioUI() {
-                const audioEl = $('cardAudioPlayer');
-                const timeLabel = $('customAudioTime');
-                const seekBar = $('customAudioSeek');
-                if (!audioEl || !timeLabel || !seekBar) return;
-
-                const isPlaying = !audioEl.paused && !audioEl.ended;
-                setVisible($('iconAudioPlay'), !isPlaying);
-                setVisible($('iconAudioPause'), isPlaying);
-                setVisible($('iconVolOn'), !audioEl.muted);
-                setVisible($('iconVolOff'), audioEl.muted);
-
-                const cur = audioEl.currentTime || 0;
-                const dur = isFinite(audioEl.duration) ? audioEl.duration : 0;
-                timeLabel.textContent = formatSeconds(cur) + ' / ' + formatSeconds(dur);
-                seekBar.value = dur > 0 ? ((cur / dur) * 100).toFixed(1) : 0;
-            }
-
-            function applyCardTheme(theme) {
-                const cfg = THEMES[theme] || THEMES.dark;
-                const card = $('openedCard');
-                const topBanner = $('cardTopBanner');
-                const msgBox = $('cardMessageBox');
-                const border = $('cardHeaderBorder');
-                const playBtn = $('customAudioPlayBtn');
-                const seekBar = $('customAudioSeek');
-
-                card.style.backgroundColor = cfg.cardBg;
-                card.style.color = cfg.cardText;
-                card.style.borderColor = cfg.cardBorder;
-
-                if (topBanner) {
-                    topBanner.style.background = cfg.bannerBg;
-                    topBanner.style.borderBottomColor = cfg.divider;
-                }
-                msgBox.style.backgroundColor = cfg.msgBg;
-                msgBox.style.color = cfg.msgText;
-                msgBox.style.border = cfg.msgBorder;
-                border.style.borderBottomColor = cfg.divider;
-
-                if (playBtn) {
-                    playBtn.style.backgroundColor = cfg.accent;
-                    playBtn.style.color = cfg.accentText;
-                }
-                if (seekBar) {
-                    seekBar.style.accentColor = cfg.accent;
-                }
-            }
-
-            function showCreatorScreen() {
-                clearFloatingDecorations();
-                document.body.style.backgroundColor = '#020617';
-                if ($('appShell')) $('appShell').style.background = '#020617';
-                setVisible($('viewerView'), false);
-                setVisible($('creatorView'), true);
-
-                const audioEl = $('cardAudioPlayer');
-                const videoEl = $('cardVideoPlayer');
-                if (audioEl) audioEl.pause();
-                if (videoEl) videoEl.pause();
-
-                selectCategory(state.category);
-                selectLoverEffect(state.loverEffect);
-                selectEnvTheme(state.envTheme);
-                selectEnvIcon(state.envIcon);
-                selectEnvDeco(state.envDeco);
-                selectMediaType(state.mediaType);
-                selectAudioVisStyle(state.audioVisStyle);
-                selectAudioVisColor(state.audioVisColor);
-                selectCardTheme(state.cardTheme);
-            }
-
-            function showViewerScreen(data) {
-                if (!data) {
-                    showCreatorScreen();
-                    return;
-                }
-                clearFloatingDecorations();
-                setVisible($('creatorView'), false);
-                setVisible($('viewerView'), true);
-                setVisible($('envelopeCover'), true);
-                setVisible($('openedCard'), false);
-
-                state.activeViewerEffect = (data.c === 'lover' && data.ef && LOVER_EFFECT_SETS[data.ef]) ? data.ef : 'none';
-
-                const envThemeKey = THEMES[data.et] ? data.et : (THEMES[data.th] ? data.th : 'dark');
-                const envIconKey = ENVELOPE_ICONS[data.ei] ? data.ei : 'mail';
-                const envDecoKey = ['none', 'stars', 'hearts', 'neon'].includes(data.ed) ? data.ed : 'none';
-                const envCfg = THEMES[envThemeKey] || THEMES.dark;
-
-                document.body.style.backgroundColor = envCfg.pageBg;
-                if ($('appShell')) $('appShell').style.background = envCfg.pageBg;
-
-                const coverTitleEl = $('coverTitle');
-                const coverSenderEl = $('coverSender');
-                coverTitleEl.textContent = data.t || 'มีข้อความส่งถึงคุณ';
-                coverTitleEl.style.color = envCfg.cardText;
-                coverSenderEl.textContent = data.s ? ('จาก: ' + data.s) : '';
-                coverSenderEl.style.color = envCfg.cardText;
-                coverSenderEl.style.opacity = '0.78';
-
-                applyEnvelopeStyle(
-                    null,
-                    $('envelopeCover'),
-                    $('coverEmblemCircle'),
-                    $('coverOpenBtn'),
-                    $('coverDecoLayer'),
-                    envThemeKey,
-                    envIconKey,
-                    envDecoKey
-                );
-
-                applyCardTheme(data.th || 'dark');
-                $('cardTitle').textContent = data.t || 'ข้อความถึงคุณ';
-                $('cardSender').textContent = data.s ? ('จาก: ' + data.s) : '';
-                $('cardTimestamp').textContent = data.d || '';
-
-                /* Message rendered right below card header, ABOVE media */
-                const msgBox = $('cardMessageBox');
-                if (data.m) {
-                    msgBox.textContent = data.m;
-                    setVisible(msgBox, true);
-                } else {
-                    setVisible(msgBox, false);
-                }
-
-                /* GIF */
-                const gifBox = $('cardGifBox');
-                const gifImg = $('cardGifImg');
-                const cleanGif = normalizeMediaUrl(data.g, 'gif');
-                if (cleanGif) {
-                    delete gifImg.dataset.fallbackTried;
-                    gifImg.src = cleanGif;
-                    setVisible(gifBox, true);
-                } else {
-                    gifImg.src = '';
-                    setVisible(gifBox, false);
-                }
-
-                /* Audio / Video */
-                const audioBox = $('cardAudioBox');
-                const videoBox = $('cardVideoBox');
-                const audioEl = $('cardAudioPlayer');
-                const videoEl = $('cardVideoPlayer');
-                const visMount = $('cardAudioVisualizerMount');
-                setVisible(audioBox, false);
-                setVisible(videoBox, false);
-                setVisible($('audioErrorMsg'), false);
-                setVisible($('videoErrorMsg'), false);
-                audioEl.pause();
-                videoEl.pause();
-
-                const cleanMediaUrl = normalizeMediaUrl(data.mu, data.mt === 'mp4' ? 'video' : 'audio');
-                if (data.mt === 'mp3' && cleanMediaUrl) {
-                    setVisible(audioBox, true);
-                    const visStyle = ['vinyl', 'bars', 'none'].includes(data.as) ? data.as : 'vinyl';
-                    const visColor = data.ac || 'sunset';
-                    const visSpin = data.ar === undefined ? true : Boolean(data.ar);
-
-                    if (visStyle === 'none') {
-                        visMount.innerHTML = '';
-                        setVisible(visMount, false);
-                    } else {
-                        setVisible(visMount, true);
-                        visMount.innerHTML = buildAudioVisualizerHTML(visStyle, visColor, visSpin, false);
-                    }
-
-                    audioEl.src = cleanMediaUrl;
-                    audioEl.load();
-                    updateCustomAudioUI();
-
-                    const setVisPlaying = function (isPlaying) {
-                        const root = visMount.querySelector('.audio-vis-root');
-                        if (!root) return;
-                        if (isPlaying) root.classList.add('playing');
-                        else root.classList.remove('playing');
-                    };
-
-                    audioEl.onloadedmetadata = updateCustomAudioUI;
-                    audioEl.ontimeupdate = updateCustomAudioUI;
-                    audioEl.onplay = function () { setVisPlaying(true); updateCustomAudioUI(); };
-                    audioEl.onpause = function () { setVisPlaying(false); updateCustomAudioUI(); };
-                    audioEl.onended = function () { setVisPlaying(false); updateCustomAudioUI(); };
-                    audioEl.onerror = function () {
-                        const errEl = $('audioErrorMsg');
-                        errEl.textContent = /drive\.google\.com/i.test(cleanMediaUrl)
-                            ? 'ไม่สามารถเล่นเสียงได้ กรุณาตรวจสอบว่าเจ้าของไฟล์ตั้งค่าแชร์ Google Drive เป็น "ทุกคนที่มีลิงก์"'
-                            : 'ไม่สามารถโหลดไฟล์เสียงได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ';
-                        setVisible(errEl, true);
-                    };
-                } else if (data.mt === 'mp4' && cleanMediaUrl) {
-                    setVisible(videoBox, true);
-                    videoEl.src = cleanMediaUrl;
-                    videoEl.load();
-                    videoEl.onerror = function () {
-                        const errEl = $('videoErrorMsg');
-                        errEl.textContent = /drive\.google\.com/i.test(cleanMediaUrl)
-                            ? 'ไม่สามารถเล่นวิดีโอได้ กรุณาตรวจสอบว่าเจ้าของไฟล์ตั้งค่าแชร์ Google Drive เป็น "ทุกคนที่มีลิงก์"'
-                            : 'ไม่สามารถโหลดวิดีโอได้ ลิงก์อาจถูกบล็อกหรือหมดอายุ';
-                        setVisible(errEl, true);
-                    };
-                }
-            }
-
-            function openCardEnvelope() {
-                setVisible($('envelopeCover'), false);
-                if ($('coverDecoLayer')) $('coverDecoLayer').innerHTML = '';
-
-                setVisible($('openedCard'), true);
-                const innerTheme = THEMES[state.cardTheme] || THEMES.dark;
-                document.body.style.backgroundColor = '#020617';
-                if ($('appShell')) $('appShell').style.background = '#020617';
-
-                if (state.activeViewerEffect && state.activeViewerEffect !== 'none') {
-                    triggerLoverEffect(state.activeViewerEffect);
-                }
-
-                const audioEl = $('cardAudioPlayer');
-                const videoEl = $('cardVideoPlayer');
-                if (!$('cardAudioBox').classList.contains('is-hidden')) {
-                    audioEl.play().catch(function () {});
-                } else if (!$('cardVideoBox').classList.contains('is-hidden')) {
-                    videoEl.play().catch(function () {});
-                }
-            }
-
-            function routeByHash() {
-                try {
-                    const hash = window.location.hash || '';
-                    if (hash.startsWith('#v=')) {
-                        const decoded = decodePayload(hash.slice(3));
-                        if (decoded) {
-                            showViewerScreen(decoded);
-                            return;
-                        }
-                    }
-                    showCreatorScreen();
-                } catch (e) {
-                    console.error(e);
-                    showCreatorScreen();
-                }
-            }
-
-            /* Bind all events cleanly inside DOMContentLoaded */
-            document.addEventListener('DOMContentLoaded', function () {
-                try {
-                    /* Delegated click handler for all buttons */
-                    document.addEventListener('click', function (e) {
-                        try {
-                            const btn = e.target.closest('button');
-                            if (!btn) return;
-
-                            if (btn.dataset.cat) {
-                                selectCategory(btn.dataset.cat);
-                                return;
-                            }
-                            if (btn.dataset.eff) {
-                                selectLoverEffect(btn.dataset.eff);
-                                return;
-                            }
-                            if (btn.dataset.envTheme) {
-                                selectEnvTheme(btn.dataset.envTheme);
-                                return;
-                            }
-                            if (btn.dataset.envIcon) {
-                                selectEnvIcon(btn.dataset.envIcon);
-                                return;
-                            }
-                            if (btn.dataset.envDeco) {
-                                selectEnvDeco(btn.dataset.envDeco);
-                                return;
-                            }
-                            if (btn.dataset.media) {
-                                selectMediaType(btn.dataset.media);
-                                return;
-                            }
-                            if (btn.dataset.avis) {
-                                selectAudioVisStyle(btn.dataset.avis);
-                                return;
-                            }
-                            if (btn.dataset.acolor) {
-                                selectAudioVisColor(btn.dataset.acolor);
-                                return;
-                            }
-                            if (btn.dataset.theme) {
-                                selectCardTheme(btn.dataset.theme);
-                                return;
-                            }
-
-                            switch (btn.id) {
-                                case 'btnPreviewEffect':
-                                    triggerLoverEffect(state.loverEffect);
-                                    break;
-                                case 'btnPreviewGif':
-                                    previewCreatorGif();
-                                    break;
-                                case 'btnTestMp3Url':
-                                    testCreatorMedia('audio');
-                                    break;
-                                case 'btnTestMp4Url':
-                                    testCreatorMedia('video');
-                                    break;
-                                case 'btnSwitchToDriveMp3':
-                                    selectMediaType('mp3url');
-                                    if ($('urlMp3')) $('urlMp3').focus();
-                                    break;
-                                case 'btnStartRec':
-                                    startRecording();
-                                    break;
-                                case 'btnStopRec':
-                                    stopRecording();
-                                    break;
-                                case 'btnGenerate':
-                                    createCardLink();
-                                    break;
-                                case 'btnCopyLink':
-                                    copyShareLink();
-                                    break;
-                                case 'btnPreviewViewer': {
-                                    const link = $('generatedUrlInput').value;
-                                    if (link && link.includes('#v=')) {
-                                        window.location.hash = link.split('#')[1];
-                                        routeByHash();
-                                    }
-                                    break;
-                                }
-                                case 'coverOpenBtn':
-                                    openCardEnvelope();
-                                    break;
-                                case 'customAudioPlayBtn': {
-                                    const audioEl = $('cardAudioPlayer');
-                                    if (audioEl.paused || audioEl.ended) audioEl.play().catch(function () {});
-                                    else audioEl.pause();
-                                    updateCustomAudioUI();
-                                    break;
-                                }
-                                case 'customAudioMuteBtn': {
-                                    const audioEl = $('cardAudioPlayer');
-                                    audioEl.muted = !audioEl.muted;
-                                    updateCustomAudioUI();
-                                    break;
-                                }
-                                case 'btnCloseToast':
-                                    hideToast();
-                                    break;
-                            }
-                        } catch (clickErr) {
-                            console.error(clickErr);
-                        }
-                    });
-
-                    /* Live text input updates */
-                    $('inputTitle').addEventListener('input', updateEnvelopePreview);
-                    $('inputSender').addEventListener('input', updateEnvelopePreview);
-                    $('inputMessage').addEventListener('input', updateThemeBannerPreview);
-                    $('inputGifUrl').addEventListener('input', function () {
-                        if (!$('inputGifUrl').value.trim()) {
-                            setVisible($('creatorGifPreviewBox'), false);
-                        }
-                    });
-
-                    /* GIF image error fallback (Google Drive lh3 -> uc?export=view) */
-                    $('creatorGifImg').addEventListener('load', function () {
-                        $('creatorGifStatus').style.color = '#34d399';
-                        $('creatorGifStatus').textContent = 'โหลดภาพ GIF สำเร็จ';
-                    });
-                    $('creatorGifImg').addEventListener('error', function () {
-                        const img = $('creatorGifImg');
-                        const driveMatch = (img.src || '').match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
-                        if (driveMatch && driveMatch[1] && !img.dataset.fallbackTried) {
-                            img.dataset.fallbackTried = '1';
-                            img.src = 'https://drive.google.com/uc?export=view&id=' + driveMatch[1];
-                            return;
-                        }
-                        $('creatorGifStatus').style.color = '#fb7185';
-                        $('creatorGifStatus').textContent = 'โหลดภาพไม่สำเร็จ กรุณาตรวจสอบว่าตั้งค่าแชร์ Google Drive เป็น "ทุกคนที่มีลิงก์" แล้ว';
-                    });
-                    $('cardGifImg').addEventListener('error', function () {
-                        const img = $('cardGifImg');
-                        const driveMatch = (img.src || '').match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
-                        if (driveMatch && driveMatch[1] && !img.dataset.fallbackTried) {
-                            img.dataset.fallbackTried = '1';
-                            img.src = 'https://drive.google.com/uc?export=view&id=' + driveMatch[1];
-                            return;
-                        }
-                        setVisible($('cardGifBox'), false);
-                    });
-
-                    /* Local audio file input */
-                    $('fileMp3').addEventListener('change', function () {
-                        handleLocalAudioFile(this);
-                    });
-
-                    /* Spin toggle checkbox */
-                    $('chkAudioSpin').addEventListener('change', function () {
-                        state.audioVisSpin = Boolean(this.checked);
-                        $('audioSpinSubtext').textContent = state.audioVisSpin
-                            ? 'ติ๊กถูก: หมุนและเคลื่อนไหวตามจังหวะขณะเล่นเพลง'
-                            : 'ไม่ได้ติ๊ก: แสดงภาพนิ่งไม่หมุนขณะเล่นเพลง';
-                        renderCreatorAudioVisPreview();
-                    });
-
-                    /* Custom audio seek slider */
-                    $('customAudioSeek').addEventListener('input', function () {
-                        const audioEl = $('cardAudioPlayer');
-                        if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-                            audioEl.currentTime = (parseFloat(this.value) / 100) * audioEl.duration;
-                            updateCustomAudioUI();
-                        }
-                    });
-
-                    /* Prevent right-click save on video */
-                    $('cardVideoPlayer').addEventListener('contextmenu', function (e) {
-                        e.preventDefault();
-                    });
-
-                    window.addEventListener('hashchange', routeByHash);
-                    routeByHash();
-                } catch (initErr) {
-                    console.error('Initialization error:', initErr);
-                }
-            });
-        })();
-    </script>
+  <div id="burstLayer" class="burst-layer"></div>
+  <div id="floatLayer" class="float-layer"></div>
+  <div id="toastBanner" class="toast-banner is-hidden"></div>
+
+  <div class="page-wrap">
+    <section id="creatorView" class="panel stack-lg">
+      <div class="row-flex" style="justify-content: space-between;">
+        <h1 class="page-title">สร้างการ์ดข้อความ</h1>
+        <span class="mode-pill">โหมดผู้สร้าง</span>
+      </div>
+
+      <div>
+        <span class="field-label">หมวดหมู่ผู้รับ</span>
+        <div class="grid-2">
+          <button type="button" class="btn-base is-active" data-category="friend">🤝 ส่งให้เพื่อน</button>
+          <button type="button" class="btn-base" data-category="partner">💖 ส่งให้แฟน</button>
+        </div>
+      </div>
+
+      <div id="partnerOptionsBox" class="sub-box stack-md is-hidden">
+        <span class="field-label" style="margin-bottom: 0;">เอฟเฟกต์พุ่งกระจายตอนเปิดซอง</span>
+        <div class="grid-3">
+          <button type="button" class="btn-base btn-small is-active" data-burst="roses">🌹🌷😘🩷</button>
+          <button type="button" class="btn-base btn-small" data-burst="hearts">💖💘✨🥰</button>
+          <button type="button" class="btn-base btn-small" data-burst="stars">⭐🌟💫🎉</button>
+          <button type="button" class="btn-base btn-small" data-burst="butterflies">🦋🌸🌷💞</button>
+          <button type="button" class="btn-base btn-small" data-burst="fireworks">🎆🎇✨❤️‍🔥</button>
+          <button type="button" class="btn-base btn-small" data-burst="none">ไม่แสดง</button>
+        </div>
+        <button type="button" id="previewBurstBtn" class="btn-base btn-small">ลองดูเอฟเฟกต์พุ่งกระจาย</button>
+      </div>
+
+      <div class="stack-md">
+        <div>
+          <label class="field-label" for="titleInput">หัวข้อการ์ด</label>
+          <input id="titleInput" class="text-input" type="text" maxlength="80" placeholder="เช่น มีอะไรจะบอก..., คิดถึงนะ">
+        </div>
+        <div>
+          <label class="field-label" for="senderInput">จากใคร (ไม่บังคับ)</label>
+          <input id="senderInput" class="text-input" type="text" maxlength="60" placeholder="เช่น ภีม, คนของคุณ">
+        </div>
+      </div>
+
+      <div class="sub-box stack-md">
+        <span class="field-label" style="margin-bottom: 0;">ตกแต่งหน้าซองจดหมาย (หน้าก่อนกดเปิดอ่าน)</span>
+        <div>
+          <span class="muted" style="display:block; margin-bottom:6px;">1. ธีมสีหน้าซอง</span>
+          <div class="grid-2">
+            <button type="button" class="btn-base btn-small is-active" data-cover-theme="dark">Minimal Dark</button>
+            <button type="button" class="btn-base btn-small" data-cover-theme="cyber">Cyberpunk</button>
+            <button type="button" class="btn-base btn-small" data-cover-theme="pastel">Pastel Sweet</button>
+            <button type="button" class="btn-base btn-small" data-cover-theme="retro">Retro Tape</button>
+            <button type="button" class="btn-base btn-small" data-cover-theme="sunset">Sunset Glow</button>
+            <button type="button" class="btn-base btn-small" data-cover-theme="ocean">Ocean Breeze</button>
+            <button type="button" class="btn-base btn-small" data-cover-theme="matcha">Matcha Latte</button>
+            <button type="button" class="btn-base btn-small" data-cover-theme="gold">Royal Gold</button>
+          </div>
+        </div>
+        <div>
+          <span class="muted" style="display:block; margin-bottom:6px;">2. ไอคอนตรงกลางซอง</span>
+          <div class="grid-3">
+            <button type="button" class="btn-base btn-small is-active" data-cover-icon="✉️">✉️ ซองจดหมาย</button>
+            <button type="button" class="btn-base btn-small" data-cover-icon="💌">💌 จดหมายรัก</button>
+            <button type="button" class="btn-base btn-small" data-cover-icon="🎁">🎁 กล่องของขวัญ</button>
+            <button type="button" class="btn-base btn-small" data-cover-icon="🧸">🧸 ตุ๊กตาหมี</button>
+            <button type="button" class="btn-base btn-small" data-cover-icon="🌹">🌹 ดอกกุหลาบ</button>
+            <button type="button" class="btn-base btn-small" data-cover-icon="💿">💿 แผ่นเพลง</button>
+          </div>
+        </div>
+        <div>
+          <span class="muted" style="display:block; margin-bottom:6px;">3. ของตกแต่งรอบหน้าซอง</span>
+          <div class="grid-2">
+            <button type="button" class="btn-base btn-small is-active" data-cover-deco="none">ไม่ตกแต่ง</button>
+            <button type="button" class="btn-base btn-small" data-cover-deco="sparkles">✨ ดาววิบวับ</button>
+            <button type="button" class="btn-base btn-small" data-cover-deco="hearts">🩷 หัวใจลอย</button>
+            <button type="button" class="btn-base btn-small" data-cover-deco="glow">🌟 กรอบเรืองแสง</button>
+          </div>
+        </div>
+        <div id="coverPreviewBox" class="envelope-card" style="padding: 18px 14px;">
+          <div id="coverPreviewDeco" class="deco-layer"></div>
+          <div id="coverPreviewCircle" class="envelope-icon-circle" style="width:52px; height:52px; font-size:24px; margin-bottom:8px;">✉️</div>
+          <p id="coverPreviewTitle" class="envelope-title" style="font-size:17px;">มีอะไรจะบอก...</p>
+          <p id="coverPreviewFrom" class="envelope-from" style="margin-bottom:10px; font-size:12px;">จาก: ผู้ส่ง</p>
+          <div id="coverPreviewBtn" class="envelope-open-btn" style="padding:9px 14px; font-size:13px;">กดเพื่อเปิดอ่าน</div>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" for="messageInput">ข้อความที่อยากบอก</label>
+        <textarea id="messageInput" class="text-area" maxlength="1200" placeholder="พิมพ์ข้อความความในใจหรือคำอวยพร..."></textarea>
+      </div>
+
+      <div class="sub-box stack-sm">
+        <label class="field-label" for="gifUrlInput" style="margin-bottom:0;">ลิงก์รูป GIF (ไม่บังคับ)</label>
+        <input id="gifUrlInput" class="text-input" type="url" placeholder="https://...">
+      </div>
+
+      <div class="sub-box stack-md">
+        <span class="field-label" style="margin-bottom:0;">เพลงหรือเสียงประกอบ (ไม่บังคับ)</span>
+        <div class="grid-3">
+          <button type="button" class="btn-base btn-small is-active" data-audio-mode="none">ไม่ใส่เสียง</button>
+          <button type="button" class="btn-base btn-small" data-audio-mode="file">ไฟล์/ลิงก์ MP3</button>
+          <button type="button" class="btn-base btn-small" data-audio-mode="record">อัดเสียงสด</button>
+        </div>
+
+        <div id="audioFileBox" class="stack-sm is-hidden">
+          <input id="audioFileInput" class="file-input" type="file" accept="audio/*">
+          <input id="audioUrlInput" class="text-input" type="url" placeholder="หรือวางลิงก์เสียง MP3">
+        </div>
+
+        <div id="audioRecordBox" class="stack-sm is-hidden">
+          <div class="row-flex">
+            <button type="button" id="recordBtn" class="btn-base btn-small">🎙️ เริ่มอัดเสียง</button>
+            <button type="button" id="stopRecordBtn" class="btn-base btn-small is-hidden">⏹️ หยุดอัด</button>
+            <span id="recordStatus" class="muted">พร้อมอัดเสียง</span>
+          </div>
+          <audio id="recordPreviewPlayer" controls class="is-hidden" style="width:100%;"></audio>
+        </div>
+
+        <div id="audioVisualBox" class="sub-box stack-md is-hidden">
+          <span class="field-label" style="margin-bottom:0;">ปรับแต่งตัวเล่นเสียง</span>
+          <div class="grid-3">
+            <button type="button" class="btn-base btn-small is-active" data-vis-style="vinyl">💿 แผ่นเสียง</button>
+            <button type="button" class="btn-base btn-small" data-vis-style="eq">📊 คลื่นเสียง</button>
+            <button type="button" class="btn-base btn-small" data-vis-style="off">🚫 ปิด</button>
+          </div>
+          <div class="grid-3">
+            <button type="button" class="btn-base btn-small is-active" data-vis-color="#ff7a45">ส้มปะการัง</button>
+            <button type="button" class="btn-base btn-small" data-vis-color="#ff5fa2">ชมพูโรส</button>
+            <button type="button" class="btn-base btn-small" data-vis-color="#38bdf8">ฟ้านีออน</button>
+            <button type="button" class="btn-base btn-small" data-vis-color="#f59e0b">ทองหรู</button>
+            <button type="button" class="btn-base btn-small" data-vis-color="#34d399">เขียวมิ้นต์</button>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="visSpinCheckbox" checked>
+            <span>ให้หมุน / เคลื่อนไหวขณะเล่นเสียง</span>
+          </label>
+          <div id="visualPreviewContainer" class="audio-stage" style="margin-bottom:0;"></div>
+        </div>
+      </div>
+
+      <div class="sub-box stack-sm">
+        <label class="field-label" for="videoUrlInput" style="margin-bottom:0;">ลิงก์วิดีโอ MP4 (ไม่บังคับ)</label>
+        <input id="videoUrlInput" class="text-input" type="url" placeholder="https://...">
+      </div>
+
+      <div>
+        <span class="field-label">ธีมหน้าการ์ดด้านใน</span>
+        <div class="grid-2">
+          <button type="button" class="btn-base btn-small is-active" data-card-theme="dark">Minimal Dark</button>
+          <button type="button" class="btn-base btn-small" data-card-theme="cyber">Cyberpunk</button>
+          <button type="button" class="btn-base btn-small" data-card-theme="pastel">Pastel Sweet</button>
+          <button type="button" class="btn-base btn-small" data-card-theme="retro">Retro Tape</button>
+          <button type="button" class="btn-base btn-small" data-card-theme="sunset">Sunset Glow</button>
+          <button type="button" class="btn-base btn-small" data-card-theme="ocean">Ocean Breeze</button>
+          <button type="button" class="btn-base btn-small" data-card-theme="matcha">Matcha Latte</button>
+          <button type="button" class="btn-base btn-small" data-card-theme="gold">Royal Gold</button>
+        </div>
+      </div>
+
+      <button type="button" id="generateLinkBtn" class="btn-primary">สร้างลิงก์การ์ด</button>
+
+      <div id="shareResultBox" class="sub-box stack-sm is-hidden">
+        <span class="field-label" style="margin-bottom:0;">ลิงก์สำหรับส่งให้ผู้รับ</span>
+        <input id="shareLinkInput" class="text-input" type="text" readonly>
+        <div class="row-flex">
+          <button type="button" id="copyLinkBtn" class="btn-base btn-small">คัดลอกลิงก์</button>
+          <button type="button" id="openPreviewBtn" class="btn-base btn-small">เปิดดูหน้าผู้รับ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="recipientView" class="is-hidden">
+      <div id="envelopeScreen" class="envelope-card">
+        <div id="recipientCoverDeco" class="deco-layer"></div>
+        <div id="recipientCoverCircle" class="envelope-icon-circle">✉️</div>
+        <h2 id="recipientCoverTitle" class="envelope-title">มีข้อความส่งถึงคุณ</h2>
+        <p id="recipientCoverFrom" class="envelope-from"></p>
+        <button type="button" id="openCardBtn" class="envelope-open-btn">กดเพื่อเปิดอ่าน</button>
+      </div>
+
+      <div id="cardContentScreen" class="card-view is-hidden">
+        <div id="cardBanner" class="card-banner"></div>
+        <h2 id="cardHeading" class="card-heading"></h2>
+        <p id="cardSender" class="card-sender"></p>
+        <div id="cardMessageBox" class="card-message-box"></div>
+        <img id="cardGifImg" class="media-gif-img is-hidden" alt="GIF">
+        <div id="recipientAudioStage" class="audio-stage is-hidden">
+          <div id="recipientVisualSlot"></div>
+          <div class="audio-controls-bar">
+            <button type="button" id="recipientPlayBtn" class="audio-play-btn">▶</button>
+            <div class="audio-progress-wrap">
+              <div id="recipientTimeText" class="audio-time">0:00 / 0:00</div>
+              <input id="recipientSeekBar" class="audio-seek" type="range" min="0" max="100" value="0" step="0.1">
+            </div>
+          </div>
+          <audio id="recipientAudioEl" preload="metadata"></audio>
+        </div>
+        <video id="cardVideoEl" class="media-video is-hidden" controls playsinline></video>
+        <div id="cardDateText" class="card-date"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (function() {
+    "use strict";
+
+    var THEMES = {
+      dark: { bg: "#090c16", cardBg: "linear-gradient(160deg, #141b30 0%, #0d1221 100%)", text: "#f3f5fc", circleBg: "rgba(108, 99, 255, 0.22)", btnBg: "linear-gradient(135deg, #6c63ff, #8b5cf6)", btnText: "#ffffff", boxBg: "rgba(255,255,255,0.06)", bannerBg: "rgba(108,99,255,0.16)", bannerText: "#d5d2ff" },
+      cyber: { bg: "#090617", cardBg: "linear-gradient(160deg, #1b0f36 0%, #0b192c 100%)", text: "#f5f7ff", circleBg: "rgba(255, 42, 133, 0.22)", btnBg: "linear-gradient(135deg, #ff2a85, #00e5ff)", btnText: "#070913", boxBg: "rgba(0,229,255,0.08)", bannerBg: "rgba(255,42,133,0.18)", bannerText: "#ff9ec7" },
+      pastel: { bg: "#fff4f8", cardBg: "linear-gradient(160deg, #ffe3ee 0%, #fff9fb 100%)", text: "#3b2330", circleBg: "rgba(255, 118, 168, 0.24)", btnBg: "linear-gradient(135deg, #ff6fa5, #ff9ebb)", btnText: "#ffffff", boxBg: "rgba(255,255,255,0.78)", bannerBg: "rgba(255,118,168,0.16)", bannerText: "#8f2d56" },
+      retro: { bg: "#f6efe2", cardBg: "linear-gradient(160deg, #faeed8 0%, #efe0c4 100%)", text: "#2c2118", circleBg: "rgba(217, 119, 6, 0.2)", btnBg: "linear-gradient(135deg, #d97706, #b45309)", btnText: "#ffffff", boxBg: "rgba(255,252,245,0.75)", bannerBg: "rgba(180,83,9,0.14)", bannerText: "#78350f" },
+      sunset: { bg: "#1b0d16", cardBg: "linear-gradient(160deg, #3b1729 0%, #231124 100%)", text: "#fff1f5", circleBg: "rgba(251, 113, 133, 0.24)", btnBg: "linear-gradient(135deg, #fb7185, #f59e0b)", btnText: "#ffffff", boxBg: "rgba(255,255,255,0.08)", bannerBg: "rgba(251,113,133,0.18)", bannerText: "#fecdd3" },
+      ocean: { bg: "#071622", cardBg: "linear-gradient(160deg, #0d2b42 0%, #081b2b 100%)", text: "#e6f6ff", circleBg: "rgba(56, 189, 248, 0.22)", btnBg: "linear-gradient(135deg, #0ea5e9, #2dd4bf)", btnText: "#04131c", boxBg: "rgba(255,255,255,0.07)", bannerBg: "rgba(56,189,248,0.16)", bannerText: "#bae6fd" },
+      matcha: { bg: "#eef4eb", cardBg: "linear-gradient(160deg, #dce8d5 0%, #f6faf3 100%)", text: "#1d2e1e", circleBg: "rgba(77, 124, 15, 0.2)", btnBg: "linear-gradient(135deg, #4d7c0f, #65a30d)", btnText: "#ffffff", boxBg: "rgba(255,255,255,0.78)", bannerBg: "rgba(77,124,15,0.14)", bannerText: "#2c470b" },
+      gold: { bg: "#120f08", cardBg: "linear-gradient(160deg, #29200e 0%, #171208 100%)", text: "#fdf6e3", circleBg: "rgba(234, 179, 8, 0.24)", btnBg: "linear-gradient(135deg, #eab308, #ca8a04)", btnText: "#161106", boxBg: "rgba(255,255,255,0.07)", bannerBg: "rgba(234,179,8,0.16)", bannerText: "#fef08a" }
+    };
+
+    var BURST_SETS = {
+      roses: ["🌹", "🌷", "😘", "🩷"],
+      hearts: ["💖", "💘", "✨", "🥰"],
+      stars: ["⭐", "🌟", "💫", "🎉"],
+      butterflies: ["🦋", "🌸", "🌷", "💞"],
+      fireworks: ["🎆", "🎇", "✨", "❤️‍🔥"],
+      none: []
+    };
+
+    var state = {
+      category: "friend",
+      burst: "roses",
+      coverTheme: "dark",
+      coverIcon: "✉️",
+      coverDeco: "none",
+      audioMode: "none",
+      visStyle: "vinyl",
+      visColor: "#ff7a45",
+      visSpin: true,
+      cardTheme: "dark",
+      embeddedAudioData: "",
+      recordedAudioData: "",
+      mediaRecorder: null,
+      recordChunks: []
+    };
+
+    function showToast(msg) {
+      var b = document.getElementById("toastBanner");
+      b.textContent = msg;
+      b.classList.remove("is-hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(function() { b.classList.add("is-hidden"); }, 2800);
+    }
+
+    function applyCoverStyle(elCard, elCircle, elBtn, elDeco, themeKey, icon, decoType) {
+      var t = THEMES[themeKey] || THEMES.dark;
+      elCard.style.background = t.cardBg;
+      elCard.style.color = t.text;
+      elCard.classList.toggle("has-glow", decoType === "glow");
+      elCircle.style.background = t.circleBg;
+      elCircle.textContent = icon || "✉️";
+      elBtn.style.background = t.btnBg;
+      elBtn.style.color = t.btnText;
+      elDeco.innerHTML = "";
+      var icons = decoType === "sparkles" ? ["✨", "⭐", "✨", "💫"] : (decoType === "hearts" ? ["🩷", "💖", "💗", "💕"] : []);
+      var spots = [{ top: "10%", left: "8%" }, { top: "14%", right: "9%" }, { bottom: "16%", left: "10%" }, { bottom: "12%", right: "8%" }];
+      for (var i = 0; i < icons.length; i++) {
+        var span = document.createElement("span");
+        span.className = "deco-item";
+        span.textContent = icons[i];
+        span.style.animationDelay = (i * 0.45) + "s";
+        Object.keys(spots[i]).forEach(function(k) { span.style[k] = spots[i][k]; });
+        elDeco.appendChild(span);
+      }
+    }
+
+    function refreshCoverPreview() {
+      var titleVal = (document.getElementById("titleInput").value || "").trim() || "มีอะไรจะบอก...";
+      var senderVal = (document.getElementById("senderInput").value || "").trim();
+      document.getElementById("coverPreviewTitle").textContent = titleVal;
+      document.getElementById("coverPreviewFrom").textContent = senderVal ? ("จาก: " + senderVal) : "จาก: ผู้ส่ง";
+      applyCoverStyle(
+        document.getElementById("coverPreviewBox"),
+        document.getElementById("coverPreviewCircle"),
+        document.getElementById("coverPreviewBtn"),
+        document.getElementById("coverPreviewDeco"),
+        state.coverTheme,
+        state.coverIcon,
+        state.coverDeco
+      );
+    }
+
+    function buildVisualizerHTML(style, color, spin, isPlaying) {
+      if (style === "off") return "";
+      if (style === "eq") {
+        return '<div class="eq-bars' + (spin && isPlaying ? " is-playing" : "") + '" style="--disc-label:' + color + ';"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>';
+      }
+      return '<div class="vinyl-disc' + (spin ? " spin-anim" + (!isPlaying ? " paused-anim" : "") : "") + '" style="--disc-label:' + color + ';"></div>';
+    }
+
+    function refreshAudioVisualUI() {
+      var box = document.getElementById("audioVisualBox");
+      var show = state.audioMode === "file" || state.audioMode === "record";
+      box.classList.toggle("is-hidden", !show);
+      var slot = document.getElementById("visualPreviewContainer");
+      slot.innerHTML = state.visStyle === "off" ? '<div class="muted" style="text-align:center;">ปิดการแสดงผล</div>' : buildVisualizerHTML(state.visStyle, state.visColor, state.visSpin, true);
+    }
+
+    function triggerBurst(burstKey) {
+      var emojis = BURST_SETS[burstKey] || [];
+      var layer = document.getElementById("burstLayer");
+      for (var i = 0; i < 20; i++) {
+        var el = document.createElement("span");
+        el.className = "burst-item";
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = (20 + Math.random() * 60) + "%";
+        el.style.top = (42 + Math.random() * 25) + "%";
+        el.style.setProperty("--tx", ((Math.random() - 0.5) * 260).toFixed(0) + "px");
+        el.style.setProperty("--ty", (-80 - Math.random() * 190).toFixed(0) + "px");
+        layer.appendChild(el);
+        setTimeout((function(n){ return function(){ if (n.parentNode) n.parentNode.removeChild(n); }; })(el), 1350);
+      }
+    }
+
+    function startFloatingHearts(burstKey) {
+      var emojis = BURST_SETS[burstKey] || [];
+      if (!emojis.length) return;
+      var layer = document.getElementById("floatLayer");
+      setInterval(function() {
+        var h = document.createElement("span");
+        h.className = "float-heart";
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = (5 + Math.random() * 88) + "%";
+        layer.appendChild(h);
+        setTimeout(function() { if (h.parentNode) h.parentNode.removeChild(h); }, 4600);
+      }, 950);
+    }
+
+    function encodePayload(obj) {
+      var bytes = new TextEncoder().encode(JSON.stringify(obj));
+      var bin = "";
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(hashStr) {
+      if (!hashStr || hashStr.indexOf("#v=") !== 0) return null;
+      var b64 = hashStr.slice(3).replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      var m = Math.floor(sec / 60);
+      var s = Math.floor(sec % 60);
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    function renderRecipientView(data) {
+      document.getElementById("creatorView").classList.add("is-hidden");
+      document.getElementById("recipientView").classList.remove("is-hidden");
+      var cTheme = THEMES[data.coverTheme || data.cardTheme || "dark"] || THEMES.dark;
+      document.body.style.background = cTheme.bg;
+      applyCoverStyle(document.getElementById("envelopeScreen"), document.getElementById("recipientCoverCircle"), document.getElementById("openCardBtn"), document.getElementById("recipientCoverDeco"), data.coverTheme || data.cardTheme || "dark", data.coverIcon || "✉️", data.coverDeco || "none");
+      document.getElementById("recipientCoverTitle").textContent = data.title || "มีข้อความส่งถึงคุณ";
+      var fromEl = document.getElementById("recipientCoverFrom");
+      if (data.sender) { fromEl.textContent = "จาก: " + data.sender; } else { fromEl.classList.add("is-hidden"); }
+
+      document.getElementById("openCardBtn").addEventListener("click", function() {
+        var t = THEMES[data.cardTheme] || THEMES.dark;
+        document.body.style.background = t.bg;
+        document.getElementById("envelopeScreen").classList.add("is-hidden");
+        var card = document.getElementById("cardContentScreen");
+        card.classList.remove("is-hidden");
+        card.style.background = t.cardBg;
+        card.style.color = t.text;
+        var banner = document.getElementById("cardBanner");
+        banner.style.background = t.bannerBg;
+        banner.style.color = t.bannerText;
+        banner.textContent = data.category === "partner" ? "💖 การ์ดพิเศษสำหรับคนสำคัญ" : "🤝 การ์ดข้อความสำหรับเพื่อน";
+        document.getElementById("cardHeading").textContent = data.title || "การ์ดข้อความ";
+        var cSender = document.getElementById("cardSender");
+        if (data.sender) { cSender.textContent = "จาก: " + data.sender; } else { cSender.classList.add("is-hidden"); }
+        var msgBox = document.getElementById("cardMessageBox");
+        msgBox.style.background = t.boxBg;
+        msgBox.textContent = data.message || "";
+        if (data.gifUrl) { var g = document.getElementById("cardGifImg"); g.src = data.gifUrl; g.classList.remove("is-hidden"); }
+        if (data.videoUrl) { var v = document.getElementById("cardVideoEl"); v.src = data.videoUrl; v.classList.remove("is-hidden"); }
+        if (data.audioUrl) {
+          var stage = document.getElementById("recipientAudioStage");
+          var audio = document.getElementById("recipientAudioEl");
+          var slot = document.getElementById("recipientVisualSlot");
+          var playBtn = document.getElementById("recipientPlayBtn");
+          var timeText = document.getElementById("recipientTimeText");
+          var seekBar = document.getElementById("recipientSeekBar");
+          stage.classList.remove("is-hidden");
+          audio.src = data.audioUrl;
+          var vStyle = data.visStyle || "vinyl";
+          var vColor = data.visColor || "#ff7a45";
+          var vSpin = data.visSpin !== false;
+          slot.innerHTML = vStyle === "off" ? "" : buildVisualizerHTML(vStyle, vColor, vSpin, false);
+          playBtn.style.background = vColor;
+          seekBar.style.accentColor = vColor;
+          playBtn.addEventListener("click", function() { if (audio.paused) audio.play(); else audio.pause(); });
+          audio.addEventListener("play", function() { playBtn.textContent = "❚❚"; if (vStyle !== "off") slot.innerHTML = buildVisualizerHTML(vStyle, vColor, vSpin, true); });
+          audio.addEventListener("pause", function() { playBtn.textContent = "▶"; if (vStyle !== "off") slot.innerHTML = buildVisualizerHTML(vStyle, vColor, vSpin, false); });
+          audio.addEventListener("timeupdate", function() {
+            if (isFinite(audio.duration) && audio.duration > 0) seekBar.value = ((audio.currentTime / audio.duration) * 100).toFixed(2);
+            timeText.textContent = formatTime(audio.currentTime) + " / " + formatTime(audio.duration);
+          });
+          seekBar.addEventListener("input", function() { if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (parseFloat(seekBar.value) / 100) * audio.duration; });
+          audio.play().catch(function() {});
+        }
+        document.getElementById("cardDateText").textContent = data.createdAt || "";
+        if (data.category === "partner") {
+          triggerBurst(data.burst || "roses");
+          startFloatingHearts(data.burst || "roses");
+        }
+      });
+    }
+
+    function initCreator() {
+      document.addEventListener("click", function(e) {
+        var cat = e.target.closest("[data-category]");
+        if (cat) {
+          state.category = cat.getAttribute("data-category");
+          document.querySelectorAll("[data-category]").forEach(function(b){ b.classList.toggle("is-active", b === cat); });
+          document.getElementById("partnerOptionsBox").classList.toggle("is-hidden", state.category !== "partner");
+        }
+        var burst = e.target.closest("[data-burst]");
+        if (burst) {
+          state.burst = burst.getAttribute("data-burst");
+          document.querySelectorAll("[data-burst]").forEach(function(b){ b.classList.toggle("is-active", b === burst); });
+          triggerBurst(state.burst);
+        }
+        var ct = e.target.closest("[data-cover-theme]");
+        if (ct) {
+          state.coverTheme = ct.getAttribute("data-cover-theme");
+          document.querySelectorAll("[data-cover-theme]").forEach(function(b){ b.classList.toggle("is-active", b === ct); });
+          refreshCoverPreview();
+        }
+        var ci = e.target.closest("[data-cover-icon]");
+        if (ci) {
+          state.coverIcon = ci.getAttribute("data-cover-icon");
+          document.querySelectorAll("[data-cover-icon]").forEach(function(b){ b.classList.toggle("is-active", b === ci); });
+          refreshCoverPreview();
+        }
+        var cd = e.target.closest("[data-cover-deco]");
+        if (cd) {
+          state.coverDeco = cd.getAttribute("data-cover-deco");
+          document.querySelectorAll("[data-cover-deco]").forEach(function(b){ b.classList.toggle("is-active", b === cd); });
+          refreshCoverPreview();
+        }
+        var am = e.target.closest("[data-audio-mode]");
+        if (am) {
+          state.audioMode = am.getAttribute("data-audio-mode");
+          document.querySelectorAll("[data-audio-mode]").forEach(function(b){ b.classList.toggle("is-active", b === am); });
+          document.getElementById("audioFileBox").classList.toggle("is-hidden", state.audioMode !== "file");
+          document.getElementById("audioRecordBox").classList.toggle("is-hidden", state.audioMode !== "record");
+          refreshAudioVisualUI();
+        }
+        var vs = e.target.closest("[data-vis-style]");
+        if (vs) {
+          state.visStyle = vs.getAttribute("data-vis-style");
+          document.querySelectorAll("[data-vis-style]").forEach(function(b){ b.classList.toggle("is-active", b === vs); });
+          refreshAudioVisualUI();
+        }
+        var vc = e.target.closest("[data-vis-color]");
+        if (vc) {
+          state.visColor = vc.getAttribute("data-vis-color");
+          document.querySelectorAll("[data-vis-color]").forEach(function(b){ b.classList.toggle("is-active", b === vc); });
+          refreshAudioVisualUI();
+        }
+        var cardT = e.target.closest("[data-card-theme]");
+        if (cardT) {
+          state.cardTheme = cardT.getAttribute("data-card-theme");
+          document.querySelectorAll("[data-card-theme]").forEach(function(b){ b.classList.toggle("is-active", b === cardT); });
+        }
+      });
+
+      document.getElementById("titleInput").addEventListener("input", refreshCoverPreview);
+      document.getElementById("senderInput").addEventListener("input", refreshCoverPreview);
+      document.getElementById("visSpinCheckbox").addEventListener("change", function(e) { state.visSpin = !!e.target.checked; refreshAudioVisualUI(); });
+      document.getElementById("previewBurstBtn").addEventListener("click", function() { triggerBurst(state.burst); });
+
+      document.getElementById("audioFileInput").addEventListener("change", function(e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function() { state.embeddedAudioData = String(r.result || ""); };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById("recordBtn").addEventListener("click", function() {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+          state.recordChunks = [];
+          var rec = new MediaRecorder(stream);
+          state.mediaRecorder = rec;
+          rec.ondataavailable = function(ev) { if (ev.data && ev.data.size > 0) state.recordChunks.push(ev.data); };
+          rec.onstop = function() {
+            stream.getTracks().forEach(function(t){ t.stop(); });
+            var blob = new Blob(state.recordChunks, { type: rec.mimeType || "audio/webm" });
+            var p = document.getElementById("recordPreviewPlayer");
+            p.src = URL.createObjectURL(blob);
+            p.classList.remove("is-hidden");
+            var r = new FileReader();
+            r.onload = function() { state.recordedAudioData = String(r.result || ""); };
+            r.readAsDataURL(blob);
+          };
+          rec.start();
+          document.getElementById("recordBtn").classList.add("is-hidden");
+          document.getElementById("stopRecordBtn").classList.remove("is-hidden");
+          document.getElementById("recordStatus").textContent = "กำลังอัดเสียง...";
+        });
+      });
+
+      document.getElementById("stopRecordBtn").addEventListener("click", function() {
+        if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") state.mediaRecorder.stop();
+        document.getElementById("stopRecordBtn").classList.add("is-hidden");
+        document.getElementById("recordBtn").classList.remove("is-hidden");
+        document.getElementById("recordStatus").textContent = "อัดเสียงเสร็จแล้ว";
+      });
+
+      document.getElementById("generateLinkBtn").addEventListener("click", function() {
+        var finalAudio = state.audioMode === "file"
+          ? ((document.getElementById("audioUrlInput").value || "").trim() || state.embeddedAudioData)
+          : (state.audioMode === "record" ? state.recordedAudioData : "");
+
+        var payload = {
+          category: state.category,
+          burst: state.burst,
+          title: (document.getElementById("titleInput").value || "").trim() || "มีข้อความส่งถึงคุณ",
+          sender: (document.getElementById("senderInput").value || "").trim(),
+          coverTheme: state.coverTheme,
+          coverIcon: state.coverIcon,
+          coverDeco: state.coverDeco,
+          message: (document.getElementById("messageInput").value || "").trim(),
+          gifUrl: (document.getElementById("gifUrlInput").value || "").trim(),
+          audioUrl: finalAudio,
+          videoUrl: (document.getElementById("videoUrlInput").value || "").trim(),
+          visStyle: state.visStyle,
+          visColor: state.visColor,
+          visSpin: state.visSpin,
+          cardTheme: state.cardTheme,
+          createdAt: new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })
+        };
+
+        var url = window.location.origin + window.location.pathname + "#v=" + encodePayload(payload);
+        document.getElementById("shareLinkInput").value = url;
+        document.getElementById("shareResultBox").classList.remove("is-hidden");
+        showToast("สร้างลิงก์แล้ว");
+      });
+
+      document.getElementById("copyLinkBtn").addEventListener("click", function() {
+        var inp = document.getElementById("shareLinkInput");
+        inp.select();
+        document.execCommand("copy");
+        showToast("คัดลอกลิงก์แล้ว");
+      });
+
+      document.getElementById("openPreviewBtn").addEventListener("click", function() {
+        var inp = document.getElementById("shareLinkInput");
+        if (inp.value) window.open(inp.value, "_blank", "noopener,noreferrer");
+      });
+
+      refreshCoverPreview();
+      refreshAudioVisualUI();
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      var hash = window.location.hash || "";
+      if (hash.indexOf("#v=") === 0) {
+        var decoded = decodePayload(hash);
+        if (decoded) {
+          renderRecipientView(decoded);
+          return;
+        }
+      }
+      initCreator();
+    });
+  })();
+  </script>
 </body>
 </html>
