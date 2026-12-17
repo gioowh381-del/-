@@ -124,7 +124,12 @@
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     text-align: center;
+  }
+
+  .btn-base:active {
+    transform: scale(0.98);
   }
 
   .btn-base.is-active {
@@ -143,6 +148,7 @@
     font-size: 15px;
     font-weight: 800;
     cursor: pointer;
+    box-shadow: 0 8px 22px rgba(108, 99, 255, 0.32);
   }
 
   .btn-small {
@@ -164,6 +170,10 @@
     outline: none;
   }
 
+  .text-input:focus, .text-area:focus {
+    border-color: var(--accent);
+  }
+
   .text-area {
     min-height: 96px;
     resize: vertical;
@@ -182,6 +192,12 @@
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+  }
+
+  .check-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
   }
 
   .envelope-card {
@@ -297,13 +313,22 @@
     margin-bottom: 16px;
   }
 
-  .media-gif-img, .media-video {
+  .media-gif-img {
     display: block;
     width: 100%;
     max-height: 320px;
     object-fit: contain;
     border-radius: 14px;
     margin-bottom: 14px;
+  }
+
+  .media-video {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    background: #000;
   }
 
   .audio-stage {
@@ -319,7 +344,9 @@
     height: 128px;
     margin: 0 auto 14px;
     border-radius: 50%;
-    background: radial-gradient(circle at center, var(--disc-label, #ff7a45) 0 22%, #141418 23% 25%, #23232b 26% 68%, #141418 69% 100%);
+    background:
+      radial-gradient(circle at center, var(--disc-label, #ff7a45) 0 22%, #141418 23% 25%, #23232b 26% 68%, #141418 69% 100%);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.45);
     position: relative;
   }
 
@@ -362,6 +389,7 @@
     height: 22px;
     border-radius: 999px;
     background: var(--disc-label, #ff7a45);
+    transition: height 0.2s ease;
   }
 
   .eq-bars.is-playing .eq-bar {
@@ -395,6 +423,7 @@
     font-size: 16px;
     font-weight: 800;
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .audio-progress-wrap {
@@ -412,6 +441,7 @@
   .audio-seek {
     width: 100%;
     accent-color: var(--disc-label, #ff7a45);
+    cursor: pointer;
   }
 
   .card-date {
@@ -436,8 +466,14 @@
   }
 
   @keyframes burstFly {
-    0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
-    100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -140px)) scale(1.25); }
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(0.6) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--tx, 0px), var(--ty, -140px)) scale(1.25) rotate(25deg);
+    }
   }
 
   .float-heart {
@@ -450,8 +486,14 @@
   }
 
   @keyframes riseHeart {
-    0% { transform: translateY(0) scale(0.9); opacity: 0.9; }
-    100% { transform: translateY(-105vh) scale(1.15); opacity: 0; }
+    0% {
+      transform: translateY(0) scale(0.9);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-105vh) scale(1.15);
+      opacity: 0;
+    }
   }
 
   .toast-banner {
@@ -466,7 +508,10 @@
     padding: 11px 16px;
     font-size: 13px;
     font-weight: 700;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
     z-index: 90;
+    max-width: calc(100% - 32px);
+    text-align: center;
     pointer-events: none;
   }
 </style>
@@ -486,70 +531,74 @@
       <div>
         <span class="field-label">หมวดหมู่ผู้รับ</span>
         <div class="grid-2">
-          <button type="button" class="btn-base is-active" data-category="friend">🤝 ส่งให้เพื่อน</button>
-          <button type="button" class="btn-base" data-category="partner">💖 ส่งให้แฟน</button>
+          <button type="button" class="btn-base is-active" onclick="selectCategory('friend', this)">🤝 ส่งให้เพื่อน</button>
+          <button type="button" class="btn-base" onclick="selectCategory('partner', this)">💖 ส่งให้แฟน</button>
         </div>
       </div>
 
       <div id="partnerOptionsBox" class="sub-box stack-md is-hidden">
         <span class="field-label" style="margin-bottom: 0;">เอฟเฟกต์พุ่งกระจายตอนเปิดซอง</span>
         <div class="grid-3">
-          <button type="button" class="btn-base btn-small is-active" data-burst="roses">🌹🌷😘🩷</button>
-          <button type="button" class="btn-base btn-small" data-burst="hearts">💖💘✨🥰</button>
-          <button type="button" class="btn-base btn-small" data-burst="stars">⭐🌟💫🎉</button>
-          <button type="button" class="btn-base btn-small" data-burst="butterflies">🦋🌸🌷💞</button>
-          <button type="button" class="btn-base btn-small" data-burst="fireworks">🎆🎇✨❤️‍🔥</button>
-          <button type="button" class="btn-base btn-small" data-burst="none">ไม่แสดง</button>
+          <button type="button" class="btn-base btn-small is-active" onclick="selectBurst('roses', this)">🌹🌷😘🩷</button>
+          <button type="button" class="btn-base btn-small" onclick="selectBurst('hearts', this)">💖💘✨🥰</button>
+          <button type="button" class="btn-base btn-small" onclick="selectBurst('stars', this)">⭐🌟💫🎉</button>
+          <button type="button" class="btn-base btn-small" onclick="selectBurst('butterflies', this)">🦋🌸🌷💞</button>
+          <button type="button" class="btn-base btn-small" onclick="selectBurst('fireworks', this)">🎆🎇✨❤️‍🔥</button>
+          <button type="button" class="btn-base btn-small" onclick="selectBurst('none', this)">ไม่แสดง</button>
         </div>
-        <button type="button" id="previewBurstBtn" class="btn-base btn-small">ลองดูเอฟเฟกต์พุ่งกระจาย</button>
+        <button type="button" class="btn-base btn-small" onclick="triggerBurst(state.burst)">ลองดูเอฟเฟกต์พุ่งกระจาย</button>
       </div>
 
       <div class="stack-md">
         <div>
           <label class="field-label" for="titleInput">หัวข้อการ์ด</label>
-          <input id="titleInput" class="text-input" type="text" maxlength="80" placeholder="เช่น มีอะไรจะบอก..., คิดถึงนะ">
+          <input id="titleInput" class="text-input" type="text" maxlength="80" placeholder="เช่น มีอะไรจะบอก..., คิดถึงนะ" oninput="refreshCoverPreview()">
         </div>
         <div>
           <label class="field-label" for="senderInput">จากใคร (ไม่บังคับ)</label>
-          <input id="senderInput" class="text-input" type="text" maxlength="60" placeholder="เช่น ภีม, คนของคุณ">
+          <input id="senderInput" class="text-input" type="text" maxlength="60" placeholder="เช่น ภีม, คนของคุณ" oninput="refreshCoverPreview()">
         </div>
       </div>
 
       <div class="sub-box stack-md">
         <span class="field-label" style="margin-bottom: 0;">ตกแต่งหน้าซองจดหมาย (หน้าก่อนกดเปิดอ่าน)</span>
+
         <div>
           <span class="muted" style="display:block; margin-bottom:6px;">1. ธีมสีหน้าซอง</span>
           <div class="grid-2">
-            <button type="button" class="btn-base btn-small is-active" data-cover-theme="dark">Minimal Dark</button>
-            <button type="button" class="btn-base btn-small" data-cover-theme="cyber">Cyberpunk</button>
-            <button type="button" class="btn-base btn-small" data-cover-theme="pastel">Pastel Sweet</button>
-            <button type="button" class="btn-base btn-small" data-cover-theme="retro">Retro Tape</button>
-            <button type="button" class="btn-base btn-small" data-cover-theme="sunset">Sunset Glow</button>
-            <button type="button" class="btn-base btn-small" data-cover-theme="ocean">Ocean Breeze</button>
-            <button type="button" class="btn-base btn-small" data-cover-theme="matcha">Matcha Latte</button>
-            <button type="button" class="btn-base btn-small" data-cover-theme="gold">Royal Gold</button>
+            <button type="button" class="btn-base btn-small is-active" onclick="selectCoverTheme('dark', this)">Minimal Dark</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverTheme('cyber', this)">Cyberpunk</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverTheme('pastel', this)">Pastel Sweet</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverTheme('retro', this)">Retro Tape</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverTheme('sunset', this)">Sunset Glow</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverTheme('ocean', this)">Ocean Breeze</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverTheme('matcha', this)">Matcha Latte</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverTheme('gold', this)">Royal Gold</button>
           </div>
         </div>
+
         <div>
           <span class="muted" style="display:block; margin-bottom:6px;">2. ไอคอนตรงกลางซอง</span>
           <div class="grid-3">
-            <button type="button" class="btn-base btn-small is-active" data-cover-icon="✉️">✉️ ซองจดหมาย</button>
-            <button type="button" class="btn-base btn-small" data-cover-icon="💌">💌 จดหมายรัก</button>
-            <button type="button" class="btn-base btn-small" data-cover-icon="🎁">🎁 กล่องของขวัญ</button>
-            <button type="button" class="btn-base btn-small" data-cover-icon="🧸">🧸 ตุ๊กตาหมี</button>
-            <button type="button" class="btn-base btn-small" data-cover-icon="🌹">🌹 ดอกกุหลาบ</button>
-            <button type="button" class="btn-base btn-small" data-cover-icon="💿">💿 แผ่นเพลง</button>
+            <button type="button" class="btn-base btn-small is-active" onclick="selectCoverIcon('✉️', this)">✉️ ซองจดหมาย</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverIcon('💌', this)">💌 จดหมายรัก</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverIcon('🎁', this)">🎁 กล่องของขวัญ</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverIcon('🧸', this)">🧸 ตุ๊กตาหมี</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverIcon('🌹', this)">🌹 ดอกกุหลาบ</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverIcon('💿', this)">💿 แผ่นเพลง</button>
           </div>
         </div>
+
         <div>
           <span class="muted" style="display:block; margin-bottom:6px;">3. ของตกแต่งรอบหน้าซอง</span>
           <div class="grid-2">
-            <button type="button" class="btn-base btn-small is-active" data-cover-deco="none">ไม่ตกแต่ง</button>
-            <button type="button" class="btn-base btn-small" data-cover-deco="sparkles">✨ ดาววิบวับ</button>
-            <button type="button" class="btn-base btn-small" data-cover-deco="hearts">🩷 หัวใจลอย</button>
-            <button type="button" class="btn-base btn-small" data-cover-deco="glow">🌟 กรอบเรืองแสง</button>
+            <button type="button" class="btn-base btn-small is-active" onclick="selectCoverDeco('none', this)">ไม่ตกแต่ง</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverDeco('sparkles', this)">✨ ดาววิบวับ</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverDeco('hearts', this)">🩷 หัวใจลอย</button>
+            <button type="button" class="btn-base btn-small" onclick="selectCoverDeco('glow', this)">🌟 กรอบเรืองแสง</button>
           </div>
         </div>
+
         <div id="coverPreviewBox" class="envelope-card" style="padding: 18px 14px;">
           <div id="coverPreviewDeco" class="deco-layer"></div>
           <div id="coverPreviewCircle" class="envelope-icon-circle" style="width:52px; height:52px; font-size:24px; margin-bottom:8px;">✉️</div>
@@ -566,26 +615,29 @@
 
       <div class="sub-box stack-sm">
         <label class="field-label" for="gifUrlInput" style="margin-bottom:0;">ลิงก์รูป GIF (ไม่บังคับ)</label>
-        <input id="gifUrlInput" class="text-input" type="url" placeholder="https://...">
+        <input id="gifUrlInput" class="text-input" type="url" placeholder="วางลิงก์ GIF">
       </div>
 
       <div class="sub-box stack-md">
         <span class="field-label" style="margin-bottom:0;">เพลงหรือเสียงประกอบ (ไม่บังคับ)</span>
+
         <div class="grid-3">
-          <button type="button" class="btn-base btn-small is-active" data-audio-mode="none">ไม่ใส่เสียง</button>
-          <button type="button" class="btn-base btn-small" data-audio-mode="file">ไฟล์/ลิงก์ MP3</button>
-          <button type="button" class="btn-base btn-small" data-audio-mode="record">อัดเสียงสด</button>
+          <button type="button" class="btn-base btn-small is-active" onclick="selectAudioMode('none', this)">ไม่ใส่เสียง</button>
+          <button type="button" class="btn-base btn-small" onclick="selectAudioMode('file', this)">ไฟล์/ลิงก์ MP3</button>
+          <button type="button" class="btn-base btn-small" onclick="selectAudioMode('record', this)">อัดเสียงสด</button>
         </div>
 
         <div id="audioFileBox" class="stack-sm is-hidden">
-          <input id="audioFileInput" class="file-input" type="file" accept="audio/*">
-          <input id="audioUrlInput" class="text-input" type="url" placeholder="หรือวางลิงก์เสียง MP3">
+          <label class="muted" for="audioFileInput">เลือกไฟล์เสียงจากเครื่อง</label>
+          <input id="audioFileInput" class="file-input" type="file" accept="audio/*" onchange="handleAudioFile(this)">
+          <label class="muted" for="audioUrlInput">หรือวางลิงก์เสียง MP3</label>
+          <input id="audioUrlInput" class="text-input" type="url" placeholder="https://example.com/song.mp3">
         </div>
 
         <div id="audioRecordBox" class="stack-sm is-hidden">
           <div class="row-flex">
-            <button type="button" id="recordBtn" class="btn-base btn-small">🎙️ เริ่มอัดเสียง</button>
-            <button type="button" id="stopRecordBtn" class="btn-base btn-small is-hidden">⏹️ หยุดอัด</button>
+            <button type="button" id="recordBtn" class="btn-base btn-small" onclick="startRecording()">🎙️ เริ่มอัดเสียง</button>
+            <button type="button" id="stopRecordBtn" class="btn-base btn-small is-hidden" onclick="stopRecording()">⏹️ หยุดอัด</button>
             <span id="recordStatus" class="muted">พร้อมอัดเสียง</span>
           </div>
           <audio id="recordPreviewPlayer" controls class="is-hidden" style="width:100%;"></audio>
@@ -593,53 +645,63 @@
 
         <div id="audioVisualBox" class="sub-box stack-md is-hidden">
           <span class="field-label" style="margin-bottom:0;">ปรับแต่งตัวเล่นเสียง</span>
-          <div class="grid-3">
-            <button type="button" class="btn-base btn-small is-active" data-vis-style="vinyl">💿 แผ่นเสียง</button>
-            <button type="button" class="btn-base btn-small" data-vis-style="eq">📊 คลื่นเสียง</button>
-            <button type="button" class="btn-base btn-small" data-vis-style="off">🚫 ปิด</button>
+
+          <div>
+            <span class="muted" style="display:block; margin-bottom:6px;">รูปแบบการแสดงผล</span>
+            <div class="grid-3">
+              <button type="button" class="btn-base btn-small is-active" onclick="selectVisStyle('vinyl', this)">💿 แผ่นเสียง</button>
+              <button type="button" class="btn-base btn-small" onclick="selectVisStyle('eq', this)">📊 คลื่นเสียง</button>
+              <button type="button" class="btn-base btn-small" onclick="selectVisStyle('off', this)">🚫 ปิด</button>
+            </div>
           </div>
-          <div class="grid-3">
-            <button type="button" class="btn-base btn-small is-active" data-vis-color="#ff7a45">ส้มปะการัง</button>
-            <button type="button" class="btn-base btn-small" data-vis-color="#ff5fa2">ชมพูโรส</button>
-            <button type="button" class="btn-base btn-small" data-vis-color="#38bdf8">ฟ้านีออน</button>
-            <button type="button" class="btn-base btn-small" data-vis-color="#f59e0b">ทองหรู</button>
-            <button type="button" class="btn-base btn-small" data-vis-color="#34d399">เขียวมิ้นต์</button>
+
+          <div>
+            <span class="muted" style="display:block; margin-bottom:6px;">โทนสีตัวเล่นเสียง</span>
+            <div class="grid-3">
+              <button type="button" class="btn-base btn-small is-active" onclick="selectVisColor('#ff7a45', this)">ส้มปะการัง</button>
+              <button type="button" class="btn-base btn-small" onclick="selectVisColor('#ff5fa2', this)">ชมพูโรส</button>
+              <button type="button" class="btn-base btn-small" onclick="selectVisColor('#38bdf8', this)">ฟ้านีออน</button>
+              <button type="button" class="btn-base btn-small" onclick="selectVisColor('#f59e0b', this)">ทองหรู</button>
+              <button type="button" class="btn-base btn-small" onclick="selectVisColor('#34d399', this)">เขียวมิ้นต์</button>
+            </div>
           </div>
+
           <label class="check-row">
-            <input type="checkbox" id="visSpinCheckbox" checked>
+            <input type="checkbox" id="visSpinCheckbox" checked onchange="toggleVisSpin(this)">
             <span>ให้หมุน / เคลื่อนไหวขณะเล่นเสียง</span>
           </label>
+
           <div id="visualPreviewContainer" class="audio-stage" style="margin-bottom:0;"></div>
         </div>
       </div>
 
       <div class="sub-box stack-sm">
         <label class="field-label" for="videoUrlInput" style="margin-bottom:0;">ลิงก์วิดีโอ MP4 (ไม่บังคับ)</label>
-        <input id="videoUrlInput" class="text-input" type="url" placeholder="https://...">
+        <input id="videoUrlInput" class="text-input" type="url" placeholder="https://example.com/video.mp4">
       </div>
 
       <div>
         <span class="field-label">ธีมหน้าการ์ดด้านใน</span>
         <div class="grid-2">
-          <button type="button" class="btn-base btn-small is-active" data-card-theme="dark">Minimal Dark</button>
-          <button type="button" class="btn-base btn-small" data-card-theme="cyber">Cyberpunk</button>
-          <button type="button" class="btn-base btn-small" data-card-theme="pastel">Pastel Sweet</button>
-          <button type="button" class="btn-base btn-small" data-card-theme="retro">Retro Tape</button>
-          <button type="button" class="btn-base btn-small" data-card-theme="sunset">Sunset Glow</button>
-          <button type="button" class="btn-base btn-small" data-card-theme="ocean">Ocean Breeze</button>
-          <button type="button" class="btn-base btn-small" data-card-theme="matcha">Matcha Latte</button>
-          <button type="button" class="btn-base btn-small" data-card-theme="gold">Royal Gold</button>
+          <button type="button" class="btn-base btn-small is-active" onclick="selectCardTheme('dark', this)">Minimal Dark</button>
+          <button type="button" class="btn-base btn-small" onclick="selectCardTheme('cyber', this)">Cyberpunk</button>
+          <button type="button" class="btn-base btn-small" onclick="selectCardTheme('pastel', this)">Pastel Sweet</button>
+          <button type="button" class="btn-base btn-small" onclick="selectCardTheme('retro', this)">Retro Tape</button>
+          <button type="button" class="btn-base btn-small" onclick="selectCardTheme('sunset', this)">Sunset Glow</button>
+          <button type="button" class="btn-base btn-small" onclick="selectCardTheme('ocean', this)">Ocean Breeze</button>
+          <button type="button" class="btn-base btn-small" onclick="selectCardTheme('matcha', this)">Matcha Latte</button>
+          <button type="button" class="btn-base btn-small" onclick="selectCardTheme('gold', this)">Royal Gold</button>
         </div>
       </div>
 
-      <button type="button" id="generateLinkBtn" class="btn-primary">สร้างลิงก์การ์ด</button>
+      <button type="button" class="btn-primary" onclick="generateShareLink()">สร้างลิงก์การ์ด</button>
 
       <div id="shareResultBox" class="sub-box stack-sm is-hidden">
         <span class="field-label" style="margin-bottom:0;">ลิงก์สำหรับส่งให้ผู้รับ</span>
         <input id="shareLinkInput" class="text-input" type="text" readonly>
         <div class="row-flex">
-          <button type="button" id="copyLinkBtn" class="btn-base btn-small">คัดลอกลิงก์</button>
-          <button type="button" id="openPreviewBtn" class="btn-base btn-small">เปิดดูหน้าผู้รับ</button>
+          <button type="button" class="btn-base btn-small" onclick="copyShareLink()">คัดลอกลิงก์</button>
+          <button type="button" class="btn-base btn-small" onclick="openShareLink()">เปิดดูหน้าผู้รับ</button>
         </div>
       </div>
     </section>
@@ -677,18 +739,95 @@
   </div>
 
   <script>
-  (function() {
-    "use strict";
-
     var THEMES = {
-      dark: { bg: "#090c16", cardBg: "linear-gradient(160deg, #141b30 0%, #0d1221 100%)", text: "#f3f5fc", circleBg: "rgba(108, 99, 255, 0.22)", btnBg: "linear-gradient(135deg, #6c63ff, #8b5cf6)", btnText: "#ffffff", boxBg: "rgba(255,255,255,0.06)", bannerBg: "rgba(108,99,255,0.16)", bannerText: "#d5d2ff" },
-      cyber: { bg: "#090617", cardBg: "linear-gradient(160deg, #1b0f36 0%, #0b192c 100%)", text: "#f5f7ff", circleBg: "rgba(255, 42, 133, 0.22)", btnBg: "linear-gradient(135deg, #ff2a85, #00e5ff)", btnText: "#070913", boxBg: "rgba(0,229,255,0.08)", bannerBg: "rgba(255,42,133,0.18)", bannerText: "#ff9ec7" },
-      pastel: { bg: "#fff4f8", cardBg: "linear-gradient(160deg, #ffe3ee 0%, #fff9fb 100%)", text: "#3b2330", circleBg: "rgba(255, 118, 168, 0.24)", btnBg: "linear-gradient(135deg, #ff6fa5, #ff9ebb)", btnText: "#ffffff", boxBg: "rgba(255,255,255,0.78)", bannerBg: "rgba(255,118,168,0.16)", bannerText: "#8f2d56" },
-      retro: { bg: "#f6efe2", cardBg: "linear-gradient(160deg, #faeed8 0%, #efe0c4 100%)", text: "#2c2118", circleBg: "rgba(217, 119, 6, 0.2)", btnBg: "linear-gradient(135deg, #d97706, #b45309)", btnText: "#ffffff", boxBg: "rgba(255,252,245,0.75)", bannerBg: "rgba(180,83,9,0.14)", bannerText: "#78350f" },
-      sunset: { bg: "#1b0d16", cardBg: "linear-gradient(160deg, #3b1729 0%, #231124 100%)", text: "#fff1f5", circleBg: "rgba(251, 113, 133, 0.24)", btnBg: "linear-gradient(135deg, #fb7185, #f59e0b)", btnText: "#ffffff", boxBg: "rgba(255,255,255,0.08)", bannerBg: "rgba(251,113,133,0.18)", bannerText: "#fecdd3" },
-      ocean: { bg: "#071622", cardBg: "linear-gradient(160deg, #0d2b42 0%, #081b2b 100%)", text: "#e6f6ff", circleBg: "rgba(56, 189, 248, 0.22)", btnBg: "linear-gradient(135deg, #0ea5e9, #2dd4bf)", btnText: "#04131c", boxBg: "rgba(255,255,255,0.07)", bannerBg: "rgba(56,189,248,0.16)", bannerText: "#bae6fd" },
-      matcha: { bg: "#eef4eb", cardBg: "linear-gradient(160deg, #dce8d5 0%, #f6faf3 100%)", text: "#1d2e1e", circleBg: "rgba(77, 124, 15, 0.2)", btnBg: "linear-gradient(135deg, #4d7c0f, #65a30d)", btnText: "#ffffff", boxBg: "rgba(255,255,255,0.78)", bannerBg: "rgba(77,124,15,0.14)", bannerText: "#2c470b" },
-      gold: { bg: "#120f08", cardBg: "linear-gradient(160deg, #29200e 0%, #171208 100%)", text: "#fdf6e3", circleBg: "rgba(234, 179, 8, 0.24)", btnBg: "linear-gradient(135deg, #eab308, #ca8a04)", btnText: "#161106", boxBg: "rgba(255,255,255,0.07)", bannerBg: "rgba(234,179,8,0.16)", bannerText: "#fef08a" }
+      dark: {
+        bg: "#090c16",
+        cardBg: "linear-gradient(160deg, #141b30 0%, #0d1221 100%)",
+        text: "#f3f5fc",
+        circleBg: "rgba(108, 99, 255, 0.22)",
+        btnBg: "linear-gradient(135deg, #6c63ff, #8b5cf6)",
+        btnText: "#ffffff",
+        boxBg: "rgba(255, 255, 255, 0.06)",
+        bannerBg: "rgba(108, 99, 255, 0.16)",
+        bannerText: "#d5d2ff"
+      },
+      cyber: {
+        bg: "#090617",
+        cardBg: "linear-gradient(160deg, #1b0f36 0%, #0b192c 100%)",
+        text: "#f5f7ff",
+        circleBg: "rgba(255, 42, 133, 0.22)",
+        btnBg: "linear-gradient(135deg, #ff2a85, #00e5ff)",
+        btnText: "#070913",
+        boxBg: "rgba(0, 229, 255, 0.08)",
+        bannerBg: "rgba(255, 42, 133, 0.18)",
+        bannerText: "#ff9ec7"
+      },
+      pastel: {
+        bg: "#fff4f8",
+        cardBg: "linear-gradient(160deg, #ffe3ee 0%, #fff9fb 100%)",
+        text: "#3b2330",
+        circleBg: "rgba(255, 118, 168, 0.24)",
+        btnBg: "linear-gradient(135deg, #ff6fa5, #ff9ebb)",
+        btnText: "#ffffff",
+        boxBg: "rgba(255, 255, 255, 0.78)",
+        bannerBg: "rgba(255, 118, 168, 0.16)",
+        bannerText: "#8f2d56"
+      },
+      retro: {
+        bg: "#f6efe2",
+        cardBg: "linear-gradient(160deg, #faeed8 0%, #efe0c4 100%)",
+        text: "#2c2118",
+        circleBg: "rgba(217, 119, 6, 0.2)",
+        btnBg: "linear-gradient(135deg, #d97706, #b45309)",
+        btnText: "#ffffff",
+        boxBg: "rgba(255, 252, 245, 0.75)",
+        bannerBg: "rgba(180, 83, 9, 0.14)",
+        bannerText: "#78350f"
+      },
+      sunset: {
+        bg: "#1b0d16",
+        cardBg: "linear-gradient(160deg, #3b1729 0%, #231124 100%)",
+        text: "#fff1f5",
+        circleBg: "rgba(251, 113, 133, 0.24)",
+        btnBg: "linear-gradient(135deg, #fb7185, #f59e0b)",
+        btnText: "#ffffff",
+        boxBg: "rgba(255, 255, 255, 0.08)",
+        bannerBg: "rgba(251, 113, 133, 0.18)",
+        bannerText: "#fecdd3"
+      },
+      ocean: {
+        bg: "#071622",
+        cardBg: "linear-gradient(160deg, #0d2b42 0%, #081b2b 100%)",
+        text: "#e6f6ff",
+        circleBg: "rgba(56, 189, 248, 0.22)",
+        btnBg: "linear-gradient(135deg, #0ea5e9, #2dd4bf)",
+        btnText: "#04131c",
+        boxBg: "rgba(255, 255, 255, 0.07)",
+        bannerBg: "rgba(56, 189, 248, 0.16)",
+        bannerText: "#bae6fd"
+      },
+      matcha: {
+        bg: "#eef4eb",
+        cardBg: "linear-gradient(160deg, #dce8d5 0%, #f6faf3 100%)",
+        text: "#1d2e1e",
+        circleBg: "rgba(77, 124, 15, 0.2)",
+        btnBg: "linear-gradient(135deg, #4d7c0f, #65a30d)",
+        btnText: "#ffffff",
+        boxBg: "rgba(255, 255, 255, 0.78)",
+        bannerBg: "rgba(77, 124, 15, 0.14)",
+        bannerText: "#2c470b"
+      },
+      gold: {
+        bg: "#120f08",
+        cardBg: "linear-gradient(160deg, #29200e 0%, #171208 100%)",
+        text: "#fdf6e3",
+        circleBg: "rgba(234, 179, 8, 0.24)",
+        btnBg: "linear-gradient(135deg, #eab308, #ca8a04)",
+        btnText: "#161106",
+        boxBg: "rgba(255, 255, 255, 0.07)",
+        bannerBg: "rgba(234, 179, 8, 0.16)",
+        bannerText: "#fef08a"
+      }
     };
 
     var BURST_SETS = {
@@ -717,12 +856,83 @@
       recordChunks: []
     };
 
+    var toastTimer = null;
+
     function showToast(msg) {
-      var b = document.getElementById("toastBanner");
-      b.textContent = msg;
-      b.classList.remove("is-hidden");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(function() { b.classList.add("is-hidden"); }, 2800);
+      var banner = document.getElementById("toastBanner");
+      banner.textContent = msg;
+      banner.classList.remove("is-hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        banner.classList.add("is-hidden");
+      }, 2800);
+    }
+
+    function setActiveButton(btn, selector) {
+      document.querySelectorAll(selector).forEach(function(b) {
+        b.classList.remove("is-active");
+      });
+      if (btn) btn.classList.add("is-active");
+    }
+
+    function selectCategory(cat, btn) {
+      state.category = cat;
+      setActiveButton(btn, "[onclick^='selectCategory']");
+      document.getElementById("partnerOptionsBox").classList.toggle("is-hidden", cat !== "partner");
+    }
+
+    function selectBurst(key, btn) {
+      state.burst = key;
+      setActiveButton(btn, "[onclick^='selectBurst']");
+      triggerBurst(key);
+    }
+
+    function selectCoverTheme(key, btn) {
+      state.coverTheme = key;
+      setActiveButton(btn, "[onclick^='selectCoverTheme']");
+      refreshCoverPreview();
+    }
+
+    function selectCoverIcon(icon, btn) {
+      state.coverIcon = icon;
+      setActiveButton(btn, "[onclick^='selectCoverIcon']");
+      refreshCoverPreview();
+    }
+
+    function selectCoverDeco(deco, btn) {
+      state.coverDeco = deco;
+      setActiveButton(btn, "[onclick^='selectCoverDeco']");
+      refreshCoverPreview();
+    }
+
+    function selectAudioMode(mode, btn) {
+      state.audioMode = mode;
+      setActiveButton(btn, "[onclick^='selectAudioMode']");
+      document.getElementById("audioFileBox").classList.toggle("is-hidden", mode !== "file");
+      document.getElementById("audioRecordBox").classList.toggle("is-hidden", mode !== "record");
+      refreshAudioVisualUI();
+    }
+
+    function selectVisStyle(style, btn) {
+      state.visStyle = style;
+      setActiveButton(btn, "[onclick^='selectVisStyle']");
+      refreshAudioVisualUI();
+    }
+
+    function selectVisColor(color, btn) {
+      state.visColor = color;
+      setActiveButton(btn, "[onclick^='selectVisColor']");
+      refreshAudioVisualUI();
+    }
+
+    function toggleVisSpin(cb) {
+      state.visSpin = !!cb.checked;
+      refreshAudioVisualUI();
+    }
+
+    function selectCardTheme(key, btn) {
+      state.cardTheme = key;
+      setActiveButton(btn, "[onclick^='selectCardTheme']");
     }
 
     function applyCoverStyle(elCard, elCircle, elBtn, elDeco, themeKey, icon, decoType) {
@@ -730,19 +940,31 @@
       elCard.style.background = t.cardBg;
       elCard.style.color = t.text;
       elCard.classList.toggle("has-glow", decoType === "glow");
+
       elCircle.style.background = t.circleBg;
       elCircle.textContent = icon || "✉️";
+
       elBtn.style.background = t.btnBg;
       elBtn.style.color = t.btnText;
+
       elDeco.innerHTML = "";
-      var icons = decoType === "sparkles" ? ["✨", "⭐", "✨", "💫"] : (decoType === "hearts" ? ["🩷", "💖", "💗", "💕"] : []);
-      var spots = [{ top: "10%", left: "8%" }, { top: "14%", right: "9%" }, { bottom: "16%", left: "10%" }, { bottom: "12%", right: "8%" }];
+      var icons = [];
+      if (decoType === "sparkles") icons = ["✨", "⭐", "✨", "💫"];
+      else if (decoType === "hearts") icons = ["🩷", "💖", "💗", "💕"];
+      var spots = [
+        { top: "10%", left: "8%" },
+        { top: "14%", right: "9%" },
+        { bottom: "16%", left: "10%" },
+        { bottom: "12%", right: "8%" }
+      ];
       for (var i = 0; i < icons.length; i++) {
         var span = document.createElement("span");
         span.className = "deco-item";
         span.textContent = icons[i];
         span.style.animationDelay = (i * 0.45) + "s";
-        Object.keys(spots[i]).forEach(function(k) { span.style[k] = spots[i][k]; });
+        Object.keys(spots[i]).forEach(function(k) {
+          span.style[k] = spots[i][k];
+        });
         elDeco.appendChild(span);
       }
     }
@@ -766,21 +988,36 @@
     function buildVisualizerHTML(style, color, spin, isPlaying) {
       if (style === "off") return "";
       if (style === "eq") {
-        return '<div class="eq-bars' + (spin && isPlaying ? " is-playing" : "") + '" style="--disc-label:' + color + ';"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>';
+        var playCls = (spin && isPlaying) ? " is-playing" : "";
+        return (
+          '<div class="eq-bars' + playCls + '" style="--disc-label:' + color + ';">' +
+            '<span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>' +
+            '<span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>' +
+          '</div>'
+        );
       }
-      return '<div class="vinyl-disc' + (spin ? " spin-anim" + (!isPlaying ? " paused-anim" : "") : "") + '" style="--disc-label:' + color + ';"></div>';
+      var discCls = "vinyl-disc";
+      if (spin) {
+        discCls += " spin-anim";
+        if (!isPlaying) discCls += " paused-anim";
+      }
+      return '<div class="' + discCls + '" style="--disc-label:' + color + ';"></div>';
     }
 
     function refreshAudioVisualUI() {
-      var box = document.getElementById("audioVisualBox");
-      var show = state.audioMode === "file" || state.audioMode === "record";
-      box.classList.toggle("is-hidden", !show);
+      var showBox = (state.audioMode === "file" || state.audioMode === "record");
+      document.getElementById("audioVisualBox").classList.toggle("is-hidden", !showBox);
       var slot = document.getElementById("visualPreviewContainer");
-      slot.innerHTML = state.visStyle === "off" ? '<div class="muted" style="text-align:center;">ปิดการแสดงผล</div>' : buildVisualizerHTML(state.visStyle, state.visColor, state.visSpin, true);
+      if (state.visStyle === "off") {
+        slot.innerHTML = '<div class="muted" style="text-align:center;">ปิดการแสดงผลแผ่นเสียง/คลื่นเสียง</div>';
+      } else {
+        slot.innerHTML = buildVisualizerHTML(state.visStyle, state.visColor, state.visSpin, true);
+      }
     }
 
-    function triggerBurst(burstKey) {
-      var emojis = BURST_SETS[burstKey] || [];
+    function triggerBurst(key) {
+      var emojis = BURST_SETS[key];
+      if (!emojis || !emojis.length) return;
       var layer = document.getElementById("burstLayer");
       for (var i = 0; i < 20; i++) {
         var el = document.createElement("span");
@@ -791,13 +1028,15 @@
         el.style.setProperty("--tx", ((Math.random() - 0.5) * 260).toFixed(0) + "px");
         el.style.setProperty("--ty", (-80 - Math.random() * 190).toFixed(0) + "px");
         layer.appendChild(el);
-        setTimeout((function(n){ return function(){ if (n.parentNode) n.parentNode.removeChild(n); }; })(el), 1350);
+        setTimeout((function(node) {
+          return function() { if (node && node.parentNode) node.parentNode.removeChild(node); };
+        })(el), 1350);
       }
     }
 
-    function startFloatingHearts(burstKey) {
-      var emojis = BURST_SETS[burstKey] || [];
-      if (!emojis.length) return;
+    function startFloatingHearts(key) {
+      var emojis = BURST_SETS[key];
+      if (!emojis || !emojis.length) return;
       var layer = document.getElementById("floatLayer");
       setInterval(function() {
         var h = document.createElement("span");
@@ -805,8 +1044,62 @@
         h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
         h.style.left = (5 + Math.random() * 88) + "%";
         layer.appendChild(h);
-        setTimeout(function() { if (h.parentNode) h.parentNode.removeChild(h); }, 4600);
+        setTimeout(function() { if (h && h.parentNode) h.parentNode.removeChild(h); }, 4600);
       }, 950);
+    }
+
+    function handleAudioFile(input) {
+      var file = input.files && input.files[0];
+      state.embeddedAudioData = "";
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        state.embeddedAudioData = String(reader.result || "");
+        showToast("แนบไฟล์เสียงแล้ว");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("ไม่รองรับการอัดเสียง");
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+        state.recordChunks = [];
+        var recorder = new MediaRecorder(stream);
+        state.mediaRecorder = recorder;
+        recorder.ondataavailable = function(ev) {
+          if (ev.data && ev.data.size > 0) state.recordChunks.push(ev.data);
+        };
+        recorder.onstop = function() {
+          stream.getTracks().forEach(function(tr) { tr.stop(); });
+          var blob = new Blob(state.recordChunks, { type: recorder.mimeType || "audio/webm" });
+          var player = document.getElementById("recordPreviewPlayer");
+          player.src = URL.createObjectURL(blob);
+          player.classList.remove("is-hidden");
+          var reader = new FileReader();
+          reader.onload = function() {
+            state.recordedAudioData = String(reader.result || "");
+            document.getElementById("recordStatus").textContent = "บันทึกเสียงเรียบร้อย";
+          };
+          reader.readAsDataURL(blob);
+        };
+        recorder.start();
+        document.getElementById("recordBtn").classList.add("is-hidden");
+        document.getElementById("stopRecordBtn").classList.remove("is-hidden");
+        document.getElementById("recordStatus").textContent = "กำลังอัดเสียง...";
+      }).catch(function() {
+        showToast("ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน");
+      });
+    }
+
+    function stopRecording() {
+      if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") {
+        state.mediaRecorder.stop();
+      }
+      document.getElementById("stopRecordBtn").classList.add("is-hidden");
+      document.getElementById("recordBtn").classList.remove("is-hidden");
     }
 
     function encodePayload(obj) {
@@ -826,6 +1119,66 @@
       return JSON.parse(new TextDecoder().decode(bytes));
     }
 
+    function generateShareLink() {
+      var title = (document.getElementById("titleInput").value || "").trim();
+      var sender = (document.getElementById("senderInput").value || "").trim();
+      var message = (document.getElementById("messageInput").value || "").trim();
+      var gifUrl = (document.getElementById("gifUrlInput").value || "").trim();
+      var videoUrl = (document.getElementById("videoUrlInput").value || "").trim();
+      var audioUrl = (document.getElementById("audioUrlInput").value || "").trim();
+
+      if (!title && !message) {
+        showToast("กรุณากรอกหัวข้อหรือข้อความก่อน");
+        return;
+      }
+
+      var finalAudio = "";
+      if (state.audioMode === "file") finalAudio = audioUrl || state.embeddedAudioData || "";
+      else if (state.audioMode === "record") finalAudio = state.recordedAudioData || "";
+
+      var payload = {
+        category: state.category,
+        burst: state.burst,
+        title: title || "มีข้อความส่งถึงคุณ",
+        sender: sender,
+        coverTheme: state.coverTheme,
+        coverIcon: state.coverIcon,
+        coverDeco: state.coverDeco,
+        message: message,
+        gifUrl: gifUrl,
+        audioUrl: finalAudio,
+        videoUrl: videoUrl,
+        visStyle: state.visStyle,
+        visColor: state.visColor,
+        visSpin: state.visSpin,
+        cardTheme: state.cardTheme,
+        createdAt: new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })
+      };
+
+      var url = window.location.origin + window.location.pathname + "#v=" + encodePayload(payload);
+      document.getElementById("shareLinkInput").value = url;
+      document.getElementById("shareResultBox").classList.remove("is-hidden");
+      showToast("สร้างลิงก์แล้ว");
+    }
+
+    function copyShareLink() {
+      var inp = document.getElementById("shareLinkInput");
+      if (!inp || !inp.value) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(inp.value).then(function() { showToast("คัดลอกลิงก์แล้ว"); });
+      } else {
+        inp.select();
+        document.execCommand("copy");
+        showToast("คัดลอกลิงก์แล้ว");
+      }
+    }
+
+    function openShareLink() {
+      var inp = document.getElementById("shareLinkInput");
+      if (!inp || !inp.value) return;
+      window.open(inp.value, "_blank", "noopener,noreferrer");
+    }
+
     function formatTime(sec) {
       if (!isFinite(sec) || sec < 0) return "0:00";
       var m = Math.floor(sec / 60);
@@ -836,212 +1189,124 @@
     function renderRecipientView(data) {
       document.getElementById("creatorView").classList.add("is-hidden");
       document.getElementById("recipientView").classList.remove("is-hidden");
-      var cTheme = THEMES[data.coverTheme || data.cardTheme || "dark"] || THEMES.dark;
-      document.body.style.background = cTheme.bg;
-      applyCoverStyle(document.getElementById("envelopeScreen"), document.getElementById("recipientCoverCircle"), document.getElementById("openCardBtn"), document.getElementById("recipientCoverDeco"), data.coverTheme || data.cardTheme || "dark", data.coverIcon || "✉️", data.coverDeco || "none");
+
+      var coverKey = data.coverTheme || data.cardTheme || "dark";
+      var coverTheme = THEMES[coverKey] || THEMES.dark;
+      document.body.style.background = coverTheme.bg;
+
+      applyCoverStyle(
+        document.getElementById("envelopeScreen"),
+        document.getElementById("recipientCoverCircle"),
+        document.getElementById("openCardBtn"),
+        document.getElementById("recipientCoverDeco"),
+        coverKey,
+        data.coverIcon || "✉️",
+        data.coverDeco || "none"
+      );
+
       document.getElementById("recipientCoverTitle").textContent = data.title || "มีข้อความส่งถึงคุณ";
       var fromEl = document.getElementById("recipientCoverFrom");
-      if (data.sender) { fromEl.textContent = "จาก: " + data.sender; } else { fromEl.classList.add("is-hidden"); }
+      if (data.sender) {
+        fromEl.textContent = "จาก: " + data.sender;
+        fromEl.classList.remove("is-hidden");
+      } else {
+        fromEl.classList.add("is-hidden");
+      }
 
       document.getElementById("openCardBtn").addEventListener("click", function() {
-        var t = THEMES[data.cardTheme] || THEMES.dark;
-        document.body.style.background = t.bg;
+        var cardTheme = THEMES[data.cardTheme] || THEMES.dark;
+        document.body.style.background = cardTheme.bg;
         document.getElementById("envelopeScreen").classList.add("is-hidden");
-        var card = document.getElementById("cardContentScreen");
-        card.classList.remove("is-hidden");
-        card.style.background = t.cardBg;
-        card.style.color = t.text;
+        var cardScreen = document.getElementById("cardContentScreen");
+        cardScreen.classList.remove("is-hidden");
+        cardScreen.style.background = cardTheme.cardBg;
+        cardScreen.style.color = cardTheme.text;
+
         var banner = document.getElementById("cardBanner");
-        banner.style.background = t.bannerBg;
-        banner.style.color = t.bannerText;
-        banner.textContent = data.category === "partner" ? "💖 การ์ดพิเศษสำหรับคนสำคัญ" : "🤝 การ์ดข้อความสำหรับเพื่อน";
+        banner.style.background = cardTheme.bannerBg;
+        banner.style.color = cardTheme.bannerText;
+        banner.textContent = (data.category === "partner") ? "💖 การ์ดพิเศษสำหรับคนสำคัญ" : "🤝 การ์ดข้อความสำหรับเพื่อน";
+
         document.getElementById("cardHeading").textContent = data.title || "การ์ดข้อความ";
         var cSender = document.getElementById("cardSender");
-        if (data.sender) { cSender.textContent = "จาก: " + data.sender; } else { cSender.classList.add("is-hidden"); }
+        if (data.sender) {
+          cSender.textContent = "จาก: " + data.sender;
+          cSender.classList.remove("is-hidden");
+        } else {
+          cSender.classList.add("is-hidden");
+        }
+
         var msgBox = document.getElementById("cardMessageBox");
-        msgBox.style.background = t.boxBg;
+        msgBox.style.background = cardTheme.boxBg;
         msgBox.textContent = data.message || "";
-        if (data.gifUrl) { var g = document.getElementById("cardGifImg"); g.src = data.gifUrl; g.classList.remove("is-hidden"); }
-        if (data.videoUrl) { var v = document.getElementById("cardVideoEl"); v.src = data.videoUrl; v.classList.remove("is-hidden"); }
+
+        if (data.gifUrl) {
+          var gifImg = document.getElementById("cardGifImg");
+          gifImg.src = data.gifUrl;
+          gifImg.classList.remove("is-hidden");
+        }
+
+        if (data.videoUrl) {
+          var vidEl = document.getElementById("cardVideoEl");
+          vidEl.src = data.videoUrl;
+          vidEl.classList.remove("is-hidden");
+        }
+
         if (data.audioUrl) {
-          var stage = document.getElementById("recipientAudioStage");
-          var audio = document.getElementById("recipientAudioEl");
-          var slot = document.getElementById("recipientVisualSlot");
+          document.getElementById("recipientAudioStage").classList.remove("is-hidden");
+          var audioEl = document.getElementById("recipientAudioEl");
+          var visSlot = document.getElementById("recipientVisualSlot");
           var playBtn = document.getElementById("recipientPlayBtn");
           var timeText = document.getElementById("recipientTimeText");
           var seekBar = document.getElementById("recipientSeekBar");
-          stage.classList.remove("is-hidden");
-          audio.src = data.audioUrl;
+
+          audioEl.src = data.audioUrl;
           var vStyle = data.visStyle || "vinyl";
           var vColor = data.visColor || "#ff7a45";
-          var vSpin = data.visSpin !== false;
-          slot.innerHTML = vStyle === "off" ? "" : buildVisualizerHTML(vStyle, vColor, vSpin, false);
+          var vSpin = (data.visSpin !== false);
+
+          visSlot.innerHTML = buildVisualizerHTML(vStyle, vColor, vSpin, false);
           playBtn.style.background = vColor;
           seekBar.style.accentColor = vColor;
-          playBtn.addEventListener("click", function() { if (audio.paused) audio.play(); else audio.pause(); });
-          audio.addEventListener("play", function() { playBtn.textContent = "❚❚"; if (vStyle !== "off") slot.innerHTML = buildVisualizerHTML(vStyle, vColor, vSpin, true); });
-          audio.addEventListener("pause", function() { playBtn.textContent = "▶"; if (vStyle !== "off") slot.innerHTML = buildVisualizerHTML(vStyle, vColor, vSpin, false); });
-          audio.addEventListener("timeupdate", function() {
-            if (isFinite(audio.duration) && audio.duration > 0) seekBar.value = ((audio.currentTime / audio.duration) * 100).toFixed(2);
-            timeText.textContent = formatTime(audio.currentTime) + " / " + formatTime(audio.duration);
+
+          playBtn.addEventListener("click", function() {
+            if (audioEl.paused) audioEl.play().catch(function() {});
+            else audioEl.pause();
           });
-          seekBar.addEventListener("input", function() { if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (parseFloat(seekBar.value) / 100) * audio.duration; });
-          audio.play().catch(function() {});
+
+          audioEl.addEventListener("play", function() {
+            playBtn.textContent = "❚❚";
+            visSlot.innerHTML = buildVisualizerHTML(vStyle, vColor, vSpin, true);
+          });
+
+          audioEl.addEventListener("pause", function() {
+            playBtn.textContent = "▶";
+            visSlot.innerHTML = buildVisualizerHTML(vStyle, vColor, vSpin, false);
+          });
+
+          audioEl.addEventListener("timeupdate", function() {
+            if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+              seekBar.value = ((audioEl.currentTime / audioEl.duration) * 100).toFixed(2);
+            }
+            timeText.textContent = formatTime(audioEl.currentTime) + " / " + formatTime(audioEl.duration);
+          });
+
+          seekBar.addEventListener("input", function() {
+            if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+              audioEl.currentTime = (parseFloat(seekBar.value) / 100) * audioEl.duration;
+            }
+          });
+
+          audioEl.play().catch(function() {});
         }
+
         document.getElementById("cardDateText").textContent = data.createdAt || "";
+
         if (data.category === "partner") {
           triggerBurst(data.burst || "roses");
           startFloatingHearts(data.burst || "roses");
         }
       });
-    }
-
-    function initCreator() {
-      document.addEventListener("click", function(e) {
-        var cat = e.target.closest("[data-category]");
-        if (cat) {
-          state.category = cat.getAttribute("data-category");
-          document.querySelectorAll("[data-category]").forEach(function(b){ b.classList.toggle("is-active", b === cat); });
-          document.getElementById("partnerOptionsBox").classList.toggle("is-hidden", state.category !== "partner");
-        }
-        var burst = e.target.closest("[data-burst]");
-        if (burst) {
-          state.burst = burst.getAttribute("data-burst");
-          document.querySelectorAll("[data-burst]").forEach(function(b){ b.classList.toggle("is-active", b === burst); });
-          triggerBurst(state.burst);
-        }
-        var ct = e.target.closest("[data-cover-theme]");
-        if (ct) {
-          state.coverTheme = ct.getAttribute("data-cover-theme");
-          document.querySelectorAll("[data-cover-theme]").forEach(function(b){ b.classList.toggle("is-active", b === ct); });
-          refreshCoverPreview();
-        }
-        var ci = e.target.closest("[data-cover-icon]");
-        if (ci) {
-          state.coverIcon = ci.getAttribute("data-cover-icon");
-          document.querySelectorAll("[data-cover-icon]").forEach(function(b){ b.classList.toggle("is-active", b === ci); });
-          refreshCoverPreview();
-        }
-        var cd = e.target.closest("[data-cover-deco]");
-        if (cd) {
-          state.coverDeco = cd.getAttribute("data-cover-deco");
-          document.querySelectorAll("[data-cover-deco]").forEach(function(b){ b.classList.toggle("is-active", b === cd); });
-          refreshCoverPreview();
-        }
-        var am = e.target.closest("[data-audio-mode]");
-        if (am) {
-          state.audioMode = am.getAttribute("data-audio-mode");
-          document.querySelectorAll("[data-audio-mode]").forEach(function(b){ b.classList.toggle("is-active", b === am); });
-          document.getElementById("audioFileBox").classList.toggle("is-hidden", state.audioMode !== "file");
-          document.getElementById("audioRecordBox").classList.toggle("is-hidden", state.audioMode !== "record");
-          refreshAudioVisualUI();
-        }
-        var vs = e.target.closest("[data-vis-style]");
-        if (vs) {
-          state.visStyle = vs.getAttribute("data-vis-style");
-          document.querySelectorAll("[data-vis-style]").forEach(function(b){ b.classList.toggle("is-active", b === vs); });
-          refreshAudioVisualUI();
-        }
-        var vc = e.target.closest("[data-vis-color]");
-        if (vc) {
-          state.visColor = vc.getAttribute("data-vis-color");
-          document.querySelectorAll("[data-vis-color]").forEach(function(b){ b.classList.toggle("is-active", b === vc); });
-          refreshAudioVisualUI();
-        }
-        var cardT = e.target.closest("[data-card-theme]");
-        if (cardT) {
-          state.cardTheme = cardT.getAttribute("data-card-theme");
-          document.querySelectorAll("[data-card-theme]").forEach(function(b){ b.classList.toggle("is-active", b === cardT); });
-        }
-      });
-
-      document.getElementById("titleInput").addEventListener("input", refreshCoverPreview);
-      document.getElementById("senderInput").addEventListener("input", refreshCoverPreview);
-      document.getElementById("visSpinCheckbox").addEventListener("change", function(e) { state.visSpin = !!e.target.checked; refreshAudioVisualUI(); });
-      document.getElementById("previewBurstBtn").addEventListener("click", function() { triggerBurst(state.burst); });
-
-      document.getElementById("audioFileInput").addEventListener("change", function(e) {
-        var f = e.target.files && e.target.files[0];
-        if (!f) return;
-        var r = new FileReader();
-        r.onload = function() { state.embeddedAudioData = String(r.result || ""); };
-        r.readAsDataURL(f);
-      });
-
-      document.getElementById("recordBtn").addEventListener("click", function() {
-        navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
-          state.recordChunks = [];
-          var rec = new MediaRecorder(stream);
-          state.mediaRecorder = rec;
-          rec.ondataavailable = function(ev) { if (ev.data && ev.data.size > 0) state.recordChunks.push(ev.data); };
-          rec.onstop = function() {
-            stream.getTracks().forEach(function(t){ t.stop(); });
-            var blob = new Blob(state.recordChunks, { type: rec.mimeType || "audio/webm" });
-            var p = document.getElementById("recordPreviewPlayer");
-            p.src = URL.createObjectURL(blob);
-            p.classList.remove("is-hidden");
-            var r = new FileReader();
-            r.onload = function() { state.recordedAudioData = String(r.result || ""); };
-            r.readAsDataURL(blob);
-          };
-          rec.start();
-          document.getElementById("recordBtn").classList.add("is-hidden");
-          document.getElementById("stopRecordBtn").classList.remove("is-hidden");
-          document.getElementById("recordStatus").textContent = "กำลังอัดเสียง...";
-        });
-      });
-
-      document.getElementById("stopRecordBtn").addEventListener("click", function() {
-        if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") state.mediaRecorder.stop();
-        document.getElementById("stopRecordBtn").classList.add("is-hidden");
-        document.getElementById("recordBtn").classList.remove("is-hidden");
-        document.getElementById("recordStatus").textContent = "อัดเสียงเสร็จแล้ว";
-      });
-
-      document.getElementById("generateLinkBtn").addEventListener("click", function() {
-        var finalAudio = state.audioMode === "file"
-          ? ((document.getElementById("audioUrlInput").value || "").trim() || state.embeddedAudioData)
-          : (state.audioMode === "record" ? state.recordedAudioData : "");
-
-        var payload = {
-          category: state.category,
-          burst: state.burst,
-          title: (document.getElementById("titleInput").value || "").trim() || "มีข้อความส่งถึงคุณ",
-          sender: (document.getElementById("senderInput").value || "").trim(),
-          coverTheme: state.coverTheme,
-          coverIcon: state.coverIcon,
-          coverDeco: state.coverDeco,
-          message: (document.getElementById("messageInput").value || "").trim(),
-          gifUrl: (document.getElementById("gifUrlInput").value || "").trim(),
-          audioUrl: finalAudio,
-          videoUrl: (document.getElementById("videoUrlInput").value || "").trim(),
-          visStyle: state.visStyle,
-          visColor: state.visColor,
-          visSpin: state.visSpin,
-          cardTheme: state.cardTheme,
-          createdAt: new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })
-        };
-
-        var url = window.location.origin + window.location.pathname + "#v=" + encodePayload(payload);
-        document.getElementById("shareLinkInput").value = url;
-        document.getElementById("shareResultBox").classList.remove("is-hidden");
-        showToast("สร้างลิงก์แล้ว");
-      });
-
-      document.getElementById("copyLinkBtn").addEventListener("click", function() {
-        var inp = document.getElementById("shareLinkInput");
-        inp.select();
-        document.execCommand("copy");
-        showToast("คัดลอกลิงก์แล้ว");
-      });
-
-      document.getElementById("openPreviewBtn").addEventListener("click", function() {
-        var inp = document.getElementById("shareLinkInput");
-        if (inp.value) window.open(inp.value, "_blank", "noopener,noreferrer");
-      });
-
-      refreshCoverPreview();
-      refreshAudioVisualUI();
     }
 
     document.addEventListener("DOMContentLoaded", function() {
@@ -1053,9 +1318,9 @@
           return;
         }
       }
-      initCreator();
+      refreshCoverPreview();
+      refreshAudioVisualUI();
     });
-  })();
   </script>
 </body>
 </html>
